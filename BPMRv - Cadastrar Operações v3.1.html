@@ -1,0 +1,1425 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0F172A">
+<title>Operações 2026 · Painel BPMRv</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🚔</text></svg>">
+
+<!-- Conexão antecipada com a planilha e fontes sem bloquear a página -->
+<link rel="preconnect" href="https://script.google.com" crossorigin>
+<link rel="preconnect" href="https://script.googleusercontent.com" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Barlow+Condensed:wght@600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Barlow+Condensed:wght@600;700;800&display=swap" rel="stylesheet"></noscript>
+
+<style>
+        :root {
+            --bg: #F3F5F9; --surface: #FFFFFF; --surface-2: #F8FAFC;
+            --ink: #0F172A; --ink-2: #334155; --muted: #64748B; --faint: #94A3B8;
+            --line: #E2E8F0; --line-2: #CBD5E1;
+            --navy: #0F172A; --navy-2: #1E293B;
+            --sin: #DC2626; --sin-soft: #FEF2F2; --sin-line: #FECACA; --sin-ink: #991B1B;
+            --alc: #D97706; --alc-soft: #FFFBEB; --alc-line: #FDE68A; --alc-ink: #92400E;
+            --vinc-soft: #EEF2FF; --vinc-line: #C7D2FE; --vinc-ink: #3730A3;
+            --r: 12px; --r-lg: 16px;
+            --sh-1: 0 1px 2px rgba(15,23,42,.05), 0 1px 3px rgba(15,23,42,.04);
+            --sh-2: 0 8px 22px rgba(15,23,42,.10), 0 2px 6px rgba(15,23,42,.06);
+            --sh-3: 0 18px 40px rgba(15,23,42,.24), 0 4px 10px rgba(15,23,42,.10);
+            --appbar-h: 58px;
+            --font: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+            --font-num: 'Barlow Condensed', 'Inter', system-ui, sans-serif;
+            --safe-b: env(safe-area-inset-bottom, 0px);
+            --safe-t: env(safe-area-inset-top, 0px);
+        }
+        *, *::before, *::after { box-sizing: border-box; }
+        html { -webkit-text-size-adjust: 100%; }
+        body {
+            margin: 0; background: var(--bg); color: var(--ink);
+            font-family: var(--font); font-size: 14px; line-height: 1.45;
+            -webkit-font-smoothing: antialiased; -webkit-tap-highlight-color: transparent;
+            padding-bottom: calc(108px + var(--safe-b));
+        }
+        body.travado { overflow: hidden; }
+        button, input, select, textarea { font: inherit; color: inherit; }
+        button { cursor: pointer; touch-action: manipulation; }
+        .hidden { display: none !important; }
+        :focus-visible { outline: 2px solid #2563EB; outline-offset: 2px; }
+        ::selection { background: var(--navy); color: #fff; }
+        .num { font-family: var(--font-num); font-variant-numeric: tabular-nums; }
+        .ic { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+        .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+        /* ───── Barra superior ───── */
+        .appbar {
+            position: sticky; top: 0; z-index: 30; background: var(--navy); color: #fff;
+            padding-top: var(--safe-t); box-shadow: 0 6px 18px rgba(15,23,42,.18);
+        }
+        .appbar-in {
+            max-width: 760px; margin: 0 auto; height: var(--appbar-h); padding: 0 16px;
+            display: flex; align-items: center; justify-content: space-between; gap: 12px;
+        }
+        .brand { display: flex; align-items: center; gap: 11px; min-width: 0; background: none; border: 0; padding: 0; text-align: left; color: inherit; }
+        .logo {
+            width: 38px; height: 38px; border-radius: 12px; flex: none; display: grid; place-items: center;
+            background: linear-gradient(145deg, #1E293B, #0B1220); border: 1px solid #334155;
+            color: #FBBF24; font-weight: 800; font-size: 13px; box-shadow: inset 0 1px 0 rgba(255,255,255,.07);
+        }
+        .brand .titulo { display: block; margin: 0; font-size: 15.5px; font-weight: 800; letter-spacing: -.01em; line-height: 1.1; white-space: nowrap; }
+        .brand .titulo span { color: #94A3B8; font-weight: 600; }
+        .status { margin: 4px 0 0; display: flex; align-items: center; gap: 6px; font-size: 11px; color: #94A3B8; min-width: 0; }
+        .status-txt { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .dot { width: 7px; height: 7px; border-radius: 50%; background: #64748B; flex: none; }
+        .dot[data-s="ok"] { background: #34D399; box-shadow: 0 0 0 3px rgba(52,211,153,.18); }
+        .dot[data-s="sync"] { background: #FBBF24; animation: pulsar 1.2s infinite; }
+        .dot[data-s="off"] { background: #FBBF24; }
+        .dot[data-s="erro"] { background: #F87171; }
+        @keyframes pulsar { 50% { opacity: .35; } }
+        .btn-rel {
+            height: 40px; padding: 0 14px; border-radius: 12px; flex: none;
+            border: 1px solid rgba(52,211,153,.35); background: #059669; color: #fff;
+            font-size: 12.5px; font-weight: 700; display: inline-flex; align-items: center; gap: 7px;
+            transition: background .15s, transform .1s;
+        }
+        .btn-rel:hover { background: #10B981; }
+        .btn-rel:active { transform: scale(.96); }
+
+        /* ───── Conteúdo ───── */
+        .wrap { max-width: 760px; margin: 0 auto; padding: 14px 16px 0; }
+
+        .chips { display: flex; gap: 8px; overflow-x: auto; margin: 0 -16px; padding: 2px 16px 4px; scrollbar-width: none; }
+        .chips::-webkit-scrollbar { display: none; }
+        .chip {
+            flex: none; height: 36px; padding: 0 15px; border-radius: 999px;
+            border: 1px solid var(--line); background: var(--surface); color: var(--ink-2);
+            font-size: 13px; font-weight: 600; transition: background .18s, color .18s, border-color .18s, box-shadow .18s;
+        }
+        .chip:hover { border-color: var(--line-2); }
+        .chip[aria-pressed="true"] { background: var(--navy); border-color: var(--navy); color: #fff; box-shadow: 0 4px 12px rgba(15,23,42,.2); }
+
+        .custom {
+            margin-top: 10px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg);
+            padding: 12px; box-shadow: var(--sh-1); display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
+        }
+
+        .lbl { display: block; font-size: 11px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; margin-bottom: 5px; }
+        .lbl-mini { display: block; font-size: 10px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; margin-bottom: 4px; text-align: center; }
+        .input, .select, .textarea {
+            width: 100%; height: 46px; padding: 0 13px; border-radius: var(--r);
+            border: 1px solid var(--line-2); background: var(--surface); color: var(--ink);
+            font-size: 16px; font-weight: 600; transition: border-color .15s, box-shadow .15s;
+            -webkit-appearance: none; appearance: none; min-width: 0;
+        }
+        .select {
+            padding-right: 38px; text-overflow: ellipsis;
+            background: var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2364748B' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 12px center / 16px;
+        }
+        .textarea { height: auto; min-height: 84px; padding: 11px 13px; font-weight: 500; resize: vertical; line-height: 1.4; }
+        .input:focus, .select:focus, .textarea:focus { outline: none; border-color: #64748B; box-shadow: 0 0 0 3px rgba(100,116,139,.18); }
+        .dado { text-transform: uppercase; }
+        .dado::placeholder { text-transform: none; }
+        ::placeholder { color: var(--faint); font-weight: 500; }
+        input[type=number] { -moz-appearance: textfield; }
+        input[type=number]::-webkit-inner-spin-button, input[type=number]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+        input[type=search]::-webkit-search-cancel-button { display: none; }
+        input[type=date] { min-height: 46px; }
+        input[type=date]::-webkit-date-and-time-value { text-align: left; }
+
+        /* ───── Resumo (KPIs) ───── */
+        .periodo-tit { margin: 16px 2px 8px; font-size: 12px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; display: flex; align-items: center; gap: 7px; }
+        .periodo-tit .ic { width: 15px; height: 15px; color: var(--faint); }
+        .kpis { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+        .kpi {
+            position: relative; overflow: hidden; display: block; width: 100%; text-align: left;
+            background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg);
+            padding: 13px 14px 12px 17px; box-shadow: var(--sh-1); transition: border-color .18s, box-shadow .18s, transform .1s;
+        }
+        .kpi::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: var(--c); }
+        .kpi::after { content: ""; position: absolute; inset: 0; background: radial-gradient(120% 90% at 100% 0%, var(--soft) 0%, rgba(255,255,255,0) 55%); pointer-events: none; }
+        .kpi > * { position: relative; z-index: 1; }
+        .kpi:active { transform: scale(.985); }
+        .kpi[aria-pressed="true"] { border-color: var(--c); box-shadow: 0 0 0 1px var(--c), var(--sh-2); }
+        .kpi-sin { --c: var(--sin); --soft: var(--sin-soft); }
+        .kpi-alc { --c: var(--alc); --soft: var(--alc-soft); }
+        .kpi-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; font-size: 11px; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; color: var(--ink-2); }
+        .kpi-ic { width: 30px; height: 30px; border-radius: 10px; display: grid; place-items: center; background: var(--surface); border: 1px solid var(--line); color: var(--c); }
+        .kpi-ic .ic { width: 17px; height: 17px; }
+        .kpi-val { display: block; font-family: var(--font-num); font-size: 44px; font-weight: 800; line-height: 1; margin-top: 6px; color: var(--ink); }
+        .kpi-sub { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; margin-top: 10px; padding-top: 9px; border-top: 1px solid var(--line); text-align: center; }
+        .kpi-alc .kpi-sub { grid-template-columns: 1fr; }
+        .kpi-sub span { display: block; }
+        .kpi-sub .r { font-size: 9.5px; font-weight: 700; color: var(--faint); text-transform: uppercase; letter-spacing: .04em; }
+        .kpi-sub .v { font-family: var(--font-num); font-size: 17px; font-weight: 800; line-height: 1.15; color: var(--ink); }
+        .kpi-sub .v.fatal { color: var(--sin-ink); }
+        .kpi-alc .kpi-sub .v { color: var(--alc-ink); }
+
+        /* ───── Busca e filtros (ficam presos ao rolar) ───── */
+        .toolbar {
+            position: sticky; top: calc(var(--appbar-h) + var(--safe-t)); z-index: 20;
+            margin: 14px -16px 0; padding: 10px 16px;
+            background: rgba(243,245,249,.88); -webkit-backdrop-filter: saturate(1.4) blur(12px); backdrop-filter: saturate(1.4) blur(12px);
+            display: grid; gap: 8px; transition: box-shadow .2s;
+        }
+        .toolbar.fixa { box-shadow: 0 10px 18px -14px rgba(15,23,42,.45); border-bottom: 1px solid var(--line); }
+        .busca { position: relative; display: block; }
+        .busca > .ic { position: absolute; left: 13px; top: 50%; transform: translateY(-50%); color: var(--faint); width: 17px; height: 17px; pointer-events: none; }
+        .busca .input { padding-left: 40px; padding-right: 42px; height: 44px; font-weight: 500; border-color: var(--line); box-shadow: var(--sh-1); }
+        .busca-limpar { position: absolute; right: 6px; top: 50%; transform: translateY(-50%); width: 32px; height: 32px; border: 0; border-radius: 9px; background: #F1F5F9; color: var(--muted); display: grid; place-items: center; }
+        .busca-limpar .ic { width: 15px; height: 15px; }
+
+        .seg-grupo { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3px; padding: 3px; border-radius: var(--r); background: #E2E8F0; }
+        .seg-grupo.dois { grid-template-columns: 1fr 1fr; }
+        .seg {
+            height: 36px; border: 0; border-radius: 9px; background: transparent; color: var(--muted);
+            font-size: 13px; font-weight: 600; display: flex; align-items: center; justify-content: center; gap: 6px;
+            transition: background .18s, color .18s, box-shadow .18s; white-space: nowrap; min-width: 0; padding: 0 4px;
+        }
+        .seg[aria-pressed="true"] { background: var(--surface); color: var(--ink); font-weight: 700; box-shadow: 0 1px 3px rgba(15,23,42,.14); }
+        .seg .cnt { font-size: 11px; font-weight: 700; padding: 1px 7px; border-radius: 999px; background: rgba(255,255,255,.65); color: var(--ink-2); }
+        .seg[aria-pressed="true"] .cnt { background: #F1F5F9; }
+        .seg-grupo.dois .seg { height: 40px; }
+        .pt { width: 8px; height: 8px; border-radius: 50%; flex: none; }
+        .pt-sin { background: var(--sin); }
+        .pt-alc { background: var(--alc); }
+        @media (max-width: 440px) { #segTipo .seg { font-size: 12.5px; gap: 5px; } #segTipo .seg .cnt { padding: 1px 6px; } #segTipo .pt { display: none; } }
+        @media (max-width: 350px) { #segTipo .seg { font-size: 11.5px; gap: 3px; } #segTipo .seg .cnt { padding: 1px 4px; font-size: 10px; } }
+
+        /* ───── Lista ───── */
+        .lista { margin-top: 6px; display: grid; gap: 18px; }
+        .dia-head { display: flex; align-items: baseline; justify-content: space-between; padding: 0 2px; margin-bottom: 8px; }
+        .dia-head h3 { margin: 0; font-size: 12px; font-weight: 800; color: var(--ink-2); letter-spacing: .02em; }
+        .dia-head span { font-size: 11px; font-weight: 600; color: var(--faint); }
+        .dia-itens { display: grid; gap: 10px; }
+
+        .card {
+            position: relative; display: block; background: var(--surface); border: 1px solid var(--line);
+            border-radius: var(--r-lg); padding: 13px 14px 12px 18px; box-shadow: var(--sh-1);
+            cursor: pointer; overflow: hidden; transition: border-color .15s, box-shadow .15s, transform .1s;
+        }
+        .card::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: var(--c); }
+        .card.sin { --c: var(--sin); }
+        .card.alc { --c: var(--alc); }
+        .card:hover { border-color: var(--line-2); box-shadow: var(--sh-2); }
+        .card:active { transform: scale(.99); }
+        .card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+        .card-ids { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; min-width: 0; }
+        .badge {
+            display: inline-flex; align-items: center; gap: 5px; min-height: 23px; padding: 2px 8px; border-radius: 7px;
+            font-size: 10.5px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase;
+            border: 1px solid transparent; line-height: 1.2;
+        }
+        .b-sin { background: var(--sin-soft); color: var(--sin-ink); border-color: var(--sin-line); }
+        .b-alc { background: var(--alc-soft); color: var(--alc-ink); border-color: var(--alc-line); }
+        .b-reg { background: #F1F5F9; color: var(--ink); border-color: var(--line); font-size: 11.5px; letter-spacing: .01em; }
+        .b-tipo { background: #EFF6FF; color: #1E3A8A; border-color: #BFDBFE; }
+        .b-vinc { background: var(--vinc-soft); color: var(--vinc-ink); border-color: var(--vinc-line); cursor: pointer; }
+        .b-vinc .ic { width: 12px; height: 12px; stroke-width: 2.6; }
+        .hora { flex: none; display: inline-flex; align-items: center; gap: 4px; font-family: var(--font-num); font-size: 17px; font-weight: 700; color: var(--ink-2); line-height: 1; padding-top: 2px; }
+        .hora .ic { width: 14px; height: 14px; color: var(--faint); }
+        .card-loc { margin-top: 10px; }
+        .card-loc h4 { margin: 0; font-size: 15px; font-weight: 800; letter-spacing: -.005em; text-transform: uppercase; line-height: 1.25; overflow-wrap: anywhere; }
+        .card-via { margin-top: 6px; display: flex; align-items: center; gap: 8px; }
+        .rod { display: inline-flex; align-items: center; height: 22px; padding: 0 8px; border-radius: 6px; background: var(--navy); color: #fff; font-size: 12px; font-weight: 800; letter-spacing: .03em; }
+        .km { font-size: 12px; font-weight: 700; color: var(--ink-2); }
+        .obs {
+            margin: 10px 0 0; font-size: 12px; color: var(--muted); background: var(--surface-2);
+            border: 1px solid #EEF2F6; border-radius: 10px; padding: 7px 10px;
+            display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+        }
+        .card-foot { margin-top: 11px; padding-top: 10px; border-top: 1px solid #EEF2F6; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+        .tags { display: flex; flex-wrap: wrap; gap: 5px; }
+        .tag { display: inline-flex; align-items: center; gap: 4px; height: 25px; padding: 0 10px; border-radius: 999px; font-size: 11.5px; font-weight: 700; border: 1px solid transparent; }
+        .tag b { font-family: var(--font-num); font-size: 15px; font-weight: 800; }
+        .t-fatal { background: var(--sin-soft); color: var(--sin-ink); border-color: var(--sin-line); }
+        .t-les, .t-pres { background: var(--alc-soft); color: var(--alc-ink); border-color: var(--alc-line); }
+        .t-ile { background: #F1F5F9; color: var(--ink-2); border-color: var(--line); }
+        .sem-vit, .lancado { font-size: 11.5px; color: var(--faint); font-weight: 500; }
+        .pend { font-size: 10.5px; font-weight: 700; color: var(--alc-ink); background: var(--alc-soft); border: 1px solid var(--alc-line); padding: 2px 8px; border-radius: 999px; }
+
+        .par { border: 1.5px dashed var(--vinc-line); background: linear-gradient(180deg, #F7F8FF, #EEF2FF); border-radius: 20px; padding: 6px; display: grid; gap: 6px; }
+        .par-head { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; padding: 3px 6px 1px; font-size: 10.5px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--vinc-ink); }
+        .par-head .ic { width: 13px; height: 13px; stroke-width: 2.6; }
+        .par-head span { font-weight: 600; letter-spacing: 0; text-transform: none; color: #4338CA; }
+
+        .vazio { text-align: center; padding: 34px 18px; background: var(--surface); border: 1px dashed var(--line-2); border-radius: var(--r-lg); color: var(--muted); }
+        .vazio .ic { width: 30px; height: 30px; color: var(--faint); margin-bottom: 6px; }
+        .vazio b { display: block; color: var(--ink-2); font-size: 14px; margin-bottom: 3px; }
+        .vazio p { margin: 0; font-size: 12.5px; }
+        .vazio .btn { margin-top: 12px; height: 40px; }
+        .vazio.erro { border-style: solid; border-color: var(--sin-line); background: var(--sin-soft); color: var(--sin-ink); }
+        .vazio.erro b { color: var(--sin-ink); }
+
+        .mais { display: flex; justify-content: center; padding: 14px 0 4px; }
+        .mais:empty { padding: 0; }
+
+        .sk { border-radius: 8px; background: linear-gradient(90deg, #E2E8F0 25%, #F1F5F9 50%, #E2E8F0 75%); background-size: 200% 100%; animation: brilho 1.4s infinite; }
+        @keyframes brilho { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+
+        /* ───── Botões ───── */
+        .btn {
+            height: 48px; padding: 0 18px; border-radius: 13px; border: 1px solid var(--line-2);
+            background: var(--surface); color: var(--ink-2); font-size: 13px; font-weight: 800; letter-spacing: .02em;
+            display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+            transition: background .15s, border-color .15s, transform .1s;
+        }
+        .btn:hover { background: var(--surface-2); border-color: var(--faint); }
+        .btn:active { transform: scale(.97); }
+        .btn .ic { width: 17px; height: 17px; }
+        .btn-pri { flex: 1; background: var(--navy); border-color: var(--navy); color: #fff; box-shadow: 0 6px 14px rgba(15,23,42,.2); }
+        .btn-pri:hover { background: var(--navy-2); border-color: var(--navy-2); }
+        .btn-dan { background: var(--sin-soft); border-color: var(--sin-line); color: var(--sin-ink); }
+        .btn-dan:hover { background: #FEE2E2; border-color: #FCA5A5; }
+        .btn-dan-cheio { flex: 1; background: var(--sin); border-color: var(--sin); color: #fff; }
+        .btn-dan-cheio:hover { background: #B91C1C; border-color: #B91C1C; }
+        .btn-ok { background: #059669; border-color: #059669; color: #fff; }
+        .btn-ok:hover { background: #047857; border-color: #047857; }
+
+        /* ───── Botão flutuante (encolhe ao rolar para baixo) ───── */
+        .fab {
+            position: fixed; right: 16px; bottom: calc(18px + var(--safe-b)); z-index: 40;
+            height: 56px; padding: 0 22px 0 17px; border-radius: 18px; border: 1px solid #334155;
+            background: var(--navy); color: #fff; display: inline-flex; align-items: center; gap: 9px;
+            font-size: 13px; font-weight: 800; letter-spacing: .03em; box-shadow: var(--sh-3);
+            transition: padding .25s ease, gap .25s ease, transform .1s;
+        }
+        .fab .ic { width: 22px; height: 22px; color: #FBBF24; stroke-width: 2.6; }
+        .fab-txt { max-width: 170px; overflow: hidden; white-space: nowrap; transition: max-width .25s ease, opacity .2s; }
+        .fab.compacto { padding: 0 16px; gap: 0; }
+        .fab.compacto .fab-txt { max-width: 0; opacity: 0; }
+        .fab:hover { background: var(--navy-2); }
+        .fab:active { transform: scale(.94); }
+        @media (min-width: 800px) { .fab { right: max(24px, calc(50% - 600px)); bottom: 28px; } }
+
+        /* ───── Janelas (folha inferior no celular, caixa central no PC) ───── */
+        .overlay {
+            position: fixed; inset: 0; z-index: 50; background: rgba(9,13,22,.55);
+            -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px);
+            display: flex; align-items: flex-end; justify-content: center; animation: surgir .2s ease;
+        }
+        .overlay.centro { align-items: center; padding: 20px; z-index: 60; }
+        .sheet {
+            width: 100%; max-height: 94vh; max-height: 94dvh; background: var(--surface);
+            border-radius: 22px 22px 0 0; box-shadow: var(--sh-3); display: flex; flex-direction: column;
+            overflow: hidden; animation: subir .28s cubic-bezier(.2,.9,.3,1); margin: 0;
+        }
+        .sheet-handle { width: 40px; height: 4px; border-radius: 9px; background: #CBD5E1; margin: 8px auto 0; flex: none; }
+        .sheet-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 18px 12px; border-bottom: 1px solid var(--line); flex: none; }
+        .sheet-head h2 { margin: 0; font-size: 17px; font-weight: 800; letter-spacing: -.01em; }
+        .sheet-head p { margin: 2px 0 0; font-size: 12px; color: var(--muted); }
+        .x { width: 38px; height: 38px; border-radius: 11px; border: 0; background: #F1F5F9; color: var(--muted); display: grid; place-items: center; flex: none; }
+        .x:hover { background: #E2E8F0; color: var(--ink); }
+        .sheet-body { padding: 16px 18px; overflow-y: auto; overscroll-behavior: contain; display: grid; gap: 14px; flex: 1; align-content: start; }
+        .sheet-foot { flex: none; display: flex; gap: 10px; padding: 12px 18px calc(12px + var(--safe-b)); border-top: 1px solid var(--line); background: var(--surface-2); }
+        @media (min-width: 640px) {
+            .overlay { align-items: center; padding: 20px; }
+            .sheet { max-width: 480px; border-radius: 22px; max-height: 90vh; }
+            .sheet-handle { display: none; }
+            .sheet-head { padding-top: 16px; }
+            .sheet-foot { padding-bottom: 14px; }
+            .input, .select { height: 42px; font-size: 14px; }
+            .textarea { font-size: 14px; }
+            input[type=date] { min-height: 42px; }
+        }
+        @keyframes subir { from { transform: translateY(36px); opacity: .5; } }
+        @keyframes surgir { from { opacity: 0; } }
+
+        .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+        .grid-rod { display: grid; grid-template-columns: 2fr 1fr; gap: 10px; }
+        .grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+        .bloco { padding: 12px; border-radius: 14px; background: var(--surface-2); border: 1px solid var(--line); }
+        .stepper { display: flex; align-items: center; height: 46px; border: 1px solid var(--line-2); border-radius: var(--r); overflow: hidden; background: var(--surface); }
+        .stepper button { width: 36px; height: 100%; border: 0; background: transparent; font-size: 20px; font-weight: 700; color: var(--ink-2); flex: none; }
+        .stepper button:active { background: #E2E8F0; }
+        .stepper input { flex: 1; min-width: 0; height: 100%; border: 0; background: transparent; text-align: center; font-family: var(--font-num); font-size: 21px; font-weight: 800; color: var(--ink); }
+        .stepper input:focus { outline: none; }
+        .stepper.grande { height: 52px; }
+        .stepper.grande button { width: 60px; font-size: 22px; }
+        .dica { margin: 5px 0 0; font-size: 11.5px; color: var(--muted); }
+
+        .opcao { display: flex; align-items: center; gap: 10px; min-height: 46px; padding: 0 13px; border-radius: var(--r); border: 1px solid var(--line); background: var(--surface-2); font-size: 13px; font-weight: 600; cursor: pointer; }
+        .opcao input { width: 18px; height: 18px; accent-color: var(--navy); }
+        .rel-texto { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12.5px; line-height: 1.5; min-height: 260px; background: var(--surface-2); font-weight: 500; }
+        .acoes3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; width: 100%; }
+        .acoes3 .btn { padding: 0 6px; font-size: 12px; }
+        .acoes3 .btn svg { width: 16px; height: 16px; }
+
+        .dialogo { width: 100%; max-width: 340px; background: var(--surface); border-radius: 20px; padding: 20px; box-shadow: var(--sh-3); animation: subir .22s cubic-bezier(.2,.9,.3,1); }
+        .dialogo h2 { margin: 0; font-size: 17px; font-weight: 800; }
+        .dialogo p { margin: 8px 0 0; font-size: 13px; color: var(--ink-2); line-height: 1.5; }
+        .dialogo .acoes { display: flex; gap: 8px; margin-top: 18px; }
+        .dialogo .btn { flex: 1; height: 44px; }
+
+        .toast {
+            position: fixed; left: 16px; right: 16px; bottom: calc(88px + var(--safe-b)); z-index: 70;
+            max-width: 440px; margin: 0 auto; background: var(--navy); color: #fff; border-radius: 14px;
+            padding: 12px 14px; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+            box-shadow: var(--sh-3); font-size: 13px; font-weight: 500; border: 1px solid #1E293B; animation: subir .25s ease;
+        }
+        .toast button { flex: none; border: 0; border-radius: 8px; padding: 6px 10px; background: #1E293B; color: #FBBF24; font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: .04em; }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { animation: none !important; transition: none !important; }
+        }
+
+    /* ═════ Específico do painel de operações ═════ */
+    .appbar-in { max-width: 1280px; }
+    .wrap { max-width: 1280px; }
+    .sheet-body { grid-template-columns: minmax(0, 1fr); }
+    .grid2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+    .icon-top {
+        width: 40px; height: 40px; border-radius: 12px; flex: none; display: grid; place-items: center;
+        border: 1px solid rgba(255,255,255,.18); background: rgba(255,255,255,.08); color: #fff; transition: background .15s;
+    }
+    .icon-top:hover { background: rgba(255,255,255,.16); }
+    .icon-top[aria-busy="true"] .ic { animation: girar .9s linear infinite; }
+    .acoes-top { display: flex; align-items: center; gap: 8px; }
+    .btn-novo-top { display: none; }
+    @media (min-width: 760px) {
+        .btn-novo-top { display: inline-flex; height: 40px; padding: 0 14px; border-radius: 12px; border: 1px solid #F59E0B; background: #FBBF24; color: #1C1917; font-size: 12.5px; font-weight: 800; align-items: center; gap: 6px; }
+        .btn-novo-top:hover { background: #F59E0B; }
+        .btn-novo-top .ic { stroke-width: 2.6; }
+        .fab { display: none; }
+    }
+    @keyframes girar { to { transform: rotate(360deg); } }
+
+    /* Abas principais */
+    .abas-top { display: grid; grid-template-columns: 1fr 1fr; gap: 3px; padding: 3px; background: #E2E8F0; border-radius: 13px; max-width: 440px; }
+    .aba-top { height: 40px; border: 0; border-radius: 10px; background: transparent; color: var(--muted); font-size: 13px; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 7px; }
+    .aba-top .ic { width: 16px; height: 16px; }
+    .aba-top[aria-selected="true"] { background: var(--surface); color: var(--ink); box-shadow: 0 1px 3px rgba(15,23,42,.14); }
+    .view[hidden] { display: none !important; }
+
+    /* Filtros por situação */
+    .filtros { margin-top: 12px; }
+    .chip { display: inline-flex; align-items: center; gap: 7px; }
+    .chip .n { font-size: 11px; font-weight: 800; padding: 1px 7px; border-radius: 999px; background: #F1F5F9; color: var(--ink-2); }
+    .chip[aria-pressed="true"] .n { background: rgba(255,255,255,.18); color: #fff; }
+    .chip .pt { width: 8px; height: 8px; border-radius: 50%; }
+    .pt-ativo { background: #10B981; } .pt-futuro { background: #3B82F6; } .pt-dop { background: #DC2626; } .pt-enc { background: #94A3B8; }
+    .chip.alerta:not([aria-pressed="true"]) { border-color: #FECACA; background: #FEF2F2; color: #991B1B; }
+    .chip.alerta:not([aria-pressed="true"]) .n { background: #DC2626; color: #fff; }
+
+    /* Cartões de operação */
+    .grid-ops { display: grid; gap: 12px; margin-top: 6px; }
+    @media (min-width: 760px) { .grid-ops { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; } }
+    @media (min-width: 1180px) { .grid-ops { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    .op {
+        position: relative; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg);
+        padding: 14px 14px 12px 18px; box-shadow: var(--sh-1); display: flex; flex-direction: column; gap: 11px; overflow: hidden; min-width: 0;
+        transition: box-shadow .15s, border-color .15s;
+    }
+    .op:hover { box-shadow: var(--sh-2); border-color: var(--line-2); }
+    .op::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: var(--c); }
+    .op.ativo { --c: #10B981; } .op.futuro { --c: #3B82F6; } .op.encerrado { --c: #94A3B8; } .op.pendente_dop { --c: #DC2626; }
+    .op-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+    .op-nome { margin: 0; font-size: 15px; font-weight: 800; line-height: 1.28; letter-spacing: -.01em; overflow-wrap: anywhere; }
+    .st { flex: none; display: inline-flex; align-items: center; gap: 5px; height: 24px; padding: 0 9px; border-radius: 999px; font-size: 10.5px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; border: 1px solid transparent; white-space: nowrap; }
+    .st::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+    .st-ativo { background: #ECFDF5; color: #047857; border-color: #A7F3D0; }
+    .st-futuro { background: #EFF6FF; color: #1D4ED8; border-color: #BFDBFE; }
+    .st-encerrado { background: #F1F5F9; color: #475569; border-color: #E2E8F0; }
+    .st-pendente_dop { background: #DC2626; color: #fff; }
+    .st-pendente_dop::before { animation: pulsar 1.1s infinite; background: #fff; }
+    .op-per { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; font-size: 12.5px; }
+    .op-per .datas { display: flex; align-items: center; gap: 6px; font-weight: 700; color: var(--ink-2); }
+    .op-per .datas .ic { width: 15px; height: 15px; color: var(--faint); }
+    .op-per .rel { font-size: 11.5px; font-weight: 700; color: var(--muted); }
+    .op.ativo .op-per .rel { color: #047857; }
+    .op.futuro .op-per .rel { color: #1D4ED8; }
+    .barra { height: 6px; background: #EEF2F6; border-radius: 9px; overflow: hidden; }
+    .barra span { display: block; height: 100%; background: var(--c); border-radius: 9px; }
+    .barra-info { display: flex; justify-content: space-between; margin-top: 4px; font-size: 11px; color: var(--muted); font-weight: 600; }
+    .reqs { display: grid; gap: 6px; }
+    .req { display: flex; align-items: center; gap: 7px; min-height: 34px; padding: 6px 9px; border-radius: 10px; background: var(--surface-2); border: 1px solid #EEF2F6; font-size: 12px; min-width: 0; }
+    .req .rt { font-weight: 700; color: var(--ink-2); flex: none; }
+    .req .val { flex: none; font-size: 10px; font-weight: 800; letter-spacing: .04em; padding: 2px 7px; border-radius: 6px; }
+    .val.sim { background: #D1FAE5; color: #065F46; }
+    .val.nao { background: #E2E8F0; color: #475569; }
+    .val.ok { background: #D1FAE5; color: #065F46; }
+    .val.pend { background: #FEE2E2; color: #991B1B; }
+    .req .quem { flex: none; font-size: 10.5px; font-weight: 800; color: var(--ink-2); background: var(--surface); border: 1px solid var(--line); padding: 1px 7px; border-radius: 6px; }
+    .req .req-obs { flex: 1; min-width: 0; color: var(--muted); font-style: italic; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .req.tem-obs { cursor: pointer; flex-wrap: wrap; transition: background .15s, border-color .15s; }
+    .req.tem-obs:hover { background: #F1F5F9; border-color: var(--line-2); }
+    .req.tem-obs:focus-visible { outline: 2px solid #2563EB; outline-offset: 1px; }
+    .req .seta { width: 15px; height: 15px; flex: none; color: var(--faint); transition: transform .2s; }
+    .req.aberto .seta { transform: rotate(180deg); color: var(--ink-2); margin-left: auto; }
+    .req.aberto .req-obs {
+        order: 5; flex-basis: 100%; white-space: pre-wrap; overflow: visible; overflow-wrap: anywhere;
+        font-style: normal; color: var(--ink-2); line-height: 1.45;
+        margin-top: 4px; padding-top: 7px; border-top: 1px dashed var(--line-2);
+    }
+    .dop-alerta { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 10px; border-radius: 10px; background: #FEF2F2; border: 1px solid #FECACA; color: #991B1B; font-size: 12px; font-weight: 700; }
+    .dop-alerta button { flex: none; height: 32px; padding: 0 10px; border-radius: 8px; border: 1px solid #DC2626; background: #DC2626; color: #fff; font-size: 11.5px; font-weight: 800; display: inline-flex; align-items: center; gap: 5px; }
+    .dop-alerta button .ic { width: 14px; height: 14px; }
+    .op-acoes { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; padding-top: 11px; border-top: 1px solid #EEF2F6; margin-top: auto; }
+    .ac {
+        height: 34px; padding: 0 10px; border-radius: 9px; border: 1px solid var(--line); background: var(--surface);
+        font-size: 12px; font-weight: 700; color: var(--ink-2); display: inline-flex; align-items: center; gap: 5px; text-decoration: none; white-space: nowrap;
+        transition: filter .15s, background .15s;
+    }
+    .ac:hover { filter: brightness(.97); }
+    .ac .ic { width: 15px; height: 15px; }
+    .ac.cprv { background: #ECFDF5; color: #065F46; border-color: #A7F3D0; }
+    .ac.bpmrv { background: #EFF6FF; color: #1E40AF; border-color: #BFDBFE; }
+    .ac.missao { background: #FFFBEB; color: #92400E; border-color: #FDE68A; }
+    .ac.off { opacity: .4; pointer-events: none; }
+    .ac.ico { width: 34px; padding: 0; justify-content: center; }
+    .ac.del { color: #991B1B; }
+    .ac-dir { margin-left: auto; display: flex; gap: 6px; }
+    .op-acoes { flex-wrap: nowrap; }
+    .op-acoes .ac:not(.ico) { padding: 0 9px; }
+    @media (max-width: 359px) { .op-acoes { flex-wrap: wrap; } }
+
+    /* Cronograma */
+    .crono-filtros { margin-top: 10px; }
+    .mes { margin-top: 20px; scroll-margin-top: calc(var(--appbar-h) + var(--safe-t) + 80px); }
+    .mes-head { display: flex; align-items: center; gap: 8px; margin: 0 2px 9px; font-size: 12px; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; color: var(--ink-2); }
+    .mes-head .ic { width: 15px; height: 15px; color: var(--faint); }
+    .mes-head .q { margin-left: auto; font-size: 11px; font-weight: 600; letter-spacing: 0; text-transform: none; color: var(--faint); }
+    .mes-atual { font-size: 10px; font-weight: 800; letter-spacing: .05em; padding: 2px 8px; border-radius: 999px; background: #FBBF24; color: #1C1917; }
+    .mes.atual .mes-head { color: var(--ink); }
+    .mes.atual .mes-head .ic { color: #D97706; }
+    .crono { position: relative; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); padding: 13px 14px 12px 18px; box-shadow: var(--sh-1); display: flex; flex-direction: column; gap: 9px; overflow: hidden; min-width: 0; }
+    .crono::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: var(--c); }
+    .crono.ordinaria { --c: #3B82F6; } .crono.tematica { --c: #8B5CF6; }
+    .tipo { flex: none; height: 22px; padding: 0 8px; border-radius: 7px; font-size: 10px; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; display: inline-flex; align-items: center; }
+    .crono.ordinaria .tipo { background: #EFF6FF; color: #1D4ED8; }
+    .crono.tematica .tipo { background: #F5F3FF; color: #6D28D9; }
+    .crono-info { display: grid; gap: 3px; font-size: 12.5px; color: var(--muted); }
+    .crono-info b { color: var(--ink-2); font-weight: 700; }
+    .crono-acoes { display: flex; justify-content: flex-start; }
+    .sem-link { font-size: 12px; color: var(--faint); font-style: italic; }
+
+    /* Formulário */
+    .bloco-opc { padding: 12px; border-radius: 14px; background: var(--surface-2); border: 1px solid var(--line); display: grid; gap: 10px; }
+    .tg { display: flex; align-items: center; justify-content: space-between; gap: 12px; cursor: pointer; }
+    .tg b { display: block; font-size: 13.5px; font-weight: 800; }
+    .tg small { display: block; font-size: 11.5px; color: var(--muted); margin-top: 1px; }
+    .sw { position: relative; width: 48px; height: 28px; flex: none; }
+    .sw input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; z-index: 1; }
+    .sw span { position: absolute; inset: 0; border-radius: 999px; background: #CBD5E1; transition: background .2s; }
+    .sw span::after { content: ""; position: absolute; top: 3px; left: 3px; width: 22px; height: 22px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(15,23,42,.25); transition: transform .2s; }
+    .sw input:checked + span { background: #10B981; }
+    .sw input:checked + span::after { transform: translateX(20px); }
+    .sw input:focus-visible + span { outline: 2px solid #2563EB; outline-offset: 2px; }
+    .sub-opc { display: grid; gap: 8px; padding-top: 10px; border-top: 1px dashed var(--line-2); }
+    .sub-opc .seg-grupo .seg { height: 38px; }
+    .erro-form { margin: 0; font-size: 12.5px; font-weight: 600; color: var(--sin-ink); background: var(--sin-soft); border: 1px solid var(--sin-line); border-radius: 10px; padding: 8px 10px; }
+    .dica .ic { width: 14px; height: 14px; color: var(--faint); vertical-align: -2px; margin-right: 4px; }
+    .input.invalido { border-color: #F87171; box-shadow: 0 0 0 3px rgba(248,113,113,.15); }
+
+    /* Janela da missão */
+    .missao-txt { white-space: pre-line; font-size: 14px; line-height: 1.6; color: var(--ink-2); overflow-wrap: anywhere; }
+    .missao-per { font-size: 12px; color: var(--muted); }
+</style>
+</head>
+<body>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+        <defs>
+            <symbol id="i-escudo" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></symbol>
+            <symbol id="i-sync" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></symbol>
+            <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+            <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+            <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+            <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
+            <symbol id="i-painel" viewBox="0 0 24 24"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></symbol>
+            <symbol id="i-doc" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4M8 13h8M8 17h8M8 9h2"/></symbol>
+            <symbol id="i-alvo" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></symbol>
+            <symbol id="i-lapis" viewBox="0 0 24 24"><path d="M21.17 6.81a1 1 0 0 0-3.98-3.98L3.84 16.17a2 2 0 0 0-.5.83l-1.32 4.35a.5.5 0 0 0 .62.62l4.35-1.32a2 2 0 0 0 .83-.5z"/><path d="m15 5 4 4"/></symbol>
+            <symbol id="i-lixo" viewBox="0 0 24 24"><path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></symbol>
+            <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+            <symbol id="i-chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+            <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="14" height="14" rx="2"/><path d="M4 16a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2"/></symbol>
+            <symbol id="i-inbox" viewBox="0 0 24 24"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></symbol>
+            <symbol id="i-wifi-off" viewBox="0 0 24 24"><path d="m2 2 20 20M8.5 16.5a5 5 0 0 1 7 0M2 8.82a15 15 0 0 1 4.17-2.65M10.66 5c4.01-.36 8.14.9 11.34 3.76M16.85 11.25a10 10 0 0 1 2.22 1.68M5 13a10 10 0 0 1 5.24-2.76M12 20h.01"/></symbol>
+            <symbol id="i-envio" viewBox="0 0 24 24"><path d="M14.54 21.69a.5.5 0 0 0 .94-.03l6.5-19a.5.5 0 0 0-.64-.64l-19 6.5a.5.5 0 0 0-.03.94l7.93 3.18a2 2 0 0 1 1.11 1.11z"/><path d="m21.85 2.15-10.94 10.94"/></symbol>
+        </defs>
+    </svg>
+
+    <!-- Barra superior -->
+    <header class="appbar">
+        <div class="appbar-in">
+            <button type="button" class="brand" id="btnTopo" title="Voltar ao topo">
+                <span class="logo" aria-hidden="true"><svg class="ic"><use href="#i-escudo"/></svg></span>
+                <span>
+                    <span class="titulo">Operações 2026 <span>· BPMRv</span></span>
+                    <span class="status" role="status" aria-live="polite">
+                        <span id="statusDot" class="dot"></span>
+                        <span id="statusTxt" class="status-txt">Conectando…</span>
+                    </span>
+                </span>
+            </button>
+            <div class="acoes-top">
+                <button type="button" class="icon-top" id="btnSync" aria-label="Sincronizar com a planilha" title="Sincronizar com a planilha"><svg class="ic"><use href="#i-sync"/></svg></button>
+                <button type="button" class="btn-novo-top" data-novo><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg>Nova operação</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="wrap">
+        <div class="abas-top" role="tablist" aria-label="Seções">
+            <button type="button" class="aba-top" role="tab" data-view="painel" aria-selected="true"><svg class="ic" aria-hidden="true"><use href="#i-painel"/></svg>Painel geral</button>
+            <button type="button" class="aba-top" role="tab" data-view="crono" aria-selected="false"><svg class="ic" aria-hidden="true"><use href="#i-cal"/></svg>Cronograma anual</button>
+        </div>
+
+        <!-- ═════ PAINEL ═════ -->
+        <section class="view" id="viewPainel">
+            <div class="chips filtros" id="filtros" role="group" aria-label="Filtrar por situação">
+                <button type="button" class="chip" data-f="todas" aria-pressed="true">Todas <span class="n" id="n_todas">0</span></button>
+                <button type="button" class="chip" data-f="ativo" aria-pressed="false"><span class="pt pt-ativo"></span>Em andamento <span class="n" id="n_ativo">0</span></button>
+                <button type="button" class="chip" data-f="futuro" aria-pressed="false"><span class="pt pt-futuro"></span>Em breve <span class="n" id="n_futuro">0</span></button>
+                <button type="button" class="chip" data-f="pendente_dop" aria-pressed="false" id="chipDop"><span class="pt pt-dop"></span>Pendente DOp <span class="n" id="n_pendente_dop">0</span></button>
+                <button type="button" class="chip" data-f="encerrado" aria-pressed="false"><span class="pt pt-enc"></span>Encerradas <span class="n" id="n_encerrado">0</span></button>
+            </div>
+
+            <div class="toolbar" id="toolbar">
+                <label class="busca">
+                    <span class="sr-only">Buscar operação</span>
+                    <svg class="ic" aria-hidden="true"><use href="#i-search"/></svg>
+                    <input id="busca" type="search" class="input" placeholder="Buscar operação pelo nome…" autocomplete="off" enterkeyhint="search">
+                    <button type="button" class="busca-limpar hidden" data-limpar="busca" aria-label="Limpar busca"><svg class="ic"><use href="#i-x"/></svg></button>
+                </label>
+            </div>
+
+            <div class="grid-ops" id="lista" aria-live="polite"></div>
+        </section>
+
+        <!-- ═════ CRONOGRAMA ═════ -->
+        <section class="view" id="viewCrono" hidden>
+            <div class="chips crono-filtros" id="filtrosCrono" role="group" aria-label="Filtrar por tipo">
+                <button type="button" class="chip" data-t="todas" aria-pressed="true">Todas <span class="n" id="nc_todas">0</span></button>
+                <button type="button" class="chip" data-t="ordinaria" aria-pressed="false"><span class="pt pt-futuro"></span>Ordinárias <span class="n" id="nc_ordinaria">0</span></button>
+                <button type="button" class="chip" data-t="tematica" aria-pressed="false"><span class="pt" style="background:#8B5CF6"></span>Temáticas <span class="n" id="nc_tematica">0</span></button>
+            </div>
+            <div class="toolbar" id="toolbarCrono">
+                <label class="busca">
+                    <span class="sr-only">Buscar no cronograma</span>
+                    <svg class="ic" aria-hidden="true"><use href="#i-search"/></svg>
+                    <input id="buscaCrono" type="search" class="input" placeholder="Buscar por nome, mês ou tipo…" autocomplete="off" enterkeyhint="search">
+                    <button type="button" class="busca-limpar hidden" data-limpar="buscaCrono" aria-label="Limpar busca"><svg class="ic"><use href="#i-x"/></svg></button>
+                </label>
+            </div>
+            <div id="listaCrono"></div>
+        </section>
+    </main>
+
+    <button id="btnNovoFab" type="button" class="fab" data-novo aria-label="Nova operação">
+        <svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg><span class="fab-txt">Nova operação</span>
+    </button>
+
+    <!-- Cadastro / edição -->
+    <div id="modalForm" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="formTitulo">
+        <form id="formOperacao" class="sheet" novalidate>
+            <input type="hidden" id="formId">
+            <div class="sheet-handle" aria-hidden="true"></div>
+            <div class="sheet-head">
+                <div>
+                    <h2 id="formTitulo">Nova operação</h2>
+                    <p id="formSub">Preencha os dados da operação</p>
+                </div>
+                <button type="button" class="x" data-fechar="modalForm" aria-label="Fechar"><svg class="ic"><use href="#i-x"/></svg></button>
+            </div>
+            <div class="sheet-body">
+                <div>
+                    <label for="formNome" class="lbl">Nome da operação</label>
+                    <input type="text" id="formNome" class="input" placeholder="Ex.: Operação Corpus Christi" autocomplete="off">
+                </div>
+                <div>
+                    <div class="grid2">
+                        <div>
+                            <label for="formInicio" class="lbl">Início</label>
+                            <input type="date" id="formInicio" class="input">
+                        </div>
+                        <div>
+                            <label for="formFim" class="lbl">Término</label>
+                            <input type="date" id="formFim" class="input">
+                        </div>
+                    </div>
+                    <p class="dica" id="dicaDatas"></p>
+                </div>
+                <div class="grid2">
+                    <div>
+                        <label for="formLinkCprv" class="lbl">Link OS (CPRv)</label>
+                        <input type="url" id="formLinkCprv" class="input" placeholder="https://drive…" inputmode="url" autocomplete="off">
+                    </div>
+                    <div>
+                        <label for="formLinkBpmrv" class="lbl">Link OS (BPMRv)</label>
+                        <input type="url" id="formLinkBpmrv" class="input" placeholder="https://drive…" inputmode="url" autocomplete="off">
+                    </div>
+                </div>
+                <div>
+                    <label for="formMissao" class="lbl">Descrição da missão / diretrizes</label>
+                    <textarea id="formMissao" class="textarea" rows="4" placeholder="Escopo e diretrizes da operação…"></textarea>
+                </div>
+
+                <div class="bloco-opc" data-bloco="Planilha">
+                    <label class="tg">
+                        <span><b>Preencher planilha</b><small>Controle de produtividade em planilha</small></span>
+                        <span class="sw"><input type="checkbox" id="formPlanilhaStatus"><span></span></span>
+                    </label>
+                    <div class="sub-opc" id="subPlanilha">
+                        <div>
+                            <span class="lbl">Responsável</span>
+                            <div class="seg-grupo dois" role="group" aria-label="Responsável pela planilha">
+                                <button type="button" class="seg" data-quem="Planilha" data-valor="BPMRv" aria-pressed="true">BPMRv</button>
+                                <button type="button" class="seg" data-quem="Planilha" data-valor="CPRv" aria-pressed="false">CPRv</button>
+                            </div>
+                        </div>
+                        <input type="text" id="formPlanilhaObs" class="input" placeholder="Observações da planilha (opcional)" autocomplete="off">
+                    </div>
+                </div>
+
+                <div class="bloco-opc" data-bloco="Formulario">
+                    <label class="tg">
+                        <span><b>Preencher formulário</b><small>Formulário de produtividade das equipes</small></span>
+                        <span class="sw"><input type="checkbox" id="formFormularioStatus"><span></span></span>
+                    </label>
+                    <div class="sub-opc" id="subFormulario">
+                        <div>
+                            <span class="lbl">Responsável</span>
+                            <div class="seg-grupo dois" role="group" aria-label="Responsável pelo formulário">
+                                <button type="button" class="seg" data-quem="Formulario" data-valor="BPMRv" aria-pressed="true">BPMRv</button>
+                                <button type="button" class="seg" data-quem="Formulario" data-valor="CPRv" aria-pressed="false">CPRv</button>
+                            </div>
+                        </div>
+                        <input type="text" id="formFormularioObs" class="input" placeholder="Observações do formulário (opcional)" autocomplete="off">
+                    </div>
+                </div>
+
+                <div class="bloco-opc">
+                    <label class="tg">
+                        <span><b>Requer relatório DOp</b><small>Fica pendente após o término até ser enviado</small></span>
+                        <span class="sw"><input type="checkbox" id="formPrecisaDOp"><span></span></span>
+                    </label>
+                    <div class="sub-opc" id="subDOp">
+                        <label class="tg">
+                            <span><b>Relatório já enviado</b><small>Marque quando o relatório for entregue à DOp</small></span>
+                            <span class="sw"><input type="checkbox" id="formRespondidoDOp"><span></span></span>
+                        </label>
+                    </div>
+                </div>
+
+                <p id="erroForm" class="erro-form hidden"></p>
+            </div>
+            <div class="sheet-foot">
+                <button type="button" class="btn" data-fechar="modalForm">Cancelar</button>
+                <button type="submit" class="btn btn-pri" id="btnSalvar"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span>Salvar operação</span></button>
+            </div>
+        </form>
+    </div>
+
+    <!-- Missão -->
+    <div id="modalMissao" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="missaoTitulo">
+        <div class="sheet">
+            <div class="sheet-handle" aria-hidden="true"></div>
+            <div class="sheet-head">
+                <div>
+                    <h2 id="missaoTitulo"></h2>
+                    <p class="missao-per" id="missaoPeriodo"></p>
+                </div>
+                <button type="button" class="x" data-fechar="modalMissao" aria-label="Fechar"><svg class="ic"><use href="#i-x"/></svg></button>
+            </div>
+            <div class="sheet-body">
+                <div class="missao-txt" id="missaoTexto"></div>
+            </div>
+            <div class="sheet-foot">
+                <button type="button" class="btn" id="btnCopiarMissao" style="flex:1"><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg>Copiar texto</button>
+                <button type="button" class="btn btn-pri" data-fechar="modalMissao">Fechar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Confirmação -->
+    <div id="modalConfirma" class="overlay centro hidden">
+        <div role="alertdialog" aria-modal="true" aria-labelledby="confTitulo" class="dialogo">
+            <h2 id="confTitulo"></h2>
+            <p id="confTexto"></p>
+            <div class="acoes">
+                <button type="button" id="confNao" class="btn">Cancelar</button>
+                <button type="button" id="confSim" class="btn btn-pri"></button>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast" role="status" class="toast hidden">
+        <span id="toastTxt"></span>
+        <button type="button" id="toastAcao" class="hidden"></button>
+    </div>
+
+<script>
+'use strict';
+const API_URL = "https://script.google.com/macros/s/AKfycbyMuknO644MpnAOAqCbXkw_jMATwyJcMMiQhp5p9Jmt-6zWBD-f3or4m6kVgO8l_w8/exec";
+const CACHE_KEY = 'dados_operacoes_2026';
+
+/* ========= Utilitários ========= */
+const $ = id => document.getElementById(id);
+const $$ = (sel, raiz = document) => Array.from(raiz.querySelectorAll(sel));
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const semAcento = s => String(s ?? '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim();
+const pad = n => String(n).padStart(2, '0');
+const icone = id => `<svg class="ic" aria-hidden="true"><use href="#${id}"/></svg>`;
+const verdadeiro = v => v === true || /^(true|sim|1)$/i.test(String(v ?? '').trim());
+const DIA = 86400000;
+
+const hoje = new Date();
+const hojeN = new Date(hoje.getFullYear(), hoje.getMonth(), hoje.getDate());
+
+function criarDataLocal(str) {
+    if (!str) return new Date(NaN);
+    let s = String(str).trim();
+    if (s.includes('T')) s = s.split('T')[0];
+    if (s.includes('-')) { const [a, m, d] = s.split('-'); return new Date(+a, +m - 1, +d); }
+    if (s.includes('/')) { const [d, m, a] = s.split('/'); return new Date(+a, +m - 1, +d); }
+    return new Date(s);
+}
+const valida = d => d instanceof Date && !isNaN(d);
+const fmtBR = d => valida(d) ? `${pad(d.getDate())}/${pad(d.getMonth() + 1)}/${d.getFullYear()}` : '--/--/----';
+const fmtCurto = d => valida(d) ? `${pad(d.getDate())}/${pad(d.getMonth() + 1)}` : '--/--';
+const paraInput = d => valida(d) ? `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}` : '';
+const diasEntre = (a, b) => Math.round((b - a) / DIA);
+
+function otimizarLinkDrive(url) {
+    if (!url || typeof url !== 'string') return '';
+    if (url.includes('drive.google.com') && (url.includes('/view') || url.includes('/edit'))) {
+        return url.replace(/\/view\??.*/, '/preview').replace(/\/edit\??.*/, '/preview');
+    }
+    return url;
+}
+const linkSeguro = url => /^https?:\/\//i.test(String(url || '').trim()) ? String(url).trim() : '';
+
+/* ========= Estado ========= */
+let ops = [];
+let cronoDados = [];
+let filtroStatus = 'todas';
+let filtroTipo = 'todas';
+let termo = '';
+let termoCrono = '';
+let viewAtual = 'painel';
+let carregando = false;
+let ultimaSync = 0;
+let jaRolouMesAtual = false;
+const obsAbertas = new Set();
+
+/* ========= Status da conexão ========= */
+function setStatus(estado, texto) {
+    $('statusDot').dataset.s = estado;
+    $('statusTxt').textContent = texto;
+}
+const horaAgora = () => new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+
+/* ========= Situação de cada operação (mesma regra da versão anterior) ========= */
+function calcularStatus(op) {
+    const i = criarDataLocal(op.inicio), f = criarDataLocal(op.fim);
+    op._ini = i; op._fim = f;
+    op._precisaDOp = verdadeiro(op.precisa_dop);
+    op._respondidoDOp = verdadeiro(op.respondido_dop);
+    if (op._precisaDOp && hojeN > f && !op._respondidoDOp) op.status = 'pendente_dop';
+    else if (hojeN >= i && hojeN <= f) op.status = 'ativo';
+    else if (hojeN < i) op.status = 'futuro';
+    else op.status = 'encerrado';
+    op._busca = semAcento(op.nome);
+    return op;
+}
+
+function processarDados(dados) {
+    ops = (dados.operacoesAtuais || []).map(op => calcularStatus({ ...op }));
+    cronoDados = (dados.cronogramaAnual || []).map(c => ({
+        ...c,
+        _tematica: semAcento(c.tipo).includes('tem'),
+        _busca: semAcento(`${c.nome} ${c.mes} ${c.tipo}`)
+    }));
+    render();
+}
+
+/* ========= Comunicação com a planilha ========= */
+async function carregarDados({ silencioso = false } = {}) {
+    if (carregando) return;
+    carregando = true;
+    $('btnSync').setAttribute('aria-busy', 'true');
+    if (!silencioso) setStatus('sync', 'Sincronizando…');
+    try {
+        const ctrl = new AbortController();
+        const t = setTimeout(() => ctrl.abort(), 25000);
+        const resp = await fetch(API_URL, { signal: ctrl.signal, cache: 'no-store' });
+        clearTimeout(t);
+        const dados = await resp.json();
+        try { localStorage.setItem(CACHE_KEY, JSON.stringify(dados)); } catch (e) { }
+        processarDados(dados);
+        ultimaSync = Date.now();
+        setStatus('ok', `Sincronizado às ${horaAgora()}`);
+    } catch (erro) {
+        console.error(erro);
+        setStatus(navigator.onLine ? 'erro' : 'off', navigator.onLine ? 'Falha ao sincronizar · dados salvos' : 'Sem conexão · dados salvos');
+        if (!ops.length && !cronoDados.length) renderErro();
+    } finally {
+        carregando = false;
+        $('btnSync').removeAttribute('aria-busy');
+    }
+}
+
+async function enviar(payload) {
+    // A planilha (Apps Script) não devolve resposta legível neste modo; a confirmação vem da próxima leitura.
+    await fetch(API_URL, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+}
+
+function sincronizarDepois() {
+    setStatus('sync', 'Gravando na planilha…');
+    setTimeout(() => carregarDados({ silencioso: true }), 1500);
+}
+
+/* ========= Painel ========= */
+const PESO = { pendente_dop: 1, ativo: 2, futuro: 3, encerrado: 4 };
+function ordenar(a, b) {
+    if (PESO[a.status] !== PESO[b.status]) return PESO[a.status] - PESO[b.status];
+    if (a.status === 'futuro') return a._ini - b._ini;          // próximas primeiro
+    if (a.status === 'ativo') return a._fim - b._fim;            // terminam antes primeiro
+    return b._fim - a._fim;                                      // encerradas mais recentes primeiro
+}
+
+function textoRelativo(op) {
+    if (op.status === 'ativo') {
+        const d = diasEntre(hojeN, op._fim);
+        return d === 0 ? 'Termina hoje' : d === 1 ? 'Termina amanhã' : `Termina em ${d} dias`;
+    }
+    if (op.status === 'futuro') {
+        const d = diasEntre(hojeN, op._ini);
+        return d === 1 ? 'Começa amanhã' : `Começa em ${d} dias`;
+    }
+    const d = diasEntre(op._fim, hojeN);
+    return d === 1 ? 'Encerrou ontem' : `Encerrou há ${d} dias`;
+}
+
+function progresso(op) {
+    if (op.status === 'futuro') return 0;
+    if (op.status !== 'ativo') return 100;
+    const total = op._fim - op._ini;
+    return total <= 0 ? 100 : Math.round(((hojeN - op._ini) / total) * 100);
+}
+
+function linhaReq(id, rotulo, status, quem, obs) {
+    const sim = String(status || '').toUpperCase() === 'SIM';
+    const chave = `${id}|${rotulo}`;
+    const aberta = obs && obsAbertas.has(chave);
+    const attrs = obs
+        ? ` tem-obs${aberta ? ' aberto' : ''}" role="button" tabindex="0" data-obs="${esc(chave)}" aria-expanded="${aberta}" title="${aberta ? 'Toque para recolher' : 'Toque para ver a observação completa'}`
+        : '';
+    return `<div class="req${attrs}"><span class="rt">${rotulo}</span>
+        <span class="val ${sim ? 'sim' : 'nao'}">${sim ? 'SIM' : 'NÃO'}</span>
+        ${sim && quem ? `<span class="quem">${esc(quem)}</span>` : ''}
+        ${obs ? `<span class="req-obs">${esc(obs)}</span><svg class="ic seta" aria-hidden="true"><use href="#i-chev"/></svg>` : ''}</div>`;
+}
+
+function cardOp(op) {
+    const st = { ativo: 'Em andamento', futuro: 'Em breve', encerrado: 'Encerrada', pendente_dop: 'Pendente DOp' }[op.status];
+    const p = progresso(op);
+    const dias = valida(op._ini) && valida(op._fim) ? diasEntre(op._ini, op._fim) + 1 : 0;
+    const lc = linkSeguro(otimizarLinkDrive(op.link_cprv));
+    const lb = linkSeguro(otimizarLinkDrive(op.link_bpmrv));
+    const dop = op._precisaDOp
+        ? (op.status === 'pendente_dop'
+            ? `<div class="dop-alerta"><span>Relatório DOp não enviado</span><button type="button" data-acao="dop" data-id="${esc(op.id)}">${icone('i-envio')}Marcar enviado</button></div>`
+            : `<div class="req"><span class="rt">Relatório DOp</span><span class="val ${op._respondidoDOp ? 'ok' : 'nao'}">${op._respondidoDOp ? 'ENVIADO' : 'AGUARDANDO TÉRMINO'}</span></div>`)
+        : '';
+    return `<article class="op ${op.status}" data-id="${esc(op.id)}">
+        <div class="op-top">
+            <h3 class="op-nome">${esc(op.nome) || 'Sem nome'}</h3>
+            <span class="st st-${op.status}">${st}</span>
+        </div>
+        <div>
+            <div class="op-per">
+                <span class="datas">${icone('i-cal')}${fmtBR(op._ini)} a ${fmtBR(op._fim)}</span>
+                <span class="rel">${textoRelativo(op)}</span>
+            </div>
+            <div class="barra" style="margin-top:8px"><span style="width:${p}%"></span></div>
+            <div class="barra-info"><span>${p}% concluído</span><span>${dias} ${dias === 1 ? 'dia' : 'dias'}</span></div>
+        </div>
+        <div class="reqs">
+            ${linhaReq(op.id, 'Planilha', op.planilha_status, op.planilha_quem, op.planilha_obs)}
+            ${linhaReq(op.id, 'Formulário', op.formulario_status, op.formulario_quem, op.formulario_obs)}
+            ${dop}
+        </div>
+        <div class="op-acoes">
+            <a class="ac cprv ${lc ? '' : 'off'}" ${lc ? `href="${esc(lc)}" target="_blank" rel="noopener noreferrer"` : 'aria-disabled="true"'} title="${lc ? 'Abrir OS do CPRv' : 'OS do CPRv não informada'}">${icone('i-doc')}CPRv</a>
+            <a class="ac bpmrv ${lb ? '' : 'off'}" ${lb ? `href="${esc(lb)}" target="_blank" rel="noopener noreferrer"` : 'aria-disabled="true"'} title="${lb ? 'Abrir OS do BPMRv' : 'OS do BPMRv não informada'}">${icone('i-doc')}BPMRv</a>
+            <button type="button" class="ac missao" data-acao="missao" data-id="${esc(op.id)}">${icone('i-alvo')}Missão</button>
+            <span class="ac-dir">
+                <button type="button" class="ac ico" data-acao="editar" data-id="${esc(op.id)}" aria-label="Editar ${esc(op.nome)}" title="Editar">${icone('i-lapis')}</button>
+                <button type="button" class="ac ico del" data-acao="excluir" data-id="${esc(op.id)}" aria-label="Excluir ${esc(op.nome)}" title="Excluir">${icone('i-lixo')}</button>
+            </span>
+        </div>
+    </article>`;
+}
+
+function vazio(icon, titulo, texto, extra = '', classe = '') {
+    return `<div class="vazio ${classe}" style="grid-column:1/-1">${icone(icon)}<b>${titulo}</b><p>${texto}</p>${extra}</div>`;
+}
+
+function renderPainel() {
+    const cont = { todas: ops.length, ativo: 0, futuro: 0, pendente_dop: 0, encerrado: 0 };
+    ops.forEach(o => cont[o.status]++);
+    Object.entries(cont).forEach(([k, v]) => { $(`n_${k}`).textContent = v; });
+    $('chipDop').classList.toggle('alerta', cont.pendente_dop > 0);
+    $$('#filtros .chip').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.f === filtroStatus)));
+
+    const q = semAcento(termo);
+    const lista = ops.filter(o => (filtroStatus === 'todas' || o.status === filtroStatus) && (!q || o._busca.includes(q))).sort(ordenar);
+
+    if (!lista.length) {
+        let html;
+        if (!ops.length) html = vazio('i-inbox', 'Nenhuma operação cadastrada', 'Toque em “Nova operação” para cadastrar a primeira.');
+        else if (q) html = vazio('i-search', 'Nenhum resultado', `Nenhuma operação com “${esc(termo)}” nesta categoria.`, `<button type="button" class="btn" data-limpar-tudo>Limpar busca e filtro</button>`);
+        else html = vazio('i-inbox', 'Nenhuma operação nesta categoria', 'Escolha outra situação acima.');
+        $('lista').innerHTML = html;
+        return;
+    }
+    $('lista').innerHTML = lista.map(cardOp).join('');
+}
+
+function renderErro() {
+    $('lista').innerHTML = vazio('i-wifi-off', 'Não foi possível carregar', 'Verifique a conexão e toque em sincronizar.', `<button type="button" class="btn" data-sync>Tentar novamente</button>`, 'erro');
+}
+
+function renderSkeleton() {
+    const b = () => `<div class="op" style="--c:#E2E8F0"><div class="sk" style="height:16px;width:70%"></div><div class="sk" style="height:12px;width:45%"></div><div class="sk" style="height:6px;width:100%"></div><div class="sk" style="height:34px;width:100%"></div></div>`;
+    $('lista').innerHTML = b() + b() + b();
+}
+
+/* ========= Cronograma ========= */
+const MESES = ['JANEIRO', 'FEVEREIRO', 'MARÇO', 'ABRIL', 'MAIO', 'JUNHO', 'JULHO', 'AGOSTO', 'SETEMBRO', 'OUTUBRO', 'NOVEMBRO', 'DEZEMBRO'];
+const idxMes = m => MESES.map(semAcento).indexOf(semAcento(m));
+
+function renderCrono() {
+    const n = { todas: cronoDados.length, ordinaria: 0, tematica: 0 };
+    cronoDados.forEach(c => n[c._tematica ? 'tematica' : 'ordinaria']++);
+    Object.entries(n).forEach(([k, v]) => { $(`nc_${k}`).textContent = v; });
+    $$('#filtrosCrono .chip').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.t === filtroTipo)));
+
+    const cont = $('listaCrono');
+    if (!cronoDados.length) { cont.innerHTML = `<div class="grid-ops">${vazio('i-cal', 'Nenhum cronograma previsto', 'O planejamento anual aparecerá aqui quando for lançado na planilha.')}</div>`; return; }
+    const q = semAcento(termoCrono);
+    const filtrados = cronoDados.filter(c =>
+        (filtroTipo === 'todas' || (filtroTipo === 'tematica') === c._tematica) && (!q || c._busca.includes(q)));
+    if (!filtrados.length) { cont.innerHTML = `<div class="grid-ops">${vazio('i-search', 'Nada encontrado', 'Ajuste a busca ou o filtro de tipo.')}</div>`; return; }
+
+    const grupos = new Map();
+    filtrados.forEach(c => {
+        const m = String(c.mes || 'Sem mês').trim().toUpperCase();
+        if (!grupos.has(m)) grupos.set(m, []);
+        grupos.get(m).push(c);
+    });
+    const ordem = [...grupos.keys()].sort((a, b) => {
+        const ia = idxMes(a), ib = idxMes(b);
+        return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib);
+    });
+    const mesAtual = MESES[hojeN.getMonth()];
+
+    cont.innerHTML = ordem.map(m => {
+        const atual = semAcento(m) === semAcento(mesAtual);
+        const itens = grupos.get(m).map(c => {
+            const link = linkSeguro(otimizarLinkDrive(c.link));
+            return `<article class="crono ${c._tematica ? 'tematica' : 'ordinaria'}">
+                <div class="op-top"><h3 class="op-nome">${esc(c.nome)}</h3><span class="tipo">${esc(c.tipo || (c._tematica ? 'Temática' : 'Ordinária'))}</span></div>
+                <div class="crono-info">
+                    <span><b>Período:</b> ${esc(c.periodo || 'A definir')}</span>
+                    <span><b>Status:</b> ${esc(c.numero_os || 'Em planejamento')}</span>
+                </div>
+                <div class="crono-acoes">${link
+                    ? `<a class="ac bpmrv" href="${esc(link)}" target="_blank" rel="noopener noreferrer">${icone('i-doc')}Abrir OS</a>`
+                    : '<span class="sem-link">OS ainda não disponível</span>'}</div>
+            </article>`;
+        }).join('');
+        const q2 = grupos.get(m).length;
+        return `<section class="mes ${atual ? 'atual' : ''}" ${atual ? 'id="mesAtual"' : ''}>
+            <div class="mes-head">${icone('i-cal')}${esc(m)}${atual ? '<span class="mes-atual">Mês atual</span>' : ''}<span class="q">${q2} ${q2 === 1 ? 'operação' : 'operações'}</span></div>
+            <div class="grid-ops">${itens}</div>
+        </section>`;
+    }).join('');
+
+    if (!jaRolouMesAtual && !q && viewAtual === 'crono' && $('mesAtual')) {
+        jaRolouMesAtual = true;
+        requestAnimationFrame(() => $('mesAtual').scrollIntoView({ behavior: 'smooth', block: 'start' }));
+    }
+}
+
+function render() {
+    renderPainel();
+    if (viewAtual === 'crono') renderCrono();
+}
+
+/* ========= Abas ========= */
+function mudarView(v) {
+    viewAtual = v;
+    $$('.aba-top').forEach(b => b.setAttribute('aria-selected', String(b.dataset.view === v)));
+    $('viewPainel').hidden = v !== 'painel';
+    $('viewCrono').hidden = v !== 'crono';
+    if (v === 'crono') { jaRolouMesAtual = false; renderCrono(); }
+    else window.scrollTo({ top: 0 });
+    try { history.replaceState(null, '', v === 'crono' ? '#cronograma' : '#painel'); } catch (e) { }
+}
+$$('.aba-top').forEach(b => b.addEventListener('click', () => mudarView(b.dataset.view)));
+
+/* ========= Filtros e busca ========= */
+$('filtros').addEventListener('click', e => {
+    const b = e.target.closest('[data-f]');
+    if (!b) return;
+    filtroStatus = b.dataset.f;
+    b.scrollIntoView({ inline: 'nearest', block: 'nearest', behavior: 'smooth' });
+    renderPainel();
+});
+$('filtrosCrono').addEventListener('click', e => {
+    const b = e.target.closest('[data-t]');
+    if (!b) return;
+    filtroTipo = b.dataset.t;
+    renderCrono();
+});
+let tBusca = null;
+$('busca').addEventListener('input', e => {
+    document.querySelector('[data-limpar="busca"]').classList.toggle('hidden', !e.target.value);
+    clearTimeout(tBusca);
+    tBusca = setTimeout(() => { termo = e.target.value; renderPainel(); }, 120);
+});
+$('buscaCrono').addEventListener('input', e => {
+    document.querySelector('[data-limpar="buscaCrono"]').classList.toggle('hidden', !e.target.value);
+    clearTimeout(tBusca);
+    tBusca = setTimeout(() => { termoCrono = e.target.value; renderCrono(); }, 120);
+});
+$$('[data-limpar]').forEach(b => b.addEventListener('click', () => {
+    const inp = $(b.dataset.limpar);
+    inp.value = '';
+    inp.dispatchEvent(new Event('input'));
+    inp.focus();
+}));
+$$('input[type=search]').forEach(i => i.addEventListener('keydown', e => { if (e.key === 'Enter') i.blur(); }));
+
+/* ========= Ações dos cartões ========= */
+$('lista').addEventListener('click', e => {
+    if (e.target.closest('[data-sync]')) { carregarDados(); return; }
+    if (e.target.closest('[data-limpar-tudo]')) {
+        $('busca').value = ''; termo = ''; filtroStatus = 'todas';
+        document.querySelector('[data-limpar="busca"]').classList.add('hidden');
+        renderPainel(); return;
+    }
+    const linha = e.target.closest('[data-obs]');
+    if (linha) { alternarObs(linha); return; }
+    const b = e.target.closest('[data-acao]');
+    if (!b) return;
+    const op = ops.find(o => String(o.id) === b.dataset.id);
+    if (!op) return;
+    if (b.dataset.acao === 'missao') abrirMissao(op);
+    else if (b.dataset.acao === 'editar') abrirForm(op);
+    else if (b.dataset.acao === 'excluir') excluir(op);
+    else if (b.dataset.acao === 'dop') marcarDopEnviado(op);
+});
+
+function alternarObs(linha) {
+    // Se o usuário selecionou parte do texto para copiar, não fecha a linha
+    if (String(getSelection()).length && linha.classList.contains('aberto')) return;
+    const aberta = linha.classList.toggle('aberto');
+    linha.setAttribute('aria-expanded', String(aberta));
+    linha.title = aberta ? 'Toque para recolher' : 'Toque para ver a observação completa';
+    if (aberta) obsAbertas.add(linha.dataset.obs); else obsAbertas.delete(linha.dataset.obs);
+}
+$('lista').addEventListener('keydown', e => {
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    const linha = e.target.closest('[data-obs]');
+    if (!linha || linha !== e.target) return;
+    e.preventDefault();
+    alternarObs(linha);
+});
+
+/* ========= Janelas, confirmação e avisos ========= */
+let focoAnterior = null;
+function abrir(id) {
+    focoAnterior = document.activeElement;
+    $(id).classList.remove('hidden');
+    document.body.classList.add('travado');
+    const corpo = $(id).querySelector('.sheet-body');
+    if (corpo) corpo.scrollTop = 0;
+}
+function fechar(id) {
+    $(id).classList.add('hidden');
+    if (!document.querySelector('.overlay:not(.hidden)')) {
+        document.body.classList.remove('travado');
+        if (focoAnterior && document.contains(focoAnterior)) focoAnterior.focus({ preventScroll: true });
+    }
+}
+let resolverConfirma = null;
+$$('[data-fechar]').forEach(b => b.addEventListener('click', () => fechar(b.dataset.fechar)));
+$$('.overlay').forEach(o => o.addEventListener('mousedown', e => {
+    if (e.target !== o) return;
+    if (o.id === 'modalConfirma') resolverConfirma?.(false); else fechar(o.id);
+}));
+document.addEventListener('keydown', e => {
+    if (e.key !== 'Escape') return;
+    if (!$('modalConfirma').classList.contains('hidden')) { resolverConfirma?.(false); return; }
+    const aberto = [...document.querySelectorAll('.overlay:not(.hidden)')].pop();
+    if (aberto) fechar(aberto.id);
+});
+
+function confirmar({ titulo, texto, ok = 'Confirmar', perigo = false }) {
+    return new Promise(resolve => {
+        $('confTitulo').textContent = titulo;
+        $('confTexto').textContent = texto;
+        const sim = $('confSim');
+        sim.textContent = ok;
+        sim.className = `btn ${perigo ? 'btn-dan-cheio' : 'btn-pri'}`;
+        const fim = v => { resolverConfirma = null; fechar('modalConfirma'); resolve(v); };
+        resolverConfirma = fim;
+        sim.onclick = () => fim(true);
+        $('confNao').onclick = () => fim(false);
+        abrir('modalConfirma');
+        setTimeout(() => $('confNao').focus(), 50);
+    });
+}
+
+let toastTimer = null;
+function toast(msg, ms = 3600) {
+    $('toastTxt').textContent = msg;
+    const t = $('toast');
+    t.classList.add('hidden');
+    void t.offsetWidth;
+    t.classList.remove('hidden');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => t.classList.add('hidden'), ms);
+}
+
+/* ========= Missão ========= */
+let missaoAtual = '';
+function abrirMissao(op) {
+    $('missaoTitulo').textContent = op.nome;
+    $('missaoPeriodo').textContent = `${fmtBR(op._ini)} a ${fmtBR(op._fim)}`;
+    missaoAtual = op.missao || '';
+    $('missaoTexto').textContent = missaoAtual || 'Nenhuma descrição de missão cadastrada.';
+    abrir('modalMissao');
+}
+$('btnCopiarMissao').addEventListener('click', async () => {
+    if (!missaoAtual) return;
+    try { await navigator.clipboard.writeText(missaoAtual); toast('Texto da missão copiado.'); }
+    catch (e) {
+        const r = document.createRange(); r.selectNodeContents($('missaoTexto'));
+        const s = getSelection(); s.removeAllRanges(); s.addRange(r);
+        toast(document.execCommand('copy') ? 'Texto da missão copiado.' : 'Texto selecionado: copie manualmente.');
+    }
+});
+
+/* ========= Formulário ========= */
+const quem = { Planilha: 'BPMRv', Formulario: 'BPMRv' };
+
+function syncQuem() {
+    $$('[data-quem]').forEach(b => b.setAttribute('aria-pressed', String(quem[b.dataset.quem] === b.dataset.valor)));
+}
+$$('[data-quem]').forEach(b => b.addEventListener('click', () => { quem[b.dataset.quem] = b.dataset.valor; syncQuem(); }));
+
+function atualizarBlocos() {
+    $('subPlanilha').classList.toggle('hidden', !$('formPlanilhaStatus').checked);
+    $('subFormulario').classList.toggle('hidden', !$('formFormularioStatus').checked);
+    $('subDOp').classList.toggle('hidden', !$('formPrecisaDOp').checked);
+    if (!$('formPrecisaDOp').checked) $('formRespondidoDOp').checked = false;
+}
+['formPlanilhaStatus', 'formFormularioStatus', 'formPrecisaDOp'].forEach(id => $(id).addEventListener('change', atualizarBlocos));
+
+function atualizarDicaDatas() {
+    const i = $('formInicio').value, f = $('formFim').value;
+    const d = $('dicaDatas');
+    $('formFim').classList.remove('invalido');
+    if (!i || !f) { d.textContent = ''; return true; }
+    const n = diasEntre(criarDataLocal(i), criarDataLocal(f)) + 1;
+    if (n < 1) {
+        d.innerHTML = `<span style="color:var(--sin-ink);font-weight:600">O término está antes do início.</span>`;
+        $('formFim').classList.add('invalido');
+        return false;
+    }
+    d.innerHTML = `${icone('i-cal')}Duração de ${n} ${n === 1 ? 'dia' : 'dias'}`;
+    return true;
+}
+['formInicio', 'formFim'].forEach(id => $(id).addEventListener('input', atualizarDicaDatas));
+$('formInicio').addEventListener('change', () => { if (!$('formFim').value) $('formFim').value = $('formInicio').value; atualizarDicaDatas(); });
+
+function erroForm(msg, campo) {
+    $('erroForm').textContent = msg;
+    $('erroForm').classList.toggle('hidden', !msg);
+    if (campo) { $(campo).focus(); $(campo).classList.add('invalido'); setTimeout(() => $(campo).classList.remove('invalido'), 2500); }
+}
+
+function abrirForm(op = null) {
+    $('formOperacao').reset();
+    erroForm('');
+    $('formId').value = op ? op.id : '';
+    $('formTitulo').textContent = op ? 'Editar operação' : 'Nova operação';
+    $('formSub').textContent = op ? op.nome : 'Preencha os dados da operação';
+    $('btnSalvar').lastElementChild.textContent = op ? 'Salvar alterações' : 'Salvar operação';
+    if (op) {
+        $('formNome').value = op.nome || '';
+        $('formInicio').value = paraInput(op._ini);
+        $('formFim').value = paraInput(op._fim);
+        $('formLinkCprv').value = op.link_cprv || '';
+        $('formLinkBpmrv').value = op.link_bpmrv || '';
+        $('formMissao').value = op.missao || '';
+        $('formPlanilhaStatus').checked = String(op.planilha_status).toUpperCase() === 'SIM';
+        $('formPlanilhaObs').value = op.planilha_obs || '';
+        $('formFormularioStatus').checked = String(op.formulario_status).toUpperCase() === 'SIM';
+        $('formFormularioObs').value = op.formulario_obs || '';
+        $('formPrecisaDOp').checked = op._precisaDOp;
+        $('formRespondidoDOp').checked = op._respondidoDOp;
+        quem.Planilha = op.planilha_quem === 'CPRv' ? 'CPRv' : 'BPMRv';
+        quem.Formulario = op.formulario_quem === 'CPRv' ? 'CPRv' : 'BPMRv';
+    } else {
+        quem.Planilha = 'BPMRv';
+        quem.Formulario = 'BPMRv';
+    }
+    syncQuem();
+    atualizarBlocos();
+    atualizarDicaDatas();
+    abrir('modalForm');
+    if (!op && matchMedia('(hover: hover)').matches) setTimeout(() => $('formNome').focus(), 80);
+}
+$$('[data-novo]').forEach(b => b.addEventListener('click', () => abrirForm()));
+
+function montarPayload(base) {
+    return {
+        action: 'salvar',
+        id: base.id,
+        nome: base.nome,
+        inicio: base.inicio,
+        fim: base.fim,
+        link_cprv: base.link_cprv || '',
+        link_bpmrv: base.link_bpmrv || '',
+        missao: base.missao || '',
+        planilha_status: base.planilha_status === 'SIM' ? 'SIM' : 'NÃO',
+        planilha_quem: base.planilha_status === 'SIM' ? (base.planilha_quem || 'BPMRv') : '',
+        planilha_obs: base.planilha_status === 'SIM' ? (base.planilha_obs || '') : '',
+        formulario_status: base.formulario_status === 'SIM' ? 'SIM' : 'NÃO',
+        formulario_quem: base.formulario_status === 'SIM' ? (base.formulario_quem || 'BPMRv') : '',
+        formulario_obs: base.formulario_status === 'SIM' ? (base.formulario_obs || '') : '',
+        precisa_dop: !!base.precisa_dop,
+        respondido_dop: !!base.precisa_dop && !!base.respondido_dop
+    };
+}
+
+// Atualiza a tela na hora (antes de a planilha confirmar) e grava em seguida
+function aplicarLocal(payload) {
+    const novo = calcularStatus({ ...payload });
+    const i = ops.findIndex(o => String(o.id) === String(payload.id));
+    if (i >= 0) ops[i] = novo; else ops.push(novo);
+    renderPainel();
+}
+
+$('formOperacao').addEventListener('submit', async e => {
+    e.preventDefault();
+    const nome = $('formNome').value.trim();
+    const inicio = $('formInicio').value, fim = $('formFim').value;
+    if (!nome) return erroForm('Informe o nome da operação.', 'formNome');
+    if (!inicio) return erroForm('Informe a data de início.', 'formInicio');
+    if (!fim) return erroForm('Informe a data de término.', 'formFim');
+    if (!atualizarDicaDatas()) return erroForm('A data de término não pode ser anterior à data de início.', 'formFim');
+    if (!$('formMissao').value.trim()) return erroForm('Descreva a missão / diretrizes da operação.', 'formMissao');
+    for (const id of ['formLinkCprv', 'formLinkBpmrv']) {
+        const v = $(id).value.trim();
+        if (v && !/^https?:\/\//i.test(v)) return erroForm('Os links das OS devem começar com https://', id);
+    }
+    if (!navigator.onLine) return erroForm('Sem conexão com a internet. A operação não pode ser gravada agora.');
+    erroForm('');
+
+    const editando = !!$('formId').value;
+    const payload = montarPayload({
+        id: $('formId').value || ('op_' + Date.now()),
+        nome, inicio, fim,
+        link_cprv: $('formLinkCprv').value.trim(),
+        link_bpmrv: $('formLinkBpmrv').value.trim(),
+        missao: $('formMissao').value.trim(),
+        planilha_status: $('formPlanilhaStatus').checked ? 'SIM' : 'NÃO',
+        planilha_quem: quem.Planilha,
+        planilha_obs: $('formPlanilhaObs').value.trim(),
+        formulario_status: $('formFormularioStatus').checked ? 'SIM' : 'NÃO',
+        formulario_quem: quem.Formulario,
+        formulario_obs: $('formFormularioObs').value.trim(),
+        precisa_dop: $('formPrecisaDOp').checked,
+        respondido_dop: $('formRespondidoDOp').checked
+    });
+
+    const btn = $('btnSalvar');
+    btn.disabled = true;
+    try {
+        await enviar(payload);
+        aplicarLocal(payload);
+        fechar('modalForm');
+        toast(editando ? 'Alterações salvas.' : 'Operação cadastrada.');
+        sincronizarDepois();
+    } catch (err) {
+        console.error(err);
+        erroForm('Falha ao gravar na planilha. Verifique a conexão e tente novamente.');
+    } finally {
+        btn.disabled = false;
+    }
+});
+
+async function excluir(op) {
+    const ok = await confirmar({ titulo: 'Excluir operação', texto: `Remover “${op.nome}” permanentemente? Esta ação não pode ser desfeita.`, ok: 'Excluir', perigo: true });
+    if (!ok) return;
+    if (!navigator.onLine) return toast('Sem conexão: a exclusão não pôde ser feita.');
+    try {
+        await enviar({ action: 'excluir', id: op.id });
+        ops = ops.filter(o => o !== op);
+        renderPainel();
+        toast('Operação excluída.');
+        sincronizarDepois();
+    } catch (e) { console.error(e); toast('Falha ao excluir. Tente novamente.'); }
+}
+
+async function marcarDopEnviado(op) {
+    const ok = await confirmar({ titulo: 'Relatório DOp enviado', texto: `Confirmar que o relatório da “${op.nome}” foi enviado à DOp?`, ok: 'Confirmar' });
+    if (!ok) return;
+    if (!navigator.onLine) return toast('Sem conexão: não foi possível atualizar.');
+    const payload = montarPayload({ ...op, precisa_dop: true, respondido_dop: true });
+    try {
+        await enviar(payload);
+        aplicarLocal(payload);
+        toast('Relatório DOp marcado como enviado.');
+        sincronizarDepois();
+    } catch (e) { console.error(e); toast('Falha ao atualizar. Tente novamente.'); }
+}
+
+/* ========= Rolagem e atalhos ========= */
+let ultimoY = window.scrollY, rafRol = 0;
+window.addEventListener('scroll', () => {
+    if (rafRol) return;
+    rafRol = requestAnimationFrame(() => {
+        rafRol = 0;
+        const y = window.scrollY, fab = $('btnNovoFab');
+        if (y > 140 && y > ultimoY + 6) fab.classList.add('compacto');
+        else if (y < ultimoY - 6 || y <= 140) fab.classList.remove('compacto');
+        ultimoY = y;
+        for (const id of ['toolbar', 'toolbarCrono']) {
+            const tb = $(id);
+            if (!tb.offsetParent) continue;
+            const topo = parseFloat(getComputedStyle(tb).top || '0');
+            tb.classList.toggle('fixa', y > 0 && tb.getBoundingClientRect().top <= topo + .5);
+        }
+    });
+}, { passive: true });
+$('btnTopo').addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+$('btnSync').addEventListener('click', () => carregarDados());
+document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible' && Date.now() - ultimaSync > 10 * 60 * 1000) carregarDados({ silencioso: true });
+});
+window.addEventListener('online', () => carregarDados({ silencioso: true }));
+window.addEventListener('offline', () => setStatus('off', 'Sem conexão · dados salvos'));
+
+/* ========= Início ========= */
+(function iniciar() {
+    let temCache = false;
+    try {
+        const c = localStorage.getItem(CACHE_KEY);
+        if (c) { processarDados(JSON.parse(c)); temCache = true; setStatus('sync', 'Dados salvos · atualizando…'); }
+    } catch (e) { }
+    if (!temCache) renderSkeleton();
+    if (location.hash === '#cronograma') mudarView('crono');
+    carregarDados({ silencioso: temCache });
+})();
+</script>
+</body>
+</html>
