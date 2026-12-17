@@ -1,0 +1,2853 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0F172A">
+<title>Releases de Operações · BPMRv</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🚔</text></svg>">
+<link rel="preconnect" href="https://script.google.com" crossorigin>
+<link rel="preconnect" href="https://script.googleusercontent.com" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Barlow+Condensed:wght@600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Barlow+Condensed:wght@600;700;800&display=swap" rel="stylesheet"></noscript>
+
+<style>
+:root {
+    --bg: #F3F5F9; --surface: #FFFFFF; --surface-2: #F8FAFC;
+    --ink: #0F172A; --ink-2: #334155; --muted: #64748B; --faint: #94A3B8;
+    --line: #E2E8F0; --line-2: #CBD5E1;
+    --navy: #0F172A; --navy-2: #1E293B;
+    --sin: #DC2626; --sin-soft: #FEF2F2; --sin-line: #FECACA; --sin-ink: #991B1B;
+    --alc: #D97706; --alc-soft: #FFFBEB; --alc-line: #FDE68A; --alc-ink: #92400E;
+    --ok: #059669; --ok-soft: #ECFDF5; --ok-line: #A7F3D0; --ok-ink: #065F46;
+    --azul: #1D4ED8; --azul-soft: #EFF6FF; --azul-line: #BFDBFE;
+    --r: 12px; --r-lg: 16px;
+    --sh-1: 0 1px 2px rgba(15,23,42,.05), 0 1px 3px rgba(15,23,42,.04);
+    --sh-2: 0 8px 22px rgba(15,23,42,.10), 0 2px 6px rgba(15,23,42,.06);
+    --sh-3: 0 18px 40px rgba(15,23,42,.24), 0 4px 10px rgba(15,23,42,.10);
+    --appbar-h: 58px;
+    --font: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    --font-num: 'Barlow Condensed', 'Inter', system-ui, sans-serif;
+    --safe-b: env(safe-area-inset-bottom, 0px);
+    --safe-t: env(safe-area-inset-top, 0px);
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font); font-size: 14px; line-height: 1.45; -webkit-font-smoothing: antialiased; -webkit-tap-highlight-color: transparent; padding-bottom: calc(108px + var(--safe-b)); }
+body.travado { overflow: hidden; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; touch-action: manipulation; }
+button:disabled { opacity: .55; cursor: default; }
+.hidden { display: none !important; }
+:focus-visible { outline: 2px solid #2563EB; outline-offset: 2px; }
+.num { font-family: var(--font-num); font-variant-numeric: tabular-nums; }
+.ic { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+body.so-leitura [data-escrita], body.so-leitura .fab, body.so-leitura #btnAcaoTop { display: none !important; }
+
+/* ───── Barra superior ───── */
+.appbar { position: sticky; top: 0; z-index: 30; background: var(--navy); color: #fff; padding-top: var(--safe-t); box-shadow: 0 6px 18px rgba(15,23,42,.18); }
+.appbar-in { max-width: 1280px; margin: 0 auto; height: var(--appbar-h); padding: 0 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.brand { display: flex; align-items: center; gap: 11px; min-width: 0; background: none; border: 0; padding: 0; text-align: left; color: inherit; }
+.logo { width: 38px; height: 38px; border-radius: 12px; flex: none; display: grid; place-items: center; background: linear-gradient(145deg, #1E293B, #0B1220); border: 1px solid #334155; color: #FBBF24; }
+.brand .titulo { display: block; font-size: 15.5px; font-weight: 800; letter-spacing: -.01em; line-height: 1.1; white-space: nowrap; }
+.brand .titulo span { color: #94A3B8; font-weight: 600; }
+.status { margin: 4px 0 0; display: flex; align-items: center; gap: 6px; font-size: 11px; color: #94A3B8; min-width: 0; }
+.status-txt { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.dot { width: 7px; height: 7px; border-radius: 50%; background: #64748B; flex: none; }
+.dot[data-s="ok"] { background: #34D399; box-shadow: 0 0 0 3px rgba(52,211,153,.18); }
+.dot[data-s="sync"] { background: #FBBF24; animation: pulsar 1.2s infinite; }
+.dot[data-s="off"], .dot[data-s="local"] { background: #FBBF24; }
+.dot[data-s="erro"] { background: #F87171; }
+@keyframes pulsar { 50% { opacity: .35; } }
+.acoes-top { display: flex; align-items: center; gap: 8px; }
+.icon-top { width: 40px; height: 40px; border-radius: 12px; flex: none; display: grid; place-items: center; border: 1px solid rgba(255,255,255,.18); background: rgba(255,255,255,.08); color: #fff; transition: background .15s; }
+.icon-top:hover { background: rgba(255,255,255,.16); }
+.icon-top[aria-busy="true"] .ic { animation: girar .9s linear infinite; }
+@keyframes girar { to { transform: rotate(360deg); } }
+.btn-novo-top { display: none; }
+@media (min-width: 760px) {
+    .btn-novo-top { display: inline-flex; height: 40px; padding: 0 14px; border-radius: 12px; border: 1px solid #F59E0B; background: #FBBF24; color: #1C1917; font-size: 12.5px; font-weight: 800; align-items: center; gap: 6px; }
+    .btn-novo-top:hover { background: #F59E0B; }
+    .btn-novo-top .ic { stroke-width: 2.6; }
+}
+
+/* ───── Conteúdo ───── */
+.wrap { max-width: 1280px; margin: 0 auto; padding: 14px 16px 0; }
+.view[hidden] { display: none !important; }
+.aviso-local { display: flex; gap: 10px; align-items: flex-start; padding: 10px 12px; border-radius: 12px; background: var(--alc-soft); border: 1px solid var(--alc-line); color: var(--alc-ink); font-size: 12.5px; margin-bottom: 12px; }
+.aviso-local .ic { width: 17px; height: 17px; margin-top: 1px; }
+.aviso-local button { margin-left: auto; flex: none; border: 1px solid var(--alc); background: transparent; color: var(--alc-ink); border-radius: 8px; height: 30px; padding: 0 10px; font-size: 12px; font-weight: 800; }
+
+.chips { display: flex; gap: 8px; overflow-x: auto; margin: 0 -16px; padding: 2px 16px 4px; scrollbar-width: none; }
+.chips::-webkit-scrollbar { display: none; }
+.chip { flex: none; height: 36px; padding: 0 15px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--ink-2); font-size: 13px; font-weight: 600; display: inline-flex; align-items: center; gap: 7px; transition: background .18s, color .18s, border-color .18s; }
+.chip[aria-pressed="true"] { background: var(--navy); border-color: var(--navy); color: #fff; box-shadow: 0 4px 12px rgba(15,23,42,.2); }
+.chip .n { font-size: 11px; font-weight: 800; padding: 1px 7px; border-radius: 999px; background: #F1F5F9; color: var(--ink-2); }
+.chip[aria-pressed="true"] .n { background: rgba(255,255,255,.18); color: #fff; }
+.pt { width: 8px; height: 8px; border-radius: 50%; flex: none; }
+.pt-ativo { background: #10B981; } .pt-futuro { background: #3B82F6; } .pt-enc { background: #94A3B8; }
+
+.lbl { display: block; font-size: 11px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; margin-bottom: 5px; }
+.input, .select, .textarea { width: 100%; height: 46px; padding: 0 13px; border-radius: var(--r); border: 1px solid var(--line-2); background: var(--surface); color: var(--ink); font-size: 16px; font-weight: 600; transition: border-color .15s, box-shadow .15s; -webkit-appearance: none; appearance: none; min-width: 0; }
+.input[readonly] { background: var(--surface-2); color: var(--ink-2); }
+.select { padding-right: 38px; text-overflow: ellipsis; background: var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2364748B' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 12px center / 16px; }
+.textarea { height: auto; min-height: 84px; padding: 11px 13px; font-weight: 500; resize: vertical; line-height: 1.4; }
+.textarea[readonly] { background: var(--surface-2); color: var(--ink-2); }
+.input:focus, .select:focus, .textarea:focus { outline: none; border-color: #64748B; box-shadow: 0 0 0 3px rgba(100,116,139,.18); }
+.input.invalido, .select.invalido, .textarea.invalido { border-color: #F87171; box-shadow: 0 0 0 3px rgba(248,113,113,.15); }
+::placeholder { color: var(--faint); font-weight: 500; }
+input[type=search]::-webkit-search-cancel-button { display: none; }
+input[type=date] { min-height: 46px; }
+input[type=date]::-webkit-date-and-time-value { text-align: left; }
+.dica { margin: 5px 0 0; font-size: 11.5px; color: var(--muted); }
+.link-btn { border: 0; background: none; padding: 4px 0; font-size: 12.5px; font-weight: 800; color: var(--azul); }
+
+.toolbar { position: sticky; top: calc(var(--appbar-h) + var(--safe-t)); z-index: 20; margin: 12px -16px 0; padding: 10px 16px; background: rgba(243,245,249,.9); -webkit-backdrop-filter: saturate(1.4) blur(12px); backdrop-filter: saturate(1.4) blur(12px); }
+.busca { position: relative; display: block; }
+.busca > .ic { position: absolute; left: 13px; top: 50%; transform: translateY(-50%); color: var(--faint); width: 17px; height: 17px; pointer-events: none; }
+.busca .input { padding-left: 40px; height: 44px; font-weight: 500; border-color: var(--line); box-shadow: var(--sh-1); }
+
+.seg-grupo { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 3px; padding: 3px; border-radius: 13px; background: #E2E8F0; }
+.seg { height: 40px; border: 0; border-radius: 10px; background: transparent; color: var(--muted); font-size: 13px; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 6px; white-space: nowrap; min-width: 0; padding: 0 4px; transition: background .18s, color .18s; }
+.seg .ic { width: 16px; height: 16px; }
+.seg[aria-pressed="true"], .seg[aria-selected="true"] { background: var(--surface); color: var(--ink); box-shadow: 0 1px 3px rgba(15,23,42,.14); }
+#cntPend { min-width: 20px; height: 20px; display: inline-grid; place-items: center; padding: 0 6px; border-radius: 999px; background: var(--sin); color: #fff; font-size: 11px; font-weight: 800; line-height: 1; }
+@media (max-width: 420px) { .seg .ic { display: none; } .seg { font-size: 12.5px; } }
+
+/* ───── Cartões de operação ───── */
+.grid-ops { display: grid; gap: 12px; margin-top: 6px; }
+@media (min-width: 760px) { .grid-ops { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; } }
+@media (min-width: 1180px) { .grid-ops { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.op { position: relative; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); padding: 14px 14px 12px 18px; box-shadow: var(--sh-1); display: flex; flex-direction: column; gap: 11px; overflow: hidden; min-width: 0; transition: box-shadow .15s, border-color .15s; }
+.op:hover { box-shadow: var(--sh-2); border-color: var(--line-2); }
+.op::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: var(--c); }
+.ativo { --c: #10B981; } .futuro { --c: #3B82F6; } .encerrado { --c: #94A3B8; }
+.op-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+.op-nome { margin: 0; font-size: 15px; font-weight: 800; line-height: 1.28; letter-spacing: -.01em; overflow-wrap: anywhere; }
+.op-ed { display: inline-flex; gap: 6px; align-items: center; flex-wrap: wrap; margin-top: 4px; font-size: 11px; font-weight: 800; letter-spacing: .04em; color: var(--muted); text-transform: uppercase; }
+.vinc { display: inline-flex; align-items: center; gap: 4px; height: 20px; padding: 0 7px; border-radius: 6px; background: var(--azul-soft); color: var(--azul); border: 1px solid var(--azul-line); font-size: 10px; font-weight: 800; letter-spacing: .03em; text-transform: uppercase; }
+.vinc .ic { width: 11px; height: 11px; stroke-width: 2.6; }
+.vinc.ausente { background: var(--alc-soft); color: var(--alc-ink); border-color: var(--alc-line); }
+.st { flex: none; display: inline-flex; align-items: center; gap: 5px; height: 24px; padding: 0 9px; border-radius: 999px; font-size: 10.5px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; border: 1px solid transparent; white-space: nowrap; }
+.st::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.st-ativo { background: #ECFDF5; color: #047857; border-color: #A7F3D0; }
+.st-futuro { background: #EFF6FF; color: #1D4ED8; border-color: #BFDBFE; }
+.st-encerrado { background: #F1F5F9; color: #475569; border-color: #E2E8F0; }
+.op-per { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; font-size: 12.5px; }
+.op-per .datas { display: flex; align-items: center; gap: 6px; font-weight: 700; color: var(--ink-2); }
+.op-per .datas .ic { width: 15px; height: 15px; color: var(--faint); }
+.op-per .rel { font-size: 11.5px; font-weight: 700; color: var(--muted); }
+.barra { height: 6px; background: #EEF2F6; border-radius: 9px; overflow: hidden; }
+.barra span { display: block; height: 100%; background: var(--c, var(--navy)); border-radius: 9px; transition: width .3s; }
+.barra-info { display: flex; justify-content: space-between; margin-top: 4px; font-size: 11px; color: var(--muted); font-weight: 600; gap: 8px; }
+.mini-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.ms { padding: 7px 9px; border-radius: 10px; background: var(--surface-2); border: 1px solid #EEF2F6; min-width: 0; }
+.ms b { display: block; font-family: var(--font-num); font-size: 22px; font-weight: 800; line-height: 1; }
+.ms span { display: block; font-size: 10.5px; font-weight: 700; color: var(--muted); margin-top: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ms.alerta { background: var(--sin-soft); border-color: var(--sin-line); }
+.ms.alerta b { color: var(--sin-ink); }
+.ms.cheio { background: var(--ok-soft); border-color: var(--ok-line); }
+.ms.cheio b { color: var(--ok-ink); }
+.op-acoes { display: flex; gap: 6px; align-items: center; padding-top: 11px; border-top: 1px solid #EEF2F6; margin-top: auto; }
+.ac { height: 36px; padding: 0 11px; border-radius: 9px; border: 1px solid var(--line); background: var(--surface); font-size: 12px; font-weight: 700; color: var(--ink-2); display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; transition: filter .15s, background .15s; }
+.ac:hover { filter: brightness(.97); }
+.ac .ic { width: 15px; height: 15px; }
+.ac.pri { background: var(--navy); border-color: var(--navy); color: #fff; }
+.ac.amb { background: #FFFBEB; color: #92400E; border-color: #FDE68A; }
+.ac.ico { width: 36px; padding: 0; justify-content: center; }
+.ac.del { color: #991B1B; }
+.ac-dir { margin-left: auto; display: flex; gap: 6px; }
+
+/* ───── Detalhe da operação ───── */
+.op-cab { display: flex; align-items: flex-start; gap: 10px; }
+.voltar { width: 40px; height: 40px; flex: none; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); display: grid; place-items: center; color: var(--ink-2); box-shadow: var(--sh-1); }
+.voltar .ic { transform: rotate(90deg); }
+.op-cab h1 { margin: 0; font-size: 21px; font-weight: 800; letter-spacing: -.02em; line-height: 1.15; overflow-wrap: anywhere; }
+.op-cab .sub { margin-top: 4px; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; font-size: 12.5px; color: var(--muted); font-weight: 600; }
+.op-cab .menu { margin-left: auto; display: flex; gap: 6px; flex: none; }
+.resumo { margin-top: 12px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+@media (max-width: 560px) { .resumo { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.rs { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 10px 12px; box-shadow: var(--sh-1); min-width: 0; }
+.rs b { display: block; font-family: var(--font-num); font-size: 28px; font-weight: 800; line-height: 1; }
+.rs span { display: block; font-size: 11px; font-weight: 700; color: var(--muted); margin-top: 4px; }
+.abas-op { margin-top: 14px; }
+.filtros-linha { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 12px; }
+.filtros-linha .select { height: 42px; font-size: 14px; }
+.dica-colar { display: flex; gap: 8px; align-items: center; margin: 10px 2px 0; font-size: 12px; color: var(--muted); }
+.dica-colar .ic { width: 15px; height: 15px; color: var(--ok); }
+.dica-colar kbd { font-family: inherit; font-size: 11px; font-weight: 800; padding: 1px 6px; border-radius: 5px; border: 1px solid var(--line-2); background: var(--surface); color: var(--ink-2); }
+@media (hover: none) { .dica-colar { display: none; } }
+
+.dia-head { display: flex; align-items: baseline; justify-content: space-between; padding: 0 2px; margin: 16px 0 8px; }
+.dia-head h3 { margin: 0; font-size: 12px; font-weight: 800; color: var(--ink-2); letter-spacing: .02em; text-transform: uppercase; }
+.dia-head span { font-size: 11px; font-weight: 700; color: var(--faint); }
+.dia-itens { display: grid; gap: 10px; }
+@media (min-width: 760px) { .dia-itens { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1180px) { .dia-itens { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.card { position: relative; display: block; width: 100%; text-align: left; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); padding: 12px 14px 11px 18px; box-shadow: var(--sh-1); overflow: hidden; transition: border-color .15s, box-shadow .15s, transform .1s; min-width: 0; }
+.card::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: var(--navy); }
+.card:hover { border-color: var(--line-2); box-shadow: var(--sh-2); }
+.card:active { transform: scale(.99); }
+.card-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.card-top h4 { margin: 0; font-size: 14.5px; font-weight: 800; text-transform: uppercase; overflow-wrap: anywhere; }
+.badge { display: inline-flex; align-items: center; min-height: 23px; padding: 2px 8px; border-radius: 7px; font-size: 11px; font-weight: 800; letter-spacing: .02em; border: 1px solid var(--line); background: #F1F5F9; color: var(--ink); white-space: nowrap; }
+.tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 9px; }
+.tag { display: inline-flex; align-items: center; gap: 5px; min-height: 25px; padding: 2px 9px; border-radius: 999px; font-size: 11.5px; font-weight: 600; background: var(--surface-2); border: 1px solid var(--line); color: var(--ink-2); max-width: 100%; }
+.tag b { font-family: var(--font-num); font-size: 15px; font-weight: 800; color: var(--ink); }
+.tag.res { background: var(--azul-soft); border-color: var(--azul-line); color: #1E3A8A; }
+.tag.res b { color: #1E3A8A; }
+.card-foot { margin-top: 9px; padding-top: 8px; border-top: 1px solid #EEF2F6; display: flex; justify-content: space-between; gap: 8px; font-size: 11.5px; color: var(--muted); flex-wrap: wrap; }
+.card-foot b { color: var(--ink-2); }
+
+/* Consolidado */
+.cons-ctrl { display: grid; gap: 10px; margin-top: 12px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); padding: 12px; box-shadow: var(--sh-1); }
+.cons-ctrl .grid2 .input, .cons-ctrl .grid2 .select { height: 42px; font-size: 14px; }
+.cons-acoes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.cons-acoes .btn { height: 44px; padding: 0 8px; font-size: 12px; }
+@media (max-width: 420px) { .cons-acoes { grid-template-columns: 1fr 1fr; } .cons-acoes .btn:first-child { grid-column: 1 / -1; } }
+.secao { margin-top: 16px; }
+.secao-tit { display: flex; align-items: center; gap: 8px; margin: 0 2px 8px; font-size: 12px; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; color: var(--ink-2); }
+.secao-tit::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+.totais { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+@media (min-width: 640px) { .totais { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 1000px) { .totais { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+.tot { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 11px 12px; box-shadow: var(--sh-1); min-width: 0; }
+.tot b { display: block; font-family: var(--font-num); font-size: 32px; font-weight: 800; line-height: 1; }
+.tot span { display: block; font-size: 11.5px; font-weight: 600; color: var(--muted); margin-top: 5px; line-height: 1.3; }
+.tot small { display: block; font-size: 11px; color: var(--azul); font-weight: 700; margin-top: 4px; overflow-wrap: anywhere; }
+.tot.zero b { color: var(--faint); }
+.tot.destaque { border-color: var(--azul-line); background: linear-gradient(180deg, #fff, var(--azul-soft)); }
+.tot.destaque b { color: var(--azul); }
+.textos { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 10px 12px; display: grid; gap: 6px; box-shadow: var(--sh-1); }
+.textos h4 { margin: 0; font-size: 12.5px; font-weight: 800; color: var(--ink-2); }
+.textos li { font-size: 13px; color: var(--ink-2); overflow-wrap: anywhere; }
+.textos ul { margin: 0; padding-left: 18px; display: grid; gap: 3px; }
+.tabela-box { margin-top: 8px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); box-shadow: var(--sh-1); overflow-x: auto; }
+table { border-collapse: separate; border-spacing: 0; width: 100%; font-size: 12.5px; }
+th, td { padding: 8px 10px; border-bottom: 1px solid #EEF2F6; text-align: right; white-space: nowrap; }
+th { font-size: 10.5px; font-weight: 800; color: var(--muted); text-transform: uppercase; letter-spacing: .03em; background: var(--surface-2); vertical-align: bottom; white-space: normal; min-width: 74px; max-width: 110px; line-height: 1.25; }
+td { font-family: var(--font-num); font-size: 16px; font-weight: 700; }
+td.z { color: #CBD5E1; }
+th:first-child, td:first-child { position: sticky; left: 0; text-align: left; background: var(--surface); z-index: 1; font-family: var(--font); font-size: 12.5px; font-weight: 800; min-width: 120px; box-shadow: 1px 0 0 var(--line); }
+th:first-child { background: var(--surface-2); }
+tfoot td { background: var(--navy); color: #fff; border: 0; }
+tfoot td:first-child { background: var(--navy); color: #fff; }
+.ros { margin-top: 8px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 12px; font-size: 13px; color: var(--ink-2); overflow-wrap: anywhere; }
+
+/* Painel de envios */
+.env-nav { display: grid; grid-template-columns: 44px minmax(0, 1fr) 44px; gap: 8px; margin-top: 12px; align-items: center; }
+.env-nav .voltar { width: 44px; height: 44px; }
+.env-nav .voltar:disabled { opacity: .35; }
+.env-nav .prox .ic { transform: rotate(-90deg); }
+.env-nav .select { height: 44px; font-size: 15px; text-transform: capitalize; }
+.env-resumo { margin-top: 10px; background: var(--surface); border: 1px solid var(--sin-line); border-radius: 14px; padding: 11px 13px; display: grid; gap: 8px; box-shadow: var(--sh-1); }
+.env-resumo > div:first-child { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.env-resumo b { font-size: 34px; font-weight: 800; line-height: 1; }
+.env-resumo b small { font-size: 20px; color: var(--muted); }
+.env-resumo span { font-size: 13px; font-weight: 600; color: var(--ink-2); }
+.env-resumo strong { color: var(--sin-ink); }
+.env-resumo em { font-style: normal; color: var(--alc-ink); font-weight: 800; }
+.env-resumo.completo { border-color: var(--ok-line); background: var(--ok-soft); }
+.env-resumo.completo b { color: var(--ok-ink); }
+.env-acoes { display: flex; gap: 8px; margin-top: 8px; }
+.env-acoes .btn { height: 40px; font-size: 12px; flex: 1; }
+.env-grade { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 10px; }
+@media (min-width: 640px) { .env-grade { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 1000px) { .env-grade { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.env { display: flex; align-items: center; gap: 9px; min-height: 62px; padding: 9px 10px; border-radius: 14px; border: 1.5px solid; text-align: left; min-width: 0; transition: transform .1s, filter .15s; }
+.env:active { transform: scale(.98); }
+.env-ic { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; flex: none; color: #fff; }
+.env-ic .ic { width: 17px; height: 17px; stroke-width: 3; }
+.env-txt { min-width: 0; }
+.env-txt b { display: block; font-size: 14px; font-weight: 800; line-height: 1.2; overflow-wrap: anywhere; }
+.env-txt small { display: block; font-size: 11px; font-weight: 600; margin-top: 2px; line-height: 1.25; overflow-wrap: anywhere; }
+.env.enviou { background: var(--ok-soft); border-color: #6EE7B7; color: var(--ok-ink); }
+.env.enviou .env-ic { background: #10B981; }
+.env.just { background: var(--alc-soft); border-color: #FCD34D; color: var(--alc-ink); }
+.env.just .env-ic { background: #F59E0B; }
+.env.falta { background: var(--sin-soft); border-color: #FCA5A5; color: var(--sin-ink); padding: 0; display: grid; align-content: stretch; overflow: hidden; }
+.env.falta .env-ic { background: var(--sin); }
+.env-main { display: flex; align-items: center; gap: 9px; padding: 9px 10px; background: none; border: 0; text-align: left; color: inherit; min-width: 0; }
+.env-just { border: 0; border-top: 1px dashed #FCA5A5; background: rgba(255,255,255,.6); height: 32px; font-size: 11.5px; font-weight: 800; color: var(--sin-ink); }
+.env-just:hover { background: #fff; }
+.hist { display: grid; gap: 6px; }
+.hist-dia { display: grid; grid-template-columns: 54px minmax(0, 1fr) 46px; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); text-align: left; }
+.hist-dia.atual { border-color: var(--navy); box-shadow: 0 0 0 1px var(--navy); }
+.hist-data { font-family: var(--font-num); font-size: 18px; font-weight: 800; line-height: 1; }
+.hist-data small { display: block; font-family: var(--font); font-size: 10.5px; font-weight: 700; color: var(--muted); margin-top: 2px; }
+.hist-pontos { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 3px; }
+.hist-pontos i { height: 16px; border-radius: 4px; }
+.hist-pontos i.v { background: #10B981; }
+.hist-pontos i.j { background: #F59E0B; }
+.hist-pontos i.r { background: #F87171; }
+.hist-q { text-align: right; font-family: var(--font-num); font-size: 17px; font-weight: 800; color: var(--sin-ink); }
+.hist-q.ok { color: var(--ok-ink); }
+.legenda { display: flex; gap: 12px; flex-wrap: wrap; font-size: 11.5px; color: var(--muted); font-weight: 600; margin: 0 2px 8px; }
+.legenda i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 4px; vertical-align: -1px; }
+
+/* Vazio / skeleton */
+.vazio { text-align: center; padding: 34px 18px; background: var(--surface); border: 1px dashed var(--line-2); border-radius: var(--r-lg); color: var(--muted); grid-column: 1 / -1; margin-top: 12px; }
+.vazio .ic { width: 30px; height: 30px; color: var(--faint); margin-bottom: 6px; }
+.vazio b { display: block; color: var(--ink-2); font-size: 14px; margin-bottom: 3px; }
+.vazio p { margin: 0; font-size: 12.5px; }
+.vazio .btn { margin-top: 12px; height: 42px; }
+.vazio.erro { border-style: solid; border-color: var(--sin-line); background: var(--sin-soft); color: var(--sin-ink); }
+.sk { border-radius: 8px; background: linear-gradient(90deg, #E2E8F0 25%, #F1F5F9 50%, #E2E8F0 75%); background-size: 200% 100%; animation: brilho 1.4s infinite; }
+@keyframes brilho { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+
+/* Tela de conexão */
+.conexao { max-width: 480px; margin: 24px auto 0; background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 22px 20px; box-shadow: var(--sh-2); display: grid; gap: 14px; }
+.conexao-ic { width: 52px; height: 52px; border-radius: 16px; background: var(--navy); color: #FBBF24; display: grid; place-items: center; }
+.conexao-ic .ic { width: 26px; height: 26px; }
+.conexao h1 { margin: 0; font-size: 21px; font-weight: 800; letter-spacing: -.02em; }
+.conexao p { margin: 0; font-size: 13px; color: var(--ink-2); line-height: 1.5; }
+.senha { position: relative; }
+.senha .input { padding-right: 52px; }
+.senha button { position: absolute; right: 4px; top: 4px; bottom: 4px; width: 44px; border: 0; border-radius: 9px; background: transparent; color: var(--muted); display: grid; place-items: center; }
+
+/* ───── Botões ───── */
+.btn { height: 48px; padding: 0 18px; border-radius: 13px; border: 1px solid var(--line-2); background: var(--surface); color: var(--ink-2); font-size: 13px; font-weight: 800; letter-spacing: .02em; display: inline-flex; align-items: center; justify-content: center; gap: 8px; transition: background .15s, border-color .15s, transform .1s; }
+.btn:hover { background: var(--surface-2); border-color: var(--faint); }
+.btn:active { transform: scale(.97); }
+.btn .ic { width: 17px; height: 17px; }
+.btn-pri { flex: 1; background: var(--navy); border-color: var(--navy); color: #fff; box-shadow: 0 6px 14px rgba(15,23,42,.2); }
+.btn-pri:hover { background: var(--navy-2); border-color: var(--navy-2); }
+.btn-ok { background: var(--ok); border-color: var(--ok); color: #fff; }
+.btn-ok:hover { background: #047857; border-color: #047857; }
+.btn-amb { background: var(--alc-soft); border-color: #FCD34D; color: var(--alc-ink); }
+.btn-dan { background: var(--sin-soft); border-color: var(--sin-line); color: var(--sin-ink); }
+.btn-dan-cheio { flex: 1; background: var(--sin); border-color: var(--sin); color: #fff; }
+.btn-peq { height: 38px; padding: 0 12px; font-size: 12px; border-radius: 10px; }
+
+.fab { position: fixed; right: 16px; bottom: calc(18px + var(--safe-b)); z-index: 40; height: 56px; padding: 0 22px 0 17px; border-radius: 18px; border: 1px solid #334155; background: var(--navy); color: #fff; display: inline-flex; align-items: center; gap: 9px; font-size: 13px; font-weight: 800; letter-spacing: .03em; box-shadow: var(--sh-3); transition: padding .25s ease, gap .25s ease, transform .1s; }
+.fab .ic { width: 22px; height: 22px; color: #FBBF24; stroke-width: 2.6; }
+.fab-txt { max-width: 170px; overflow: hidden; white-space: nowrap; transition: max-width .25s ease, opacity .2s; }
+.fab.compacto { padding: 0 16px; gap: 0; }
+.fab.compacto .fab-txt { max-width: 0; opacity: 0; }
+.fab:active { transform: scale(.94); }
+@media (min-width: 760px) { .fab { display: none; } }
+
+/* ───── Janelas ───── */
+.overlay { position: fixed; inset: 0; z-index: 50; background: rgba(9,13,22,.55); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); display: flex; align-items: flex-end; justify-content: center; animation: surgir .2s ease; }
+.overlay.centro { align-items: center; padding: 20px; z-index: 60; }
+.sheet { width: 100%; max-height: 94vh; max-height: 94dvh; background: var(--surface); border-radius: 22px 22px 0 0; box-shadow: var(--sh-3); display: flex; flex-direction: column; overflow: hidden; animation: subir .28s cubic-bezier(.2,.9,.3,1); margin: 0; }
+.sheet-handle { width: 40px; height: 4px; border-radius: 9px; background: #CBD5E1; margin: 8px auto 0; flex: none; }
+.sheet-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 18px 12px; border-bottom: 1px solid var(--line); flex: none; }
+.sheet-head h2 { margin: 0; font-size: 17px; font-weight: 800; letter-spacing: -.01em; }
+.sheet-head p { margin: 2px 0 0; font-size: 12px; color: var(--muted); }
+.x { width: 38px; height: 38px; border-radius: 11px; border: 0; background: #F1F5F9; color: var(--muted); display: grid; place-items: center; flex: none; }
+.x:hover { background: #E2E8F0; color: var(--ink); }
+.sheet-body { padding: 16px 18px; overflow-y: auto; overscroll-behavior: contain; display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; flex: 1; align-content: start; }
+.sheet-foot { flex: none; display: flex; gap: 10px; padding: 12px 18px calc(12px + var(--safe-b)); border-top: 1px solid var(--line); background: var(--surface-2); }
+@media (min-width: 640px) {
+    .overlay { align-items: center; padding: 20px; }
+    .sheet { max-width: 560px; border-radius: 22px; max-height: 92vh; }
+    .sheet.larga { max-width: 700px; }
+    .sheet-handle { display: none; }
+    .sheet-head { padding-top: 16px; }
+    .sheet-foot { padding-bottom: 14px; }
+}
+@keyframes subir { from { transform: translateY(36px); opacity: .5; } }
+@keyframes surgir { from { opacity: 0; } }
+.grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.bloco { padding: 12px; border-radius: 14px; background: var(--surface-2); border: 1px solid var(--line); display: grid; gap: 10px; }
+.bloco-tit { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.erro-form { margin: 0; font-size: 12.5px; font-weight: 600; color: var(--sin-ink); background: var(--sin-soft); border: 1px solid var(--sin-line); border-radius: 10px; padding: 8px 10px; }
+.ok-form { margin: 0; font-size: 12.5px; font-weight: 600; color: var(--ok-ink); background: var(--ok-soft); border: 1px solid var(--ok-line); border-radius: 10px; padding: 8px 10px; }
+.alerta-form { margin: 0; font-size: 12.5px; font-weight: 600; color: var(--alc-ink); background: var(--alc-soft); border: 1px solid var(--alc-line); border-radius: 10px; padding: 8px 10px; display: flex; gap: 8px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+.alerta-form button { height: 32px; padding: 0 10px; border-radius: 8px; border: 1px solid var(--alc); background: var(--alc); color: #fff; font-size: 12px; font-weight: 800; }
+details.det { border: 1px dashed var(--line-2); border-radius: 12px; background: var(--surface); }
+details.det summary { cursor: pointer; padding: 10px 12px; font-size: 13px; font-weight: 800; color: var(--ink-2); list-style: none; display: flex; align-items: center; gap: 8px; }
+details.det summary::-webkit-details-marker { display: none; }
+details.det summary .ic { width: 15px; height: 15px; transition: transform .2s; }
+details.det[open] summary .ic { transform: rotate(180deg); }
+details.det > div { padding: 0 12px 12px; display: grid; gap: 8px; }
+.vinculo { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 9px 11px; border-radius: 12px; background: var(--azul-soft); border: 1px solid var(--azul-line); color: #1E3A8A; font-size: 12.5px; font-weight: 600; }
+.vinculo b { font-weight: 800; }
+
+/* Colar release */
+.colar { border: 1.5px dashed #86EFAC; background: linear-gradient(180deg, #F0FDF4, #ECFDF5); border-radius: 16px; padding: 12px; display: grid; gap: 9px; }
+.colar-tit { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 800; color: var(--ok-ink); }
+.colar-tit .ic { width: 17px; height: 17px; }
+.colar .textarea { min-height: 70px; font-size: 13px; background: #fff; border-color: #BBF7D0; }
+.colar-acoes { display: flex; gap: 8px; }
+
+/* Campos do release */
+.data-rapida { display: flex; gap: 6px; }
+.data-rapida button { height: 46px; padding: 0 10px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface-2); font-size: 12px; font-weight: 700; color: var(--ink-2); }
+.grupo-ind { display: grid; gap: 0; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+.grupo-ind h3 { margin: 0; padding: 9px 12px; font-size: 11px; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; color: var(--ink-2); background: var(--surface-2); border-bottom: 1px solid var(--line); }
+.ind { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 7px 8px 7px 12px; border-bottom: 1px solid #EEF2F6; flex-wrap: wrap; }
+.ind:last-child { border-bottom: 0; }
+.ind label { font-size: 13.5px; font-weight: 600; color: var(--ink-2); line-height: 1.3; min-width: 0; flex: 1 1 140px; }
+.ind.preenchido label { color: var(--ink); font-weight: 700; }
+.ind.lido { background: #F0FDF4; }
+.ind.atipico { background: var(--alc-soft); }
+.ind.atipico label::after { content: attr(data-atip); display: block; font-size: 11px; font-weight: 800; color: var(--alc-ink); margin-top: 2px; }
+.ind.col { flex-direction: column; align-items: stretch; gap: 6px; padding-right: 12px; }
+.ind.col label { flex: none; }
+.ind .txt { width: 100%; min-height: 46px; height: auto; padding: 9px 12px; font-size: 14px; font-weight: 500; resize: vertical; }
+.ind .ro-campo { width: 100%; height: 38px; font-size: 13.5px; font-weight: 500; }
+.ind .ro-linha { flex: 1 1 100%; display: flex; gap: 8px; align-items: center; }
+.ind .ro-linha span { font-size: 11px; font-weight: 800; color: var(--muted); flex: none; }
+.stepper { display: flex; align-items: center; height: 44px; width: 138px; flex: none; border: 1px solid var(--line-2); border-radius: var(--r); overflow: hidden; background: var(--surface); }
+.stepper button { width: 40px; height: 100%; border: 0; background: transparent; font-size: 20px; font-weight: 700; color: var(--ink-2); flex: none; }
+.stepper button:active { background: #E2E8F0; }
+.stepper input { flex: 1; min-width: 0; width: 100%; height: 100%; border: 0; background: transparent; text-align: center; font-family: var(--font-num); font-size: 21px; font-weight: 800; color: var(--ink); }
+.stepper input:focus { outline: none; background: #F8FAFC; }
+.stepper:focus-within { border-color: #64748B; box-shadow: 0 0 0 3px rgba(100,116,139,.18); }
+
+/* Editor de indicadores */
+.ind-ed-lista { display: grid; gap: 8px; }
+.ie { display: grid; gap: 6px; padding: 9px; border-radius: 12px; background: var(--surface); border: 1px solid var(--line); }
+.ie .input, .ie .select { height: 40px; font-size: 14px; }
+.ie-linha { display: grid; grid-template-columns: minmax(0, 1fr) 118px auto; gap: 6px; align-items: center; padding-left: 26px; }
+.ie-btns { display: flex; gap: 4px; }
+.ie-btns button { width: 34px; height: 40px; border-radius: 9px; border: 1px solid var(--line); background: var(--surface-2); color: var(--ink-2); display: grid; place-items: center; }
+.ie-btns button:disabled { opacity: .35; }
+.ie-btns button .ic { width: 15px; height: 15px; }
+.ie-btns .del { color: var(--sin-ink); }
+.ie-num { font-size: 10.5px; font-weight: 800; color: var(--faint); }
+.ind-ed-acoes { display: flex; flex-wrap: wrap; gap: 6px; }
+.modelo-txt { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12.5px; line-height: 1.5; min-height: 340px; background: var(--surface-2); font-weight: 500; white-space: pre; }
+.modelo-in { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; min-height: 150px; }
+
+/* Bases e modelos */
+.bases-sel { display: flex; flex-wrap: wrap; gap: 6px; }
+.bsel { height: 38px; padding: 0 12px; border-radius: 10px; border: 1px solid var(--line-2); background: var(--surface); color: var(--muted); font-size: 13px; font-weight: 700; display: inline-flex; align-items: center; gap: 6px; }
+.bsel .ic { width: 14px; height: 14px; stroke-width: 3; display: none; }
+.bsel[aria-pressed="true"] { background: var(--navy); border-color: var(--navy); color: #fff; }
+.bsel[aria-pressed="true"] .ic { display: block; color: #34D399; }
+.lista-modelos { display: grid; gap: 6px; }
+.mod { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 8px 8px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface-2); }
+.mod b { display: block; font-size: 13.5px; font-weight: 800; overflow-wrap: anywhere; }
+.mod small { display: block; font-size: 11.5px; color: var(--muted); margin-top: 1px; }
+.mod button { width: 36px; height: 36px; flex: none; border-radius: 9px; border: 1px solid var(--sin-line); background: var(--surface); color: var(--sin-ink); display: grid; place-items: center; }
+.mod button .ic { width: 15px; height: 15px; }
+
+/* Justificativa */
+.motivos { display: flex; flex-wrap: wrap; gap: 6px; }
+.motivos button { height: 34px; padding: 0 11px; border-radius: 999px; border: 1px solid #FCD34D; background: var(--alc-soft); color: var(--alc-ink); font-size: 12.5px; font-weight: 700; }
+
+/* Lote */
+.lote { display: grid; gap: 10px; }
+.li { border: 1px solid var(--line); border-radius: 14px; background: var(--surface); padding: 10px; display: grid; gap: 8px; }
+.li.off { background: var(--surface-2); opacity: .75; }
+.li.salvo { border-color: var(--ok-line); background: var(--ok-soft); }
+.li-top { display: grid; grid-template-columns: 28px minmax(0, 1.3fr) minmax(0, 1fr); gap: 8px; align-items: center; }
+.li-top input[type=checkbox] { width: 22px; height: 22px; accent-color: var(--navy); }
+.li-top .select, .li-top .input { height: 40px; font-size: 14px; }
+.li-info { font-size: 12px; color: var(--ink-2); display: flex; justify-content: space-between; gap: 8px; align-items: center; flex-wrap: wrap; }
+.li-info button { height: 30px; padding: 0 10px; border-radius: 8px; border: 1px solid var(--line-2); background: var(--surface); font-size: 12px; font-weight: 800; color: var(--ink-2); }
+.li-avisos { display: flex; flex-wrap: wrap; gap: 5px; }
+.av { font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 7px; background: var(--alc-soft); color: var(--alc-ink); border: 1px solid var(--alc-line); }
+.av.err { background: var(--sin-soft); color: var(--sin-ink); border-color: var(--sin-line); }
+.av.ok { background: var(--ok-soft); color: var(--ok-ink); border-color: var(--ok-line); }
+
+.dialogo { width: 100%; max-width: 380px; background: var(--surface); border-radius: 20px; padding: 20px; box-shadow: var(--sh-3); animation: subir .22s cubic-bezier(.2,.9,.3,1); }
+.dialogo h2 { margin: 0; font-size: 17px; font-weight: 800; }
+.dialogo p { margin: 8px 0 0; font-size: 13px; color: var(--ink-2); line-height: 1.5; white-space: pre-line; }
+.dialogo .acoes { display: flex; gap: 8px; margin-top: 18px; }
+.dialogo .btn { flex: 1; height: 44px; }
+
+.toast { position: fixed; left: 16px; right: 16px; bottom: calc(88px + var(--safe-b)); z-index: 70; max-width: 440px; margin: 0 auto; background: var(--navy); color: #fff; border-radius: 14px; padding: 12px 14px; display: flex; align-items: center; justify-content: space-between; gap: 12px; box-shadow: var(--sh-3); font-size: 13px; font-weight: 500; border: 1px solid #1E293B; animation: subir .25s ease; }
+.toast button { flex: none; border: 0; border-radius: 8px; padding: 7px 10px; background: #1E293B; color: #FBBF24; font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: .04em; }
+@media (min-width: 760px) { .toast { bottom: 28px; } }
+
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+        <symbol id="i-escudo" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></symbol>
+        <symbol id="i-sync" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></symbol>
+        <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+        <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+        <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+        <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
+        <symbol id="i-lapis" viewBox="0 0 24 24"><path d="M21.17 6.81a1 1 0 0 0-3.98-3.98L3.84 16.17a2 2 0 0 0-.5.83l-1.32 4.35a.5.5 0 0 0 .62.62l4.35-1.32a2 2 0 0 0 .83-.5z"/><path d="m15 5 4 4"/></symbol>
+        <symbol id="i-lixo" viewBox="0 0 24 24"><path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></symbol>
+        <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+        <symbol id="i-chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+        <symbol id="i-up" viewBox="0 0 24 24"><path d="m18 15-6-6-6 6"/></symbol>
+        <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="14" height="14" rx="2"/><path d="M4 16a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2"/></symbol>
+        <symbol id="i-inbox" viewBox="0 0 24 24"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></symbol>
+        <symbol id="i-wifi-off" viewBox="0 0 24 24"><path d="m2 2 20 20M8.5 16.5a5 5 0 0 1 7 0M2 8.82a15 15 0 0 1 4.17-2.65M10.66 5c4.01-.36 8.14.9 11.34 3.76M16.85 11.25a10 10 0 0 1 2.22 1.68M5 13a10 10 0 0 1 5.24-2.76M12 20h.01"/></symbol>
+        <symbol id="i-lista" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></symbol>
+        <symbol id="i-soma" viewBox="0 0 24 24"><path d="M18 7V4H6l6 8-6 8h12v-3"/></symbol>
+        <symbol id="i-alerta" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4M12 17h.01"/></symbol>
+        <symbol id="i-zap" viewBox="0 0 24 24"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></symbol>
+        <symbol id="i-doc" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4M8 13h8M8 17h8M8 9h2"/></symbol>
+        <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 15V3M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5"/></symbol>
+        <symbol id="i-engr" viewBox="0 0 24 24"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></symbol>
+        <symbol id="i-msg" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></symbol>
+        <symbol id="i-chave" viewBox="0 0 24 24"><path d="M2.59 18.4A2 2 0 0 0 2 19.82V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.17a2 2 0 0 0 1.42-.59l.81-.81a6.5 6.5 0 1 0-4.24-4.24z"/><circle cx="16.5" cy="7.5" r=".5"/></symbol>
+        <symbol id="i-olho" viewBox="0 0 24 24"><path d="M2.06 12.35a1 1 0 0 1 0-.7 10.75 10.75 0 0 1 19.88 0 1 1 0 0 1 0 .7 10.75 10.75 0 0 1-19.88 0"/><circle cx="12" cy="12" r="3"/></symbol>
+        <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></symbol>
+        <symbol id="i-sair" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></symbol>
+        <symbol id="i-camadas" viewBox="0 0 24 24"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65M22 12.65l-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/></symbol>
+        <symbol id="i-relogio" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+    </defs>
+</svg>
+
+<header class="appbar">
+    <div class="appbar-in">
+        <button type="button" class="brand" id="btnTopo" title="Voltar ao início">
+            <span class="logo" aria-hidden="true"><svg class="ic"><use href="#i-escudo"/></svg></span>
+            <span>
+                <span class="titulo">Releases <span>· Operações BPMRv</span></span>
+                <span class="status" role="status" aria-live="polite"><span id="statusDot" class="dot"></span><span id="statusTxt" class="status-txt">Conectando…</span></span>
+            </span>
+        </button>
+        <div class="acoes-top">
+            <button type="button" class="icon-top" id="btnConfig" aria-label="Configurações" title="Configurações"><svg class="ic"><use href="#i-engr"/></svg></button>
+            <button type="button" class="icon-top" id="btnSync" aria-label="Sincronizar" title="Sincronizar"><svg class="ic"><use href="#i-sync"/></svg></button>
+            <button type="button" class="btn-novo-top" id="btnAcaoTop"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg><span>Nova operação</span></button>
+        </div>
+    </div>
+</header>
+
+<main class="wrap">
+    <!-- ═════ CONEXÃO (primeiro acesso / chave) ═════ -->
+    <section class="view" id="viewConexao" hidden>
+        <form class="conexao" id="formConexao" novalidate>
+            <span class="conexao-ic"><svg class="ic"><use href="#i-chave"/></svg></span>
+            <div>
+                <h1>Conectar à planilha</h1>
+                <p id="conexaoTexto" style="margin-top:6px">Informe o endereço do Apps Script e a chave de acesso. Neste aparelho isso é pedido só uma vez.</p>
+            </div>
+            <div><label class="lbl" for="cxUrl">URL do Apps Script (termina em /exec)</label><input id="cxUrl" class="input" inputmode="url" autocomplete="off" placeholder="https://script.google.com/macros/s/…/exec"></div>
+            <div><label class="lbl" for="cxChave">Chave de acesso</label><div class="senha"><input id="cxChave" class="input" type="password" autocomplete="off" placeholder="A chave definida no Apps Script"><button type="button" data-ver="cxChave" aria-label="Mostrar chave"><svg class="ic"><use href="#i-olho"/></svg></button></div></div>
+            <p id="cxErro" class="erro-form hidden"></p>
+            <button type="submit" class="btn btn-pri" id="btnConectar"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Conectar</button>
+            <button type="button" class="link-btn" id="btnModoLocal" style="justify-self:center;color:var(--muted)">Usar sem planilha (dados só neste aparelho)</button>
+        </form>
+    </section>
+
+    <div id="avisoLocal" class="aviso-local hidden"><svg class="ic" aria-hidden="true"><use href="#i-alerta"/></svg><span><b>Modo local:</b> os dados ficam só neste navegador.</span><button type="button" id="btnIrConectar">Conectar à planilha</button></div>
+
+    <!-- ═════ LISTA DE OPERAÇÕES ═════ -->
+    <section class="view" id="viewLista" hidden>
+        <div class="chips" id="filtros" role="group" aria-label="Filtrar por situação">
+            <button type="button" class="chip" data-f="todas" aria-pressed="true">Todas <span class="n" id="n_todas">0</span></button>
+            <button type="button" class="chip" data-f="ativo" aria-pressed="false"><span class="pt pt-ativo"></span>Em andamento <span class="n" id="n_ativo">0</span></button>
+            <button type="button" class="chip" data-f="futuro" aria-pressed="false"><span class="pt pt-futuro"></span>Em breve <span class="n" id="n_futuro">0</span></button>
+            <button type="button" class="chip" data-f="encerrado" aria-pressed="false"><span class="pt pt-enc"></span>Encerradas <span class="n" id="n_encerrado">0</span></button>
+        </div>
+        <div class="toolbar">
+            <label class="busca">
+                <span class="sr-only">Buscar operação</span>
+                <svg class="ic" aria-hidden="true"><use href="#i-search"/></svg>
+                <input id="busca" type="search" class="input" placeholder="Buscar operação pelo nome…" autocomplete="off" enterkeyhint="search">
+            </label>
+        </div>
+        <div class="grid-ops" id="lista" aria-live="polite"></div>
+    </section>
+
+    <!-- ═════ DETALHE DA OPERAÇÃO ═════ -->
+    <section class="view" id="viewOp" hidden>
+        <div id="opCab"></div>
+        <p class="dica-colar" data-escrita><svg class="ic" aria-hidden="true"><use href="#i-zap"/></svg><span>Copiou um ou vários releases no WhatsApp? Aperte <kbd>Ctrl</kbd>+<kbd>V</kbd> aqui mesmo.</span></p>
+        <div class="seg-grupo abas-op" role="tablist" aria-label="Seções da operação">
+            <button type="button" class="seg" role="tab" data-aba="env" aria-selected="true"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Envios <span id="cntPend" class="hidden">0</span></button>
+            <button type="button" class="seg" role="tab" data-aba="lanc" aria-selected="false"><svg class="ic" aria-hidden="true"><use href="#i-lista"/></svg>Lançamentos</button>
+            <button type="button" class="seg" role="tab" data-aba="cons" aria-selected="false"><svg class="ic" aria-hidden="true"><use href="#i-soma"/></svg>Consolidado</button>
+        </div>
+        <div id="opConteudo"></div>
+    </section>
+</main>
+
+<button id="fab" type="button" class="fab"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg><span class="fab-txt" id="fabTxt">Nova operação</span></button>
+
+<!-- ═════ Cadastro / edição de operação ═════ -->
+<div id="modalOp" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="opFormTit">
+    <form id="formOp" class="sheet larga" novalidate>
+        <div class="sheet-handle" aria-hidden="true"></div>
+        <div class="sheet-head">
+            <div><h2 id="opFormTit">Nova operação</h2><p id="opFormSub">Dados gerais e indicadores do release</p></div>
+            <button type="button" class="x" data-fechar="modalOp" aria-label="Fechar"><svg class="ic"><use href="#i-x"/></svg></button>
+        </div>
+        <div class="sheet-body">
+            <div class="bloco" id="blocoPainel">
+                <div class="bloco-tit"><span class="lbl" style="margin:0">Importar do painel “Operações 2026”</span><button type="button" class="link-btn" id="btnRecarregarPainel">Atualizar lista</button></div>
+                <select id="painelSel" class="select" aria-label="Operação do painel"></select>
+                <div id="vinculoInfo" class="vinculo hidden"></div>
+                <p class="dica" id="painelDica" style="margin:0">Nome, datas e missão vêm do painel e ficam sincronizados. Os indicadores e as bases continuam sendo definidos aqui.</p>
+            </div>
+            <div class="grid2" style="grid-template-columns:minmax(0,3fr) minmax(0,1fr)">
+                <div><label for="opNome" class="lbl">Nome da operação</label><input id="opNome" class="input" placeholder="Ex.: Força Total" autocomplete="off"></div>
+                <div><label for="opEdicao" class="lbl">Edição</label><input id="opEdicao" class="input" placeholder="34" inputmode="numeric" autocomplete="off"></div>
+            </div>
+            <div>
+                <div class="grid2">
+                    <div><label for="opInicio" class="lbl">Início</label><input id="opInicio" type="date" class="input"></div>
+                    <div><label for="opFim" class="lbl">Término</label><input id="opFim" type="date" class="input"></div>
+                </div>
+                <p class="dica" id="opDicaDatas"></p>
+            </div>
+            <div><label for="opMissao" class="lbl">Missão</label><textarea id="opMissao" class="textarea" rows="3" placeholder="Objetivo e diretrizes da operação…"></textarea></div>
+
+            <div class="bloco">
+                <div class="bloco-tit">
+                    <span class="lbl" style="margin:0">Bases participantes · <span id="opBasesInfo"></span></span>
+                    <button type="button" class="link-btn" id="btnTodasBases">Marcar todas</button>
+                </div>
+                <div class="bases-sel" id="opBasesSel" role="group" aria-label="Bases participantes"></div>
+                <p class="dica" style="margin:0">Toque para incluir ou tirar uma base. Só as bases marcadas aparecem no painel de envios e nas pendências.</p>
+            </div>
+
+            <div class="bloco">
+                <div>
+                    <span class="lbl" style="margin:0">Indicadores do release</span>
+                    <p class="dica" style="margin-top:3px">Cada indicador vira um campo no lançamento. Tipos: <b>Número</b>, <b>Decimal</b> (kg…), <b>Texto</b> (ex.: rodovia e km) e <b>Qtd + ROs</b> (quantidade com os nº de RO).</p>
+                </div>
+                <div class="ind-ed-acoes">
+                    <select id="usarModelo" class="select" style="height:40px;font-size:13.5px;flex:1 1 220px" aria-label="Usar um modelo de indicadores"></select>
+                    <button type="button" class="btn btn-peq" id="btnSalvarModelo" style="height:40px"><svg class="ic" aria-hidden="true"><use href="#i-down"/></svg>Salvar como modelo</button>
+                    <button type="button" class="btn btn-peq" id="btnGerenciarModelos" style="height:40px"><svg class="ic" aria-hidden="true"><use href="#i-engr"/></svg>Gerenciar</button>
+                </div>
+                <details class="det" id="detTexto">
+                    <summary><svg class="ic" aria-hidden="true"><use href="#i-chev"/></svg>Texto do modelo do release</summary>
+                    <div>
+                        <textarea id="opModeloTexto" class="textarea modelo-in" spellcheck="false" placeholder="Cole aqui o modelo do release (com 00 e XXXXX), do jeito que é enviado no grupo."></textarea>
+                        <button type="button" class="btn btn-peq btn-ok" id="btnGerarInd"><svg class="ic" aria-hidden="true"><use href="#i-zap"/></svg>Criar indicadores a partir deste texto</button>
+                        <p class="dica" style="margin:0">Este texto também é o que o botão “Modelo” entrega para as equipes. Se ficar vazio, o sistema monta o modelo a partir dos indicadores.</p>
+                    </div>
+                </details>
+                <div class="ind-ed-lista" id="indEdLista"></div>
+                <button type="button" class="btn btn-peq" id="btnAddInd"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg>Adicionar indicador</button>
+            </div>
+            <datalist id="dlSecoes"></datalist>
+            <p id="opErro" class="erro-form hidden"></p>
+        </div>
+        <div class="sheet-foot">
+            <button type="button" class="btn" data-fechar="modalOp">Cancelar</button>
+            <button type="submit" class="btn btn-pri" id="btnSalvarOp" data-escrita><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span>Salvar operação</span></button>
+        </div>
+    </form>
+</div>
+
+<!-- ═════ Lançamento em lote ═════ -->
+<div id="modalLote" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="loteTit">
+    <div class="sheet larga">
+        <div class="sheet-handle" aria-hidden="true"></div>
+        <div class="sheet-head">
+            <div><h2 id="loteTit">Vários releases</h2><p id="loteSub">Confira antes de salvar</p></div>
+            <button type="button" class="x" data-fechar="modalLote" aria-label="Fechar"><svg class="ic"><use href="#i-x"/></svg></button>
+        </div>
+        <div class="sheet-body">
+            <div class="lote" id="loteLista"></div>
+            <p id="loteErro" class="erro-form hidden"></p>
+        </div>
+        <div class="sheet-foot">
+            <button type="button" class="btn" data-fechar="modalLote">Cancelar</button>
+            <button type="button" class="btn btn-pri" id="btnSalvarLote"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span>Salvar</span></button>
+        </div>
+    </div>
+</div>
+
+<!-- ═════ Lançamento de release ═════ -->
+<div id="modalRel" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="relFormTit">
+    <form id="formRel" class="sheet" novalidate>
+        <div class="sheet-handle" aria-hidden="true"></div>
+        <div class="sheet-head">
+            <div><h2 id="relFormTit">Lançar release</h2><p id="relFormSub"></p></div>
+            <button type="button" class="x" data-fechar="modalRel" aria-label="Fechar"><svg class="ic"><use href="#i-x"/></svg></button>
+        </div>
+        <div class="sheet-body">
+            <div class="colar" id="boxColar">
+                <span class="colar-tit"><svg class="ic" aria-hidden="true"><use href="#i-msg"/></svg>Colar o release do WhatsApp</span>
+                <div class="colar-acoes">
+                    <button type="button" class="btn btn-ok" id="btnColar" style="flex:1"><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg>Colar e preencher</button>
+                    <button type="button" class="btn btn-peq" id="btnLimparTexto" style="height:48px">Limpar</button>
+                </div>
+                <textarea id="relTexto" class="textarea" placeholder="No computador: Ctrl+V aqui. No celular: “Colar e preencher” ou toque e segure aqui e escolha Colar. Pode colar vários releases de uma vez."></textarea>
+                <button type="button" class="link-btn hidden" id="btnLer" style="justify-self:start;color:var(--ok-ink)">Ler o texto de novo</button>
+                <p id="relLeitura" class="hidden"></p>
+            </div>
+            <div>
+                <label for="relBase" class="lbl">BOPRv (Base)</label>
+                <select id="relBase" class="select"></select>
+            </div>
+            <div>
+                <label for="relData" class="lbl">Data (QTR)</label>
+                <div style="display:flex;gap:8px;align-items:center">
+                    <input id="relData" type="date" class="input" style="flex:1">
+                    <div class="data-rapida"><button type="button" data-dia="-1">Ontem</button><button type="button" data-dia="0">Hoje</button></div>
+                </div>
+            </div>
+            <p id="relDuplicado" class="alerta-form hidden"></p>
+            <div><label for="relRo" class="lbl">Registros de Ocorrência (nº RO)</label><input id="relRo" class="input" placeholder="Ex.: 123/2026, 456/2026" autocomplete="off"></div>
+            <p id="relAtipico" class="alerta-form hidden"></p>
+            <div id="relCampos" style="display:grid;gap:12px"></div>
+            <div><label for="relObs" class="lbl">Observações (opcional)</label><textarea id="relObs" class="textarea" rows="2" placeholder="Algum destaque do dia…"></textarea></div>
+            <p id="relErro" class="erro-form hidden"></p>
+        </div>
+        <div class="sheet-foot">
+            <button type="button" class="btn btn-dan hidden" id="btnExcluirRel" aria-label="Excluir lançamento" data-escrita><svg class="ic"><use href="#i-lixo"/></svg></button>
+            <button type="button" class="btn" data-fechar="modalRel">Cancelar</button>
+            <button type="submit" class="btn btn-pri" id="btnSalvarRel" data-escrita><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span>Salvar release</span></button>
+        </div>
+    </form>
+</div>
+
+<!-- ═════ Justificativa ═════ -->
+<div id="modalJust" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="justTit">
+    <form id="formJust" class="sheet" novalidate>
+        <div class="sheet-handle" aria-hidden="true"></div>
+        <div class="sheet-head">
+            <div><h2 id="justTit">Justificar ausência de release</h2><p id="justSub"></p></div>
+            <button type="button" class="x" data-fechar="modalJust" aria-label="Fechar"><svg class="ic"><use href="#i-x"/></svg></button>
+        </div>
+        <div class="sheet-body">
+            <div class="motivos" id="justMotivos">
+                <button type="button">Viatura baixada</button>
+                <button type="button">Efetivo empenhado em outra missão</button>
+                <button type="button">Sem efetivo disponível</button>
+                <button type="button">Base não atuou na operação no dia</button>
+                <button type="button">Release enviado por outro meio</button>
+            </div>
+            <div><label for="justMotivo" class="lbl">Motivo</label><textarea id="justMotivo" class="textarea" rows="3" placeholder="Descreva a justificativa…"></textarea></div>
+            <p class="dica" style="margin:0">A base aparece em amarelo no painel de envios, deixa de contar como pendência e a justificativa entra no relatório.</p>
+            <p id="justErro" class="erro-form hidden"></p>
+        </div>
+        <div class="sheet-foot">
+            <button type="button" class="btn btn-dan hidden" id="btnRemoverJust" data-escrita>Remover</button>
+            <button type="button" class="btn" data-fechar="modalJust">Cancelar</button>
+            <button type="submit" class="btn btn-pri" id="btnSalvarJust" data-escrita><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Salvar</button>
+        </div>
+    </form>
+</div>
+
+<!-- ═════ Texto (modelo de release / relatório / cobrança) ═════ -->
+<div id="modalTexto" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="txtTit">
+    <div class="sheet">
+        <div class="sheet-handle" aria-hidden="true"></div>
+        <div class="sheet-head">
+            <div><h2 id="txtTit"></h2><p id="txtSub"></p></div>
+            <button type="button" class="x" data-fechar="modalTexto" aria-label="Fechar"><svg class="ic"><use href="#i-x"/></svg></button>
+        </div>
+        <div class="sheet-body"><textarea id="txtConteudo" class="textarea modelo-txt" spellcheck="false"></textarea></div>
+        <div class="sheet-foot">
+            <button type="button" class="btn" data-fechar="modalTexto">Fechar</button>
+            <button type="button" class="btn btn-pri" id="btnCopiarTxt"><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg>Copiar texto</button>
+        </div>
+    </div>
+</div>
+
+<!-- ═════ Configurações ═════ -->
+<div id="modalConfig" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="cfgTit">
+    <div class="sheet">
+        <div class="sheet-handle" aria-hidden="true"></div>
+        <div class="sheet-head">
+            <div><h2 id="cfgTit">Configurações</h2><p id="cfgSub"></p></div>
+            <button type="button" class="x" data-fechar="modalConfig" aria-label="Fechar"><svg class="ic"><use href="#i-x"/></svg></button>
+        </div>
+        <div class="sheet-body">
+            <form class="bloco" id="formCfgConexao" novalidate>
+                <span class="lbl" style="margin:0">Conexão com a planilha</span>
+                <div><label class="lbl" for="cfgUrl">URL do Apps Script</label><input id="cfgUrl" class="input" inputmode="url" autocomplete="off" placeholder="https://script.google.com/macros/s/…/exec"></div>
+                <div><label class="lbl" for="cfgChave">Chave de acesso</label><div class="senha"><input id="cfgChave" class="input" type="password" autocomplete="off"><button type="button" data-ver="cfgChave" aria-label="Mostrar chave"><svg class="ic"><use href="#i-olho"/></svg></button></div></div>
+                <p id="cfgErro" class="erro-form hidden"></p>
+                <button type="submit" class="btn btn-pri" id="btnCfgSalvar"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Salvar e conectar</button>
+            </form>
+            <form class="bloco" id="formCfgPainel" novalidate>
+                <span class="lbl" style="margin:0">Painel “Operações 2026”</span>
+                <div><label class="lbl" for="cfgPainel">URL de leitura do painel</label><input id="cfgPainel" class="input" inputmode="url" autocomplete="off" placeholder="Deixe vazio para não usar"></div>
+                <p class="dica" style="margin:0" id="cfgPainelInfo"></p>
+                <button type="submit" class="btn">Salvar endereço do painel</button>
+            </form>
+            <div class="bloco">
+                <span class="lbl" style="margin:0">Cadastro</span>
+                <button type="button" class="btn" id="btnAbrirBases" data-escrita><svg class="ic" aria-hidden="true"><use href="#i-camadas"/></svg>Bases Operacionais</button>
+                <button type="button" class="btn" id="btnAbrirModelos"><svg class="ic" aria-hidden="true"><use href="#i-doc"/></svg>Modelos de indicadores</button>
+            </div>
+            <div class="bloco">
+                <span class="lbl" style="margin:0">Este aparelho</span>
+                <button type="button" class="btn btn-dan" id="btnSair"><svg class="ic" aria-hidden="true"><use href="#i-sair"/></svg>Sair: apagar a chave e os dados guardados aqui</button>
+                <p class="dica" style="margin:0">Use em computador compartilhado. Os dados continuam na planilha.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ═════ Bases Operacionais ═════ -->
+<div id="modalBases" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="basesTit">
+    <form id="formBases" class="sheet" novalidate>
+        <div class="sheet-handle" aria-hidden="true"></div>
+        <div class="sheet-head">
+            <div><h2 id="basesTit">Bases Operacionais</h2><p>Uma base por linha, na ordem em que devem aparecer</p></div>
+            <button type="button" class="x" data-fechar="modalBases" aria-label="Fechar"><svg class="ic"><use href="#i-x"/></svg></button>
+        </div>
+        <div class="sheet-body">
+            <textarea id="basesTexto" class="textarea" rows="13" style="font-size:15px;line-height:1.7"></textarea>
+            <p class="dica">Escreva como as equipes informam no campo “BOPRv” do release; acentos e maiúsculas não importam. Em cada operação você escolhe quais destas bases participam.</p>
+            <p id="basesErro" class="erro-form hidden"></p>
+        </div>
+        <div class="sheet-foot">
+            <button type="button" class="btn" data-fechar="modalBases">Cancelar</button>
+            <button type="submit" class="btn btn-pri" id="btnSalvarBases"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Salvar bases</button>
+        </div>
+    </form>
+</div>
+
+<!-- ═════ Modelos de indicadores ═════ -->
+<div id="modalModelo" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="modeloTit">
+    <form id="formModelo" class="sheet" novalidate>
+        <div class="sheet-handle" aria-hidden="true"></div>
+        <div class="sheet-head">
+            <div><h2 id="modeloTit">Salvar como modelo</h2><p id="modeloSub"></p></div>
+            <button type="button" class="x" data-fechar="modalModelo" aria-label="Fechar"><svg class="ic"><use href="#i-x"/></svg></button>
+        </div>
+        <div class="sheet-body">
+            <div id="modeloCampoNome">
+                <label for="modeloNome" class="lbl">Nome do modelo</label>
+                <input id="modeloNome" class="input" placeholder="Ex.: Rodovia Segura" autocomplete="off">
+                <p class="dica">Se já existir um modelo com esse nome, ele será atualizado.</p>
+            </div>
+            <p id="modeloErro" class="erro-form hidden"></p>
+            <div><span class="lbl">Modelos salvos</span><div id="listaModelos" class="lista-modelos"></div></div>
+        </div>
+        <div class="sheet-foot">
+            <button type="button" class="btn" data-fechar="modalModelo">Cancelar</button>
+            <button type="submit" class="btn btn-pri" id="btnConfirmaModelo"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Salvar modelo</button>
+        </div>
+    </form>
+</div>
+
+<!-- Confirmação -->
+<div id="modalConfirma" class="overlay centro hidden">
+    <div role="alertdialog" aria-modal="true" aria-labelledby="confTitulo" class="dialogo">
+        <h2 id="confTitulo"></h2><p id="confTexto"></p>
+        <div class="acoes"><button type="button" id="confNao" class="btn">Cancelar</button><button type="button" id="confSim" class="btn btn-pri"></button></div>
+    </div>
+</div>
+
+<div id="toast" role="status" class="toast hidden"><span id="toastTxt"></span><button type="button" id="toastAcao" class="hidden"></button></div>
+
+<script>
+'use strict';
+/* ══════════════════════════════════════════════════════════════
+   CONFIGURAÇÃO (opcional)
+   A URL do Apps Script e a chave agora são informadas na tela do sistema
+   e ficam guardadas no aparelho. Se quiser, deixe a URL já preenchida aqui.
+   ══════════════════════════════════════════════════════════════ */
+const API_URL = '';
+const PAINEL_URL_PADRAO = 'https://script.google.com/macros/s/AKfycbyMuknO644MpnAOAqCbXkw_jMATwyJcMMiQhp5p9Jmt-6zWBD-f3or4m6kVgO8l_w8/exec';
+
+const K_CONEXAO = 'releases_bpmrv_conexao_v1';
+const K_CACHE = 'releases_bpmrv_cache_v1';
+const K_LOCAL = 'releases_bpmrv_local_v1';
+const K_PAINEL = 'releases_bpmrv_painel_v1';
+
+/* ========= Utilitários ========= */
+const $ = id => document.getElementById(id);
+const $$ = (sel, raiz = document) => Array.from(raiz.querySelectorAll(sel));
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const semAcento = s => String(s ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+const pad = n => String(n).padStart(2, '0');
+const icone = id => `<svg class="ic" aria-hidden="true"><use href="#${id}"/></svg>`;
+const novoId = p => p + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+const normTexto = s => semAcento(s).replace(/[^a-z0-9]+/g, ' ').trim();
+const RO_RE = /\b\d{1,7}\s*\/\s*\d{2,4}\b/g;
+const extrairROs = s => (String(s ?? '').match(RO_RE) || []).map(x => x.replace(/\s+/g, ''));
+const unicos = a => [...new Set(a.filter(Boolean))];
+const lsGet = k => { try { return localStorage.getItem(k); } catch (e) { return null; } };
+const lsSet = (k, v) => { try { localStorage.setItem(k, v); return true; } catch (e) { return false; } };
+const lsDel = k => { try { localStorage.removeItem(k); } catch (e) { } };
+const DIA = 86400000;
+const hoje = new Date();
+const hojeN = new Date(hoje.getFullYear(), hoje.getMonth(), hoje.getDate());
+
+function criarDataLocal(str) {
+    if (!str) return new Date(NaN);
+    let s = String(str).trim();
+    if (s.includes('T')) s = s.split('T')[0];
+    if (s.includes('-')) { const [a, m, d] = s.split('-'); return new Date(+a, +m - 1, +d); }
+    if (s.includes('/')) { let [d, m, a] = s.split('/'); a = +a < 100 ? 2000 + +a : +a; return new Date(a, +m - 1, +d); }
+    return new Date(s);
+}
+const valida = d => d instanceof Date && !isNaN(d);
+const fmtBR = d => valida(d) ? `${pad(d.getDate())}/${pad(d.getMonth() + 1)}/${d.getFullYear()}` : '--/--/----';
+const fmtCurto = d => valida(d) ? `${pad(d.getDate())}/${pad(d.getMonth() + 1)}` : '--/--';
+const paraISO = d => valida(d) ? `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}` : '';
+const diasEntre = (a, b) => Math.round((b - a) / DIA);
+const hojeISO = paraISO(hojeN);
+const somarDias = (iso, n) => { const d = criarDataLocal(iso); d.setDate(d.getDate() + n); return paraISO(d); };
+const SEMANA = ['dom', 'seg', 'ter', 'qua', 'qui', 'sex', 'sáb'];
+const fmtDiaLongo = iso => { const d = criarDataLocal(iso); return `${SEMANA[d.getDay()]}, ${fmtBR(d)}`; };
+const fmtISO = iso => fmtBR(criarDataLocal(iso));
+const fmtNum = n => (Number(n) || 0).toLocaleString('pt-BR', { maximumFractionDigits: 3 });
+const mediana = a => { if (!a.length) return null; const s = a.slice().sort((x, y) => x - y), m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
+
+/* ========= Tipos de indicador ========= */
+const TIPOS = { int: 'Número', dec: 'Decimal', texto: 'Texto', ro: 'Qtd + ROs' };
+const tipoDe = i => TIPOS[i.tipo] ? i.tipo : (i.dec ? 'dec' : 'int');
+const numerico = i => tipoDe(i) !== 'texto';
+
+/* ========= Leitura de modelos de release (texto → indicadores) ========= */
+const SIGLAS = new Set(['CP', 'ECA', 'DP', 'TCO', 'TCOS', 'RO', 'ROS', 'PM', 'BO', 'BR', 'MS', 'QTR', 'BOPRV', 'PRF', 'IP']);
+function tituloSecao(t) {
+    t = t.replace(/^[^\p{L}\p{N}]+/u, '').replace(/[^\p{L}\p{N})]+$/u, '').trim();
+    const ws = t.split(/\s+/).map(w => {
+        const nuc = w.replace(/[^\p{L}]/gu, '');
+        if (SIGLAS.has(nuc.toUpperCase()) && nuc === nuc.toUpperCase()) return w;
+        if (/\p{Ll}/u.test(nuc) && /\p{Lu}/u.test(nuc.slice(1))) return w;
+        return w.toLowerCase();
+    });
+    const s = ws.join(' ');
+    return s.charAt(0).toUpperCase() + s.slice(1);
+}
+const ehLinhaRO = nr => /registros? (s )?de ocorrencia|relacao (de |dos )?ros?|total de ros?|\bros?$|^ros?\b|\bn (do |da )?ros?\b/.test(nr);
+function indicadoresDoTexto(texto) {
+    const out = []; let secao = ''; let nome = '';
+    for (const bruta of String(texto).split(/\r?\n/)) {
+        const l = bruta.replace(/[*_~]/g, '').replace(/\s+/g, ' ').trim();
+        if (!l) continue;
+        if (/🚨/u.test(l) && /\bop\b/.test(normTexto(l))) { nome = l.replace(/🚨/gu, '').replace(/^\s*op\.?\s*/i, '').trim(); continue; }
+        const m = l.match(/^[\s\-•·*]*([^:：]+?)\s*[:：]\s*(.*)$/u);
+        if (!m) { secao = tituloSecao(l); continue; }
+        const rot = m[1].trim(), val = m[2].trim(), nr = normTexto(rot);
+        if (!nr || /\bboprv\b|^qtr\b|^data\b/.test(nr) || ehLinhaRO(nr)) continue;
+        let tipo = 'int';
+        if (/\(qtd\)|\bros?\s*[:：]/i.test(val)) tipo = 'ro';
+        else if (/x{3,}/i.test(val) && !/\d/.test(val)) tipo = 'texto';
+        else if (/\bkg\b|\blitros?\b/i.test(rot)) tipo = 'dec';
+        if (out.some(i => normTexto(i.nome) === nr)) continue;
+        out.push({ nome: rot, secao: secao || (tipo === 'texto' ? 'Identificação' : 'Indicadores'), tipo });
+    }
+    return { nome, indicadores: out };
+}
+
+/* ========= Modelos prontos ========= */
+const TEXTOS_PADRAO = [
+['Força Total', `🚨 OP. FORÇA TOTAL - XXª ED. 🚨
+
+BOPRv: XXXXX
+
+QTR: 00h00 às 23h59 de XX/XX/202X
+
+👮‍♂️ EFETIVO E MEIOS
+
+* Efetivo empregado: 00
+* Viaturas empregadas: 00
+
+📍 AÇÕES OPERACIONAIS
+
+* Pessoas abordadas: 00
+* Carros abordados: 00
+* Motos abordadas: 00
+
+⚖️ RESULTADOS
+
+* Prisões em flagrante: 00
+* TCO's lavrados: 00
+* Pessoas conduzidas à Delegacia de Polícia: 00
+* Adolescentes apreendidos: 00
+* Mandados judiciais cumpridos: 00
+* Apreensões de drogas (kg): 00
+* Veículos autuados: 00
+* Veículos apreendidos: 00
+* Veículos recuperados: 00
+* Armas de fogo apreendidas: 00
+
+📋 REGISTROS DE OCORRÊNCIA
+
+* Registros de Ocorrência (nº RO): XX/202X`],
+['Integrar', `🚨 *OP. INTEGRAR* 🚨
+
+*BOPRv:* XXXXX
+
+*QTR:* 00h00 *às* 23h59 *de* XX/XX/202X
+
+👮‍♂️ *EFETIVO E MEIOS*
+
+- Efetivo empregado: 00
+- Viaturas empregadas: 00
+
+📍 *AÇÕES OPERACIONAIS*
+
+- Pessoas abordadas: 00
+- Carros abordados: 00
+- Motos abordadas: 00
+
+⚖️ *RESULTADOS*
+
+- Prisões em flagrante: 00
+- TCO's lavrados: 00
+- Pessoas conduzidas à DP: 00
+- Adolescentes apreendidos: 00
+- Mandados judiciais cumpridos: 00
+- Apreensões de drogas (kg): 00
+- Veículos autuados: 00
+- Veículos apreendidos: 00
+- Veículos recuperados: 00
+- Armas de fogo apreendidas: 00
+
+📋 *REGISTROS DE OCORRÊNCIA*
+
+- Registros de Ocorrência (nº RO): XX/202X`],
+['Proviavidas', `🚨 *OP. PROVIAVIDAS* 🚨
+
+*BOPRv:* XXXXXX
+
+*QTR:* 00h00 *às* 23h59 *de* XX/XX/202X
+
+👮‍♂️ *EFETIVO E MEIOS*
+
+- Efetivo empregado: 00
+- Efetivo empregado em escala extra: 00
+- Viaturas empregadas: 00
+
+🚔 *AÇÕES OPERACIONAIS*
+
+- Veículos abordados: 00
+- Bloqueios realizados: 00
+- Prisões efetivadas: 00
+- Ações educacionais realizadas: 00
+
+⚠️ *SINISTROS DE TRÂNSITO*
+
+- Sinistros atendidos (Rodovia e Km): XXXXX
+
+📋 *REGISTROS*
+
+- Registros de Ocorrência (nº RO): XX/202X`],
+['Caminhos Seguros', `🚨 *OP. CAMINHOS SEGUROS* 🚨
+
+*BOPRv* : XXXXXX
+*Município* : XXXXXX
+
+*QTR* : 00h00 *às* 23h59 *de* XX/XX/202X
+
+👮‍♂️ *EFETIVO E MEIOS*
+
+- Efetivo empregado: 00
+- Viaturas empregadas: 00
+
+📞 *ATENDIMENTO E INTELIGÊNCIA*
+
+- Denúncias recebidas: 00
+- Denúncias apuradas: 00
+- Suspeitos identificados: 00
+
+🎓 *AÇÕES PREVENTIVAS E EDUCATIVAS*
+
+- Ações educativas realizadas: 00
+- Pessoas alcançadas: 00
+- Escolas visitadas: 00
+
+🚔 *FISCALIZAÇÃO E DILIGÊNCIAS*
+
+- Locais fiscalizados: 00
+
+⚖️ *AÇÕES CRIMINAIS*
+
+- Presos em flagrante delito: 00
+- Presos por mandado de prisão: 00
+- Mandados de busca e apreensão cumpridos: 00
+- Material pornográfico infantojuvenil apreendido: 00
+
+📄 *PROCEDIMENTOS POLICIAIS*
+
+- Boletins de Ocorrência registrados: 00
+- Inquéritos Policiais instaurados: 00
+- Inquéritos concluídos com autoria identificada: 00
+- Medidas cautelares representadas: 00
+
+🚨 *CRIMES RELACIONADOS (COM ROs)*
+
+- Abandono de incapaz (art. 133, CP): 00 (qtd) - ROs: XX/202X
+- Maus-tratos (art. 136, CP): 00 (qtd) - ROs: XX/202X
+- Estupro de vulnerável (art. 217-A, CP): 00 (qtd) - ROs: XX/202X
+- Exploração sexual de criança e adolescente (art. 218-B, CP): 00 (qtd) - ROs: XX/202X
+- Divulgação de pornografia infantojuvenil (art. 241-A, ECA): 00 (qtd) - ROs: XX/202X
+
+📊 *CONTROLE DE ROs*
+
+- Quantidade total de ROs: 00
+- Relação de ROs: XX/202X, XX/202X, XX/202X`],
+['Prodetop', `🚨 *OP. PRODETOP* 🚨
+
+*BOPRv:* XXXXXX
+
+*QTR:* 00h00 *às* 23h59 *de* XX/XX/202X
+
+👮‍♂️ *EFETIVO E MEIOS*
+
+- Policiais militares empregados: 00
+- Viaturas empregadas: 00
+
+🚔 *AÇÕES OPERACIONAIS*
+
+- Veículos abordados: 00
+- Bloqueios realizados: 00
+
+⚖️ *RESULTADOS*
+
+- Prisões relacionadas aos crimes de roubo e furto de veículos: 00
+- Denúncias recebidas (Disque Denúncia 181): 00
+- Veículos apreendidos ou recuperados (produto de roubo/furto): 00
+
+📄 *OCORRÊNCIAS*
+
+- Registro(s) de Ocorrência (nº do RO): XX/202X`]
+];
+let _modelosPadrao = null;
+function modelosPadrao() {
+    if (!_modelosPadrao) _modelosPadrao = TEXTOS_PADRAO.map(([nome, texto]) => ({ id: 'p:' + normTexto(nome).replace(/ /g, '-'), nome, texto, indicadores: indicadoresDoTexto(texto).indicadores, padrao: true }));
+    return _modelosPadrao;
+}
+const BASES_PADRAO = ['Amambai', 'Angélica', 'Bonito', 'Chapadão do Sul', 'Dourados', 'Maracaju', 'Nova Andradina', 'Paranaíba', 'Ponta Porã', 'Sede', 'Três Lagoas', 'TOR'];
+
+function emojiSecao(secao) {
+    const s = semAcento(secao);
+    if (s.includes('efetivo') || s.includes('meios')) return '👮‍♂️';
+    if (s.includes('sinistro')) return '⚠️';
+    if (s.includes('atendimento') || s.includes('inteligencia')) return '📞';
+    if (s.includes('preventiv') || s.includes('educativ')) return '🎓';
+    if (s.includes('fiscaliz') || s.includes('diligenc')) return '🚔';
+    if (s.includes('crimes')) return '🚨';
+    if (s.includes('controle')) return '📊';
+    if (s.includes('procedimento') || s.includes('ocorrenc')) return '📄';
+    if (s.includes('identific')) return '🏷️';
+    if (s.includes('acao') || s.includes('acoes')) return '📍';
+    if (s.includes('resultado') || s.includes('criminais')) return '⚖️';
+    return '📌';
+}
+const ehResultado = secao => /resultado|criminais|crimes/.test(semAcento(secao));
+
+/* ========= Estado ========= */
+let db = { operacoes: [], releases: [], justificativas: [], bases: [], modelos: [] };
+let ultimoDado = null;
+let carregado = false, carregando = false, ultimaSync = 0, soLeitura = false;
+let filtroStatus = 'todas', termo = '';
+let opId = null, aba = 'env';
+let fBase = '', fData = '';
+let cons = { per: 'tudo', de: '', ate: '', base: '' };
+let painel = { ops: [], carregado: false, erro: '' };
+
+function setStatus(estado, texto) { $('statusDot').dataset.s = estado; $('statusTxt').textContent = texto; }
+const horaAgora = () => new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+
+/* ========= Conexão (guardada no aparelho) ========= */
+function lerConexao() {
+    let c = {};
+    try { c = JSON.parse(lsGet(K_CONEXAO)) || {}; } catch (e) { c = {}; }
+    if (!c.url && API_URL) c.url = API_URL;
+    if (c.painel === undefined) c.painel = PAINEL_URL_PADRAO;
+    return c;
+}
+let conexao = lerConexao();
+const salvarConexao = () => lsSet(K_CONEXAO, JSON.stringify(conexao));
+const modo = () => conexao.local ? 'local' : (conexao.url && conexao.chave ? 'planilha' : null);
+
+/* ========= Comunicação ========= */
+function lerLocal() {
+    try { return JSON.parse(lsGet(K_LOCAL)) || {}; } catch (e) { return {}; }
+}
+// Mesma lógica do Code.gs, para o modo local
+function aplicarAcao(d, p) {
+    d.operacoes = d.operacoes || []; d.releases = d.releases || [];
+    const agora = new Date().toISOString();
+    const upsert = (lista, obj) => {
+        const i = lista.findIndex(x => x.id === obj.id);
+        if (i >= 0) lista[i] = { ...lista[i], ...obj, atualizado_em: agora };
+        else lista.push({ ...obj, registrado_em: agora, atualizado_em: agora });
+    };
+    if (p.acao === 'salvarOperacao') upsert(d.operacoes, p.operacao);
+    else if (p.acao === 'excluirOperacao') { d.operacoes = d.operacoes.filter(o => o.id !== p.id); d.releases = d.releases.filter(r => r.op_id !== p.id); }
+    else if (p.acao === 'salvarRelease') upsert(d.releases, p.release);
+    else if (p.acao === 'salvarReleases') p.releases.forEach(r => upsert(d.releases, r));
+    else if (p.acao === 'excluirRelease') d.releases = d.releases.filter(r => r.id !== p.id);
+    else if (p.acao === 'salvarBases') d.bases = p.bases;
+    else if (p.acao === 'salvarModelos') d.modelos = p.modelos;
+    return d;
+}
+async function chamar(payload) {
+    if (modo() === 'local') {
+        let d = lerLocal();
+        if (payload.acao !== 'dados') {
+            d = aplicarAcao(d, payload);
+            if (!lsSet(K_LOCAL, JSON.stringify(d))) throw new Error('Não foi possível salvar neste navegador.');
+        }
+        return { ...d, ok: true, acesso: 'total' };
+    }
+    if (!modo()) { const e = new Error('Conecte o sistema à planilha.'); e.codigo = 'chave'; throw e; }
+    if (!navigator.onLine) throw new Error('Sem conexão com a internet.');
+    const ctrl = new AbortController();
+    const t = setTimeout(() => ctrl.abort(), 30000);
+    let r;
+    try {
+        // text/plain evita a verificação prévia (CORS); a chave vai no corpo, nunca no endereço
+        r = await fetch(conexao.url, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ ...payload, chave: conexao.chave }), signal: ctrl.signal });
+    } catch (e) {
+        throw new Error(e.name === 'AbortError' ? 'A planilha demorou demais para responder.' : 'Não foi possível falar com a planilha. Confira a internet e a URL.');
+    } finally { clearTimeout(t); }
+    let d;
+    try { d = await r.json(); } catch (e) { throw new Error('A planilha respondeu de um jeito inesperado. Confira se a URL termina em /exec e se o Code.gs novo foi publicado (Nova versão).'); }
+    if (!d.ok) {
+        const e = new Error(/Ação desconhecida: dados/.test(d.erro || '') ? 'O Apps Script ainda está na versão antiga. Cole o Code.gs novo e publique uma Nova versão.' : (d.erro || 'A planilha recusou o pedido.'));
+        e.codigo = d.codigo; throw e;
+    }
+    return d;
+}
+function tratarErroAcesso(e) {
+    if (e && (e.codigo === 'chave' || e.codigo === 'sem_chave')) { mostrarConexao(e.message); return true; }
+    if (e && e.codigo === 'leitura') { toast('Esta chave é só de consulta: não pode gravar.'); return true; }
+    return false;
+}
+async function gravar(payload) {
+    setStatus('sync', 'Gravando…');
+    try {
+        const d = await chamar(payload);
+        receber(d);
+        setStatus(modo() === 'local' ? 'local' : 'ok', modo() === 'local' ? 'Modo local · salvo neste aparelho' : `Salvo às ${horaAgora()}`);
+        return true;
+    } catch (e) {
+        console.error(e);
+        setStatus('erro', 'Falha ao gravar');
+        tratarErroAcesso(e);
+        throw e;
+    }
+}
+function receber(d) {
+    if (modo() === 'planilha') lsSet(K_CACHE, JSON.stringify(d));
+    processarDados(d);
+    ultimaSync = Date.now();
+}
+async function carregarDados({ silencioso = false } = {}) {
+    if (!modo()) { mostrarConexao(); return; }
+    if (carregando) return;
+    carregando = true;
+    $('btnSync').setAttribute('aria-busy', 'true');
+    if (!silencioso) setStatus('sync', 'Sincronizando…');
+    try {
+        const d = await chamar({ acao: 'dados' });
+        receber(d);
+        setStatus(modo() === 'local' ? 'local' : 'ok', modo() === 'local' ? 'Modo local · dados neste aparelho' : `Sincronizado às ${horaAgora()}${soLeitura ? ' · só consulta' : ''}`);
+    } catch (e) {
+        console.error(e);
+        if (tratarErroAcesso(e)) return;
+        setStatus(navigator.onLine ? 'erro' : 'off', navigator.onLine ? 'Falha ao sincronizar · dados salvos' : 'Sem conexão · dados salvos');
+        if (!carregado) renderErro(e.message);
+    } finally {
+        carregando = false;
+        $('btnSync').removeAttribute('aria-busy');
+    }
+}
+
+/* ========= Painel "Operações 2026" (somente leitura) ========= */
+function nomeEdicao(nome) {
+    let n = String(nome || '').trim(), ed = '';
+    const m = n.match(/(\d{1,3})\s*[ªaº°]?\s*\.?\s*(edi[çc][ãa]o|ed\b\.?)/i);
+    if (m) { ed = m[1]; n = n.replace(m[0], ' '); }
+    n = n.replace(/\(\s*\)/g, ' ').replace(/^\s*(opera[çc][ãa]o|op\.)\s+/i, '').replace(/[\s\-–—·|,(]+$/, '').replace(/^[\s\-–—·|,)]+/, '').replace(/\s{2,}/g, ' ').trim();
+    return { nome: n || String(nome || '').trim(), edicao: ed };
+}
+function normPainel(p) {
+    const ne = nomeEdicao(p.nome);
+    return { id: String(p.id), nomeOriginal: String(p.nome || ''), nome: ne.nome, edicao: ne.edicao, inicio: isoDe(p.inicio), fim: isoDe(p.fim), missao: String(p.missao || ''), planilha: String(p.planilha_status || '').toUpperCase() === 'SIM' };
+}
+async function carregarPainel({ forcar = false } = {}) {
+    const url = conexao.painel;
+    if (!url) { painel = { ops: [], carregado: false, erro: 'sem_url' }; return; }
+    if (!forcar && !painel.carregado) {
+        try { const c = JSON.parse(lsGet(K_PAINEL)); if (c && c.url === url) { painel = { ops: c.ops.map(normPainel), carregado: true, erro: '', cache: true }; reprocessar(); } } catch (e) { }
+    }
+    try {
+        const ctrl = new AbortController(); const t = setTimeout(() => ctrl.abort(), 25000);
+        const r = await fetch(url, { signal: ctrl.signal, cache: 'no-store' });
+        clearTimeout(t);
+        const d = await r.json();
+        const lista = d.operacoesAtuais || [];
+        lsSet(K_PAINEL, JSON.stringify({ url, ops: lista }));
+        painel = { ops: lista.map(normPainel), carregado: true, erro: '' };
+        reprocessar();
+        if (!$('modalOp').classList.contains('hidden')) preencherPainelSel();
+    } catch (e) {
+        console.error(e);
+        if (!painel.carregado) painel = { ops: [], carregado: false, erro: 'falha' };
+    }
+    tratarHashPainel();
+}
+const painelPorId = id => painel.ops.find(p => p.id === String(id));
+
+/* ========= Normalização ========= */
+function parseJSON(v, padrao) {
+    if (v && typeof v === 'object') return v;
+    try { return v ? JSON.parse(v) : padrao; } catch (e) { return padrao; }
+}
+function isoDe(v) { const d = criarDataLocal(v); return valida(d) ? paraISO(d) : ''; }
+
+function normOp(o) {
+    const op = { ...o, indicadores: parseJSON(o.indicadores, []).map(i => ({ ...i, tipo: tipoDe(i) })), bases: parseJSON(o.bases, []) };
+    op.painel_id = String(op.painel_id || '');
+    op.modelo_texto = String(op.modelo_texto || '');
+    op._painel = '';
+    if (op.painel_id) {
+        const p = painel.carregado ? painelPorId(op.painel_id) : null;
+        if (p) {
+            op._painel = 'ok';
+            if (p.nome) op.nome = p.nome;
+            if (p.edicao) op.edicao = p.edicao;
+            if (p.inicio) op.inicio = p.inicio;
+            if (p.fim) op.fim = p.fim;
+            if (p.missao) op.missao = p.missao;
+        } else op._painel = painel.carregado ? 'ausente' : 'aguardando';
+    }
+    op.inicio = isoDe(op.inicio); op.fim = isoDe(op.fim);
+    op._ini = criarDataLocal(op.inicio); op._fim = criarDataLocal(op.fim);
+    if (hojeN < op._ini) op.status = 'futuro';
+    else if (hojeN > op._fim) op.status = 'encerrado';
+    else op.status = 'ativo';
+    op._busca = semAcento(`${op.nome} ${op.edicao}`);
+    return op;
+}
+function normRel(r) {
+    let base = String(r.base || '');
+    // Lançamentos antigos (BOp 01…): usa o nome que veio no BOPRv
+    if (!db.bases.includes(base)) base = casarBase(r.boprv, db.bases) || casarBase(base, db.bases) || base;
+    return { ...r, base, tipo: String(r.tipo || ''), data: isoDe(r.data), valores: parseJSON(r.valores, {}), textos: parseJSON(r.textos, {}) };
+}
+// Reconhece o nome da base escrito de vários jeitos (sem acento, com "BOPRv", abreviado…)
+function casarBase(valor, bases) {
+    const v = normTexto(valor).replace(/^(boprv|bop|base|bpmrv|bpm rv)\s+/, '').trim();
+    if (!v) return '';
+    let b = bases.find(x => normTexto(x) === v);
+    if (b) return b;
+    const cerc = ` ${v} `;
+    b = bases.slice().sort((a, c) => c.length - a.length).find(x => cerc.includes(` ${normTexto(x)} `));
+    if (b) return b;
+    if (v.length >= 4) { b = bases.find(x => normTexto(x).startsWith(v) || normTexto(x).includes(v)); if (b) return b; }
+    let melhor = 0, achada = '';
+    bases.forEach(x => { const s = semelhanca(x, v); if (s > melhor) { melhor = s; achada = x; } });
+    return melhor >= 0.5 ? achada : '';
+}
+const opBases = op => (op && Array.isArray(op.bases) && op.bases.length) ? db.bases.filter(b => op.bases.includes(b)).concat(op.bases.filter(b => !db.bases.includes(b))) : db.bases;
+
+function processarDados(d) {
+    ultimoDado = d;
+    soLeitura = d.acesso === 'leitura';
+    document.body.classList.toggle('so-leitura', soLeitura);
+    const b = parseJSON(d.bases, []);
+    const antigas = Array.isArray(b) && b.length && b.every(x => /^BOp \d+$/i.test(String(x)));
+    db.bases = Array.isArray(b) && b.length && !antigas ? b.map(String) : BASES_PADRAO.slice();
+    const m = parseJSON(d.modelos, []);
+    db.modelos = Array.isArray(m) ? m.filter(x => x && x.nome && Array.isArray(x.indicadores)) : [];
+    db.operacoes = (d.operacoes || []).map(normOp);
+    const todos = (d.releases || []).map(normRel);
+    db.releases = todos.filter(r => r.tipo !== 'justificativa');
+    db.justificativas = todos.filter(r => r.tipo === 'justificativa');
+    carregado = true;
+    render();
+    tratarHashPainel();
+}
+function reprocessar() { if (ultimoDado) processarDados(ultimoDado); }
+
+/* ========= Consultas ========= */
+const opAtual = () => db.operacoes.find(o => o.id === opId);
+const relsDe = id => db.releases.filter(r => r.op_id === id);
+const justsDe = id => db.justificativas.filter(r => r.op_id === id);
+function basesDe(rels, op) {
+    const lista = opBases(op);
+    const extra = [...new Set(rels.map(r => r.base))].filter(b => b && !lista.includes(b));
+    return [...lista, ...extra];
+}
+function diasEsperados(op) {
+    if (op.status === 'futuro') return [];
+    const fim = op.status === 'encerrado' ? op.fim : hojeISO;
+    const dias = [];
+    for (let d = fim; d >= op.inicio; d = somarDias(d, -1)) { dias.push(d); if (dias.length > 400) break; }
+    return dias;
+}
+function diasEnvio(op) {
+    const ultimo = [...relsDe(op.id), ...justsDe(op.id)].reduce((m, r) => r.data > m ? r.data : m, '');
+    let fim = op.fim < hojeISO ? op.fim : hojeISO;
+    if (ultimo > fim) fim = ultimo;
+    const dias = [];
+    for (let d = op.inicio; d && d <= fim; d = somarDias(d, 1)) { dias.push(d); if (dias.length > 400) break; }
+    return dias;
+}
+function enviosDoDia(op, data) {
+    const rels = relsDe(op.id).filter(r => r.data === data);
+    const js = justsDe(op.id).filter(r => r.data === data);
+    return opBases(op).map(b => ({ base: b, rel: rels.find(r => r.base === b) || null, just: js.find(r => r.base === b) || null }));
+}
+function pendencias(op) {
+    return diasEsperados(op).map(d => ({ data: d, faltam: enviosDoDia(op, d).filter(e => !e.rel && !e.just).map(e => e.base) }));
+}
+function totalPendentes(op) {
+    // O dia de hoje não conta: os releases chegam depois das 23h59
+    return pendencias(op).filter(p => p.data !== hojeISO).reduce((s, p) => s + p.faltam.length, 0);
+}
+
+/* ----- Valores fora do comum ----- */
+function valoresAtipicos(op, base, valores, excluirId) {
+    const rels = relsDe(op.id).filter(r => r.id !== excluirId);
+    const out = [];
+    op.indicadores.filter(i => tipoDe(i) === 'int').forEach(i => {
+        const v = Number(valores[i.id]) || 0;
+        if (v < 10) return;
+        const daBase = rels.filter(r => r.base === base).map(r => Number(r.valores[i.id]) || 0);
+        const todos = rels.map(r => Number(r.valores[i.id]) || 0);
+        const ref = daBase.length >= 3 ? mediana(daBase) : todos.length >= 5 ? mediana(todos) : null;
+        if (ref === null) return;
+        if (v > Math.max(ref * 3, ref + 10)) out.push({ ind: i, v, ref: Math.round(ref * 10) / 10, daBase: daBase.length >= 3 });
+    });
+    return out;
+}
+const textoAtipico = (a, base) => `${a.ind.nome}: ${fmtNum(a.v)} (o comum ${a.daBase ? `em ${base}` : 'nesta operação'} é ~${fmtNum(a.ref)})`;
+
+/* ========= Lista de operações ========= */
+const PESO = { ativo: 1, futuro: 2, encerrado: 3 };
+function ordenarOps(a, b) {
+    if (PESO[a.status] !== PESO[b.status]) return PESO[a.status] - PESO[b.status];
+    if (a.status === 'futuro') return a._ini - b._ini;
+    if (a.status === 'ativo') return a._fim - b._fim;
+    return b._fim - a._fim;
+}
+function textoRelativo(op) {
+    if (op.status === 'ativo') { const d = diasEntre(hojeN, op._fim); return d === 0 ? 'Termina hoje' : d === 1 ? 'Termina amanhã' : `Termina em ${d} dias`; }
+    if (op.status === 'futuro') { const d = diasEntre(hojeN, op._ini); return d === 1 ? 'Começa amanhã' : `Começa em ${d} dias`; }
+    const d = diasEntre(op._fim, hojeN); return d === 1 ? 'Encerrou ontem' : `Encerrou há ${d} dias`;
+}
+function progresso(op) {
+    if (op.status === 'futuro') return 0;
+    if (op.status !== 'ativo') return 100;
+    const total = diasEntre(op._ini, op._fim) + 1;
+    return Math.round(((diasEntre(op._ini, hojeN) + 1) / total) * 100);
+}
+const ST_TXT = { ativo: 'Em andamento', futuro: 'Em breve', encerrado: 'Encerrada' };
+function edicaoTxt(e) { e = String(e || '').trim(); if (!e) return ''; if (/^\d+$/.test(e)) e += 'ª'; return /ed/i.test(e) ? e : `${e} edição`; }
+function tituloOp(op) { return `${op.nome}${op.edicao ? ` · ${edicaoTxt(op.edicao)}` : ''}`; }
+function seloPainel(op) {
+    if (op._painel === 'ok' || op._painel === 'aguardando') return `<span class="vinc" title="Nome, datas e missão vêm do painel Operações 2026">${icone('i-link')}Painel</span>`;
+    if (op._painel === 'ausente') return `<span class="vinc ausente" title="A operação vinculada não aparece mais no painel">${icone('i-alerta')}Fora do painel</span>`;
+    return '';
+}
+
+function cardOp(op) {
+    const rels = relsDe(op.id);
+    const dias = diasEntre(op._ini, op._fim) + 1;
+    const p = progresso(op);
+    const pend = totalPendentes(op);
+    const ontem = somarDias(hojeISO, -1);
+    const refDia = op.status === 'encerrado' ? op.fim : (ontem < op.inicio ? hojeISO : ontem);
+    const env = enviosDoDia(op, refDia);
+    const doDia = env.filter(e => e.rel).length;
+    const nB = env.length;
+    const rotDia = refDia === hojeISO ? 'bases hoje' : refDia === ontem ? 'bases ontem' : `bases ${fmtCurto(criarDataLocal(refDia))}`;
+    const stats = op.status === 'futuro' ? '' : `<div class="mini-stats">
+        <div class="ms"><b>${rels.length}</b><span>releases</span></div>
+        <div class="ms ${doDia >= nB ? 'cheio' : ''}"><b>${doDia}/${nB}</b><span>${rotDia}</span></div>
+        <div class="ms ${pend ? 'alerta' : 'cheio'}"><b>${pend}</b><span>pendentes</span></div>
+    </div>`;
+    return `<article class="op ${op.status}">
+        <div class="op-top">
+            <div><h3 class="op-nome">${esc(op.nome)}</h3><span class="op-ed">${op.edicao ? esc(edicaoTxt(op.edicao)) : ''}${seloPainel(op)}</span></div>
+            <span class="st st-${op.status}">${ST_TXT[op.status]}</span>
+        </div>
+        <div>
+            <div class="op-per"><span class="datas">${icone('i-cal')}${fmtBR(op._ini)} a ${fmtBR(op._fim)}</span><span class="rel">${textoRelativo(op)}</span></div>
+            <div class="barra" style="margin-top:8px"><span style="width:${p}%"></span></div>
+            <div class="barra-info"><span>${p}% do período</span><span>${dias} ${dias === 1 ? 'dia' : 'dias'} · ${opBases(op).length === db.bases.length ? 'todas as bases' : `${opBases(op).length} bases`}</span></div>
+        </div>
+        ${stats}
+        <div class="op-acoes">
+            <button type="button" class="ac pri" data-acao="abrir" data-id="${esc(op.id)}">${icone('i-lista')}Abrir</button>
+            <button type="button" class="ac amb" data-acao="modelo" data-id="${esc(op.id)}" title="Texto do release para as equipes">${icone('i-doc')}Modelo</button>
+            <span class="ac-dir">
+                <button type="button" class="ac ico" data-acao="editar" data-id="${esc(op.id)}" aria-label="Editar ${esc(op.nome)}" title="Editar" data-escrita>${icone('i-lapis')}</button>
+                <button type="button" class="ac ico del" data-acao="excluir" data-id="${esc(op.id)}" aria-label="Excluir ${esc(op.nome)}" title="Excluir" data-escrita>${icone('i-lixo')}</button>
+            </span>
+        </div>
+    </article>`;
+}
+function vazio(icon, titulo, texto, extra = '', classe = '') {
+    return `<div class="vazio ${classe}">${icone(icon)}<b>${titulo}</b><p>${texto}</p>${extra}</div>`;
+}
+function renderLista() {
+    const cont = { todas: db.operacoes.length, ativo: 0, futuro: 0, encerrado: 0 };
+    db.operacoes.forEach(o => cont[o.status]++);
+    Object.entries(cont).forEach(([k, v]) => { $(`n_${k}`).textContent = v; });
+    $$('#filtros .chip').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.f === filtroStatus)));
+    const q = semAcento(termo);
+    const lista = db.operacoes.filter(o => (filtroStatus === 'todas' || o.status === filtroStatus) && (!q || o._busca.includes(q))).sort(ordenarOps);
+    if (!lista.length) {
+        $('lista').innerHTML = !db.operacoes.length
+            ? vazio('i-inbox', 'Nenhuma operação cadastrada', 'Cadastre a operação (ou importe do painel) e escolha os indicadores do release.', soLeitura ? '' : `<button type="button" class="btn btn-pri" data-nova-op>${icone('i-plus')}Nova operação</button>`)
+            : vazio('i-search', 'Nenhuma operação encontrada', 'Ajuste a busca ou o filtro de situação.');
+        return;
+    }
+    $('lista').innerHTML = lista.map(cardOp).join('');
+}
+function renderErro(msg) {
+    $('lista').innerHTML = vazio('i-wifi-off', 'Não foi possível carregar', esc(msg || 'Verifique a conexão e toque em sincronizar.'), `<button type="button" class="btn" data-sync>Tentar novamente</button>`, 'erro');
+}
+function renderSkeleton() {
+    const b = () => `<div class="op" style="--c:#E2E8F0"><div class="sk" style="height:16px;width:70%"></div><div class="sk" style="height:12px;width:45%"></div><div class="sk" style="height:6px;width:100%"></div><div class="sk" style="height:44px;width:100%"></div></div>`;
+    $('lista').innerHTML = b() + b() + b();
+}
+
+/* ========= Detalhe da operação ========= */
+function renderOp() {
+    const op = opAtual();
+    if (!op) return;
+    const rels = relsDe(op.id);
+    const pend = totalPendentes(op);
+    const bOp = opBases(op);
+    const diasDec = op.status === 'futuro' ? 0 : op.status === 'encerrado' ? diasEntre(op._ini, op._fim) + 1 : diasEntre(op._ini, hojeN) + 1;
+    const total = diasEntre(op._ini, op._fim) + 1;
+    const passados = diasEsperados(op).filter(d => d !== hojeISO);
+    const esperados = passados.length * bOp.length;
+    const ok = passados.reduce((s, d) => s + enviosDoDia(op, d).filter(e => e.rel || e.just).length, 0);
+    const cobertura = esperados ? Math.round(ok / esperados * 100) : (rels.length ? 100 : 0);
+    const fora = db.bases.filter(b => !bOp.includes(b));
+
+    $('opCab').innerHTML = `<div class="op-cab">
+        <button type="button" class="voltar" data-voltar aria-label="Voltar para as operações">${icone('i-chev')}</button>
+        <div style="min-width:0">
+            <h1>${esc(op.nome)}${op.edicao ? ` <span style="color:var(--muted);font-weight:700">· ${esc(edicaoTxt(op.edicao))}</span>` : ''}</h1>
+            <div class="sub"><span class="st st-${op.status}">${ST_TXT[op.status]}</span>${seloPainel(op)}<span>${fmtBR(op._ini)} a ${fmtBR(op._fim)}</span><span>· ${!fora.length ? 'todas as bases' : `${bOp.length} de ${db.bases.length} bases (sem ${esc(fora.join(', '))})`}</span></div>
+        </div>
+        <div class="menu">
+            <button type="button" class="ac ico amb" data-acao="modelo" data-id="${esc(op.id)}" aria-label="Modelo do release" title="Modelo do release">${icone('i-doc')}</button>
+            <button type="button" class="ac ico" data-acao="editar" data-id="${esc(op.id)}" aria-label="Editar operação" title="Editar operação" data-escrita>${icone('i-lapis')}</button>
+        </div>
+    </div>
+    ${op.missao ? `<p class="dica" style="margin:10px 2px 0;font-size:12.5px;white-space:pre-line">${esc(op.missao)}</p>` : ''}
+    <div class="resumo">
+        <div class="rs"><b>${diasDec}/${total}</b><span>dias decorridos</span></div>
+        <div class="rs"><b>${rels.length}</b><span>releases lançados</span></div>
+        <div class="rs"><b style="color:${cobertura >= 100 ? 'var(--ok-ink)' : 'inherit'}">${cobertura}%</b><span>cobertura das bases</span></div>
+        <div class="rs"><b style="color:${pend ? 'var(--sin-ink)' : 'var(--ok-ink)'}">${pend}</b><span>releases pendentes</span></div>
+    </div>`;
+    $('cntPend').textContent = pend;
+    $('cntPend').classList.toggle('hidden', !pend);
+    $('cntPend').title = `${pend} ${pend === 1 ? 'release pendente' : 'releases pendentes'} em dias anteriores`;
+    $$('[data-aba]').forEach(b => b.setAttribute('aria-selected', String(b.dataset.aba === aba)));
+    if (aba === 'lanc') renderLanc(op, rels);
+    else if (aba === 'cons') renderCons(op, rels);
+    else renderEnv(op);
+}
+
+function tagsRel(op, r) {
+    const itens = op.indicadores.filter(numerico).map(i => ({ i, v: Number(r.valores[i.id]) || 0 })).filter(x => x.v);
+    itens.sort((a, b) => ehResultado(b.i.secao) - ehResultado(a.i.secao));
+    const max = 6, mostra = itens.slice(0, max);
+    let html = mostra.map(x => `<span class="tag ${ehResultado(x.i.secao) ? 'res' : ''}"><b>${fmtNum(x.v)}</b>${esc(x.i.nome)}</span>`).join('');
+    if (itens.length > max) html += `<span class="tag">+${itens.length - max}</span>`;
+    op.indicadores.filter(i => tipoDe(i) === 'texto' && r.textos[i.id]).forEach(i => { html += `<span class="tag" title="${esc(r.textos[i.id])}">✎ ${esc(i.nome)}</span>`; });
+    return html || '<span class="tag">Sem valores informados</span>';
+}
+function renderLanc(op, rels) {
+    const bases = basesDe(rels, op);
+    const nB = opBases(op).length;
+    const datas = [...new Set(rels.map(r => r.data))].sort().reverse();
+    if (fBase && !bases.includes(fBase)) fBase = '';
+    if (fData && !datas.includes(fData)) fData = '';
+    const filtrados = rels.filter(r => (!fBase || r.base === fBase) && (!fData || r.data === fData));
+    const filtros = `<div class="filtros-linha">
+        <select class="select" id="fBase" aria-label="Filtrar por base"><option value="">Todas as bases</option>${bases.map(b => `<option ${b === fBase ? 'selected' : ''}>${esc(b)}</option>`).join('')}</select>
+        <select class="select" id="fData" aria-label="Filtrar por data"><option value="">Todas as datas</option>${datas.map(d => `<option value="${d}" ${d === fData ? 'selected' : ''}>${fmtISO(d)}</option>`).join('')}</select>
+    </div>`;
+    if (!rels.length) {
+        $('opConteudo').innerHTML = vazio('i-msg', 'Nenhum release lançado ainda', 'Quando as equipes enviarem no grupo, toque em “Lançar release” e cole a mensagem (pode colar várias de uma vez).', soLeitura ? '' : `<button type="button" class="btn btn-pri" data-novo-rel>${icone('i-plus')}Lançar release</button>`);
+        return;
+    }
+    const grupos = new Map();
+    filtrados.slice().sort((a, b) => b.data.localeCompare(a.data) || bases.indexOf(a.base) - bases.indexOf(b.base)).forEach(r => {
+        if (!grupos.has(r.data)) grupos.set(r.data, []);
+        grupos.get(r.data).push(r);
+    });
+    const html = [...grupos].map(([d, lista]) => `<div class="dia-head"><h3>${fmtDiaLongo(d)}</h3><span>${lista.length} de ${nB} bases</span></div>
+        <div class="dia-itens">${lista.map(r => `<button type="button" class="card" data-rel="${esc(r.id)}">
+            <div class="card-top"><h4>${esc(r.base)}</h4><span class="badge">${fmtCurto(criarDataLocal(r.data))}</span></div>
+            <div class="tags">${tagsRel(op, r)}</div>
+            <div class="card-foot"><span>RO: <b>${esc(r.ro || '—')}</b></span>${r.obs ? `<span title="${esc(r.obs)}">Obs. ✎</span>` : ''}</div>
+        </button>`).join('')}</div>`).join('');
+    $('opConteudo').innerHTML = filtros + (html || vazio('i-search', 'Nada com esses filtros', 'Escolha outra base ou data.'));
+}
+
+/* ----- Consolidado ----- */
+function periodoCons(op) {
+    if (cons.per === 'tudo') return [op.inicio, op.fim];
+    if (cons.per === 'ontem') { const d = somarDias(hojeISO, -1); return [d, d]; }
+    if (cons.per === 'hoje') return [hojeISO, hojeISO];
+    return [cons.de || op.inicio, cons.ate || op.fim];
+}
+function consolidar(op, rels) {
+    const [de, ate] = periodoCons(op);
+    const lista = rels.filter(r => r.data >= de && r.data <= ate && (!cons.base || r.base === cons.base));
+    const tot = {}, textos = {}, rosInd = {};
+    op.indicadores.forEach(i => {
+        const t = tipoDe(i);
+        if (t === 'texto') {
+            textos[i.id] = lista.filter(r => String(r.textos[i.id] || '').trim() && !/^(x+|0+|-|—|n[aã]o houve|nenhum.*|sem .*|nada)$/i.test(String(r.textos[i.id]).trim()))
+                .sort((a, b) => a.data.localeCompare(b.data)).map(r => ({ data: r.data, base: r.base, txt: String(r.textos[i.id]).trim() }));
+            return;
+        }
+        tot[i.id] = lista.reduce((s, r) => s + (Number(r.valores[i.id]) || 0), 0);
+        if (t === 'ro') rosInd[i.id] = unicos(lista.flatMap(r => extrairROs(r.textos[i.id])));
+    });
+    const porBase = {};
+    lista.forEach(r => {
+        const b = porBase[r.base] || (porBase[r.base] = { n: 0, v: {} });
+        b.n++;
+        op.indicadores.filter(numerico).forEach(i => { b.v[i.id] = (b.v[i.id] || 0) + (Number(r.valores[i.id]) || 0); });
+    });
+    const ros = unicos(lista.flatMap(r => {
+        const achados = [...extrairROs(r.ro), ...op.indicadores.filter(i => tipoDe(i) === 'ro').flatMap(i => extrairROs(r.textos[i.id]))];
+        if (achados.length) return achados;
+        return String(r.ro || '').split(/[,;\n]+/).map(s => s.trim()).filter(s => s && !/^x+\s*\//i.test(s) && !/^(-|—|0+|n[aã]o.*|sem.*|nenhum.*)$/i.test(s));
+    }));
+    // Ausências no período (dias já vencidos)
+    const fimAus = ate < hojeISO ? ate : somarDias(hojeISO, -1);
+    const ausJust = [], ausSem = [];
+    for (let d = de; d && d <= fimAus && d <= op.fim; d = somarDias(d, 1)) {
+        if (d < op.inicio) continue;
+        enviosDoDia(op, d).forEach(e => {
+            if (cons.base && e.base !== cons.base) return;
+            if (e.just && !e.rel) ausJust.push({ data: d, base: e.base, motivo: e.just.obs || 'sem motivo informado' });
+            else if (!e.rel) ausSem.push({ data: d, base: e.base });
+        });
+    }
+    return { de, ate, lista, tot, textos, rosInd, porBase, ros, ausJust, ausSem, bases: new Set(lista.map(r => r.base)).size };
+}
+function secoesDe(op) {
+    const m = new Map();
+    op.indicadores.forEach(i => { const s = i.secao || 'Indicadores'; if (!m.has(s)) m.set(s, []); m.get(s).push(i); });
+    return m;
+}
+function renderCons(op, rels) {
+    const c = consolidar(op, rels);
+    const bases = basesDe(rels, op);
+    const chip = (v, t) => `<button type="button" class="chip" data-per="${v}" aria-pressed="${cons.per === v}">${t}</button>`;
+    const ctrl = `<div class="cons-ctrl">
+        <div class="chips" style="margin:0;padding:0">${chip('tudo', 'Toda a operação')}${chip('ontem', 'Ontem')}${chip('hoje', 'Hoje')}${chip('pers', 'Personalizado')}</div>
+        ${cons.per === 'pers' ? `<div class="grid2"><div><label class="lbl" for="consDe">De</label><input type="date" id="consDe" class="input" value="${c.de}" min="${op.inicio}" max="${op.fim}"></div><div><label class="lbl" for="consAte">Até</label><input type="date" id="consAte" class="input" value="${c.ate}" min="${op.inicio}" max="${op.fim}"></div></div>` : ''}
+        <select class="select" id="consBase" aria-label="Filtrar por base" style="height:42px;font-size:14px"><option value="">Todas as bases</option>${bases.map(b => `<option ${b === cons.base ? 'selected' : ''}>${esc(b)}</option>`).join('')}</select>
+        <div class="cons-acoes">
+            <button type="button" class="btn btn-pri" id="btnRelatorio">${icone('i-msg')}Relatório (texto)</button>
+            <button type="button" class="btn" id="btnCsvCons">${icone('i-down')}Planilha consolidada</button>
+            <button type="button" class="btn" id="btnCsvLanc">${icone('i-down')}Todos os lançamentos</button>
+        </div>
+        <p class="dica" style="margin:0">${fmtISO(c.de)} a ${fmtISO(c.ate)} · <b>${c.lista.length}</b> releases de <b>${c.bases}</b> ${c.bases === 1 ? 'base' : 'bases'}${c.ausJust.length ? ` · <b>${c.ausJust.length}</b> ausências justificadas` : ''}${c.ausSem.length ? ` · <b style="color:var(--sin-ink)">${c.ausSem.length}</b> sem release` : ''}${c.ate >= hojeISO && op.fim >= hojeISO ? ' · <b style="color:var(--alc-ink)">dados parciais</b>' : ''}</p>
+    </div>`;
+    if (!c.lista.length) { $('opConteudo').innerHTML = ctrl + vazio('i-soma', 'Sem releases nesse período', 'Mude o período ou a base para ver os totais.'); return; }
+
+    const secs = [...secoesDe(op)].map(([s, inds]) => {
+        const nums = inds.filter(numerico), txts = inds.filter(i => !numerico(i));
+        return `<div class="secao"><div class="secao-tit">${esc(s)}</div>
+        ${nums.length ? `<div class="totais">${nums.map(i => {
+            const v = c.tot[i.id], ros = c.rosInd[i.id];
+            return `<div class="tot ${!v ? 'zero' : ehResultado(s) ? 'destaque' : ''}"><b>${fmtNum(v)}</b><span>${esc(i.nome)}</span>${ros && ros.length ? `<small>ROs: ${esc(ros.join(', '))}</small>` : ''}</div>`;
+        }).join('')}</div>` : ''}
+        ${txts.map(i => `<div class="textos" style="margin-top:8px"><h4>${esc(i.nome)} (${c.textos[i.id].length})</h4>${c.textos[i.id].length ? `<ul>${c.textos[i.id].map(t => `<li><b>${fmtCurto(criarDataLocal(t.data))} · ${esc(t.base)}:</b> ${esc(t.txt)}</li>`).join('')}</ul>` : '<span class="dica" style="margin:0">Nenhum registro no período.</span>'}</div>`).join('')}
+        </div>`;
+    }).join('');
+    const numInds = op.indicadores.filter(numerico);
+    const linhasBase = bases.filter(b => c.porBase[b]);
+    const tabela = `<div class="secao"><div class="secao-tit">Por Base Operacional</div><div class="tabela-box"><table>
+        <thead><tr><th>Base</th><th>Releases</th>${numInds.map(i => `<th>${esc(i.nome)}</th>`).join('')}</tr></thead>
+        <tbody>${linhasBase.map(b => `<tr><td>${esc(b)}</td><td>${c.porBase[b].n}</td>${numInds.map(i => { const v = c.porBase[b].v[i.id] || 0; return `<td class="${v ? '' : 'z'}">${fmtNum(v)}</td>`; }).join('')}</tr>`).join('')}</tbody>
+        <tfoot><tr><td>Total</td><td>${c.lista.length}</td>${numInds.map(i => `<td>${fmtNum(c.tot[i.id])}</td>`).join('')}</tr></tfoot>
+    </table></div></div>`;
+    const ros = `<div class="secao"><div class="secao-tit">Registros de Ocorrência (${c.ros.length})</div><div class="ros">${c.ros.length ? c.ros.map(esc).join(' · ') : 'Nenhum RO informado no período.'}</div></div>`;
+    const aus = c.ausJust.length || c.ausSem.length ? `<div class="secao"><div class="secao-tit">Ausências de release</div><div class="textos">
+        ${c.ausJust.length ? `<h4 style="color:var(--alc-ink)">Justificadas (${c.ausJust.length})</h4><ul>${c.ausJust.map(a => `<li><b>${fmtCurto(criarDataLocal(a.data))} · ${esc(a.base)}:</b> ${esc(a.motivo)}</li>`).join('')}</ul>` : ''}
+        ${c.ausSem.length ? `<h4 style="color:var(--sin-ink)">Sem release e sem justificativa (${c.ausSem.length})</h4><ul>${c.ausSem.map(a => `<li><b>${fmtCurto(criarDataLocal(a.data))}</b> · ${esc(a.base)}</li>`).join('')}</ul>` : ''}
+    </div></div>` : '';
+    $('opConteudo').innerHTML = ctrl + secs + tabela + ros + aus;
+}
+
+function textoRelatorio(op) {
+    const c = consolidar(op, relsDe(op.id));
+    const parcial = c.ate >= hojeISO && op.fim >= hojeISO;
+    const linhas = [cabecalhoOp(op), '', `📊 *RELATÓRIO CONSOLIDADO${parcial ? ' (DADOS PARCIAIS)' : ''}*`, '',
+        `🗓️ Período: ${fmtISO(c.de)} a ${fmtISO(c.ate)}`,
+        cons.base ? `🏢 Base: ${cons.base}` : `🏢 Bases com release: ${c.bases} de ${opBases(op).length}`,
+        `📨 Releases computados: ${c.lista.length}`];
+    for (const [s, inds] of secoesDe(op)) {
+        linhas.push('', `${emojiSecao(s)} *${s.toUpperCase()}*`, '');
+        inds.forEach(i => {
+            const t = tipoDe(i);
+            if (t === 'texto') {
+                const l = c.textos[i.id];
+                if (!l.length) linhas.push(`* ${i.nome}: nenhum registro`);
+                else { linhas.push(`* ${i.nome}: ${l.length}`); l.forEach(x => linhas.push(`   ▫️ ${fmtCurto(criarDataLocal(x.data))} – ${x.base}: ${x.txt}`)); }
+            } else if (t === 'ro') {
+                const ros = c.rosInd[i.id] || [];
+                linhas.push(`* ${i.nome}: ${fmtNum(c.tot[i.id])}${ros.length ? ` – ROs: ${ros.join(', ')}` : ''}`);
+            } else linhas.push(`* ${i.nome}: ${fmtNum(c.tot[i.id])}`);
+        });
+    }
+    linhas.push('', '📋 *REGISTROS DE OCORRÊNCIA*', '', c.ros.length ? `* Total: ${c.ros.length}` : '* Nenhum RO informado');
+    if (c.ros.length) linhas.push(`* ${c.ros.join(', ')}`);
+    if (c.ausJust.length || c.ausSem.length) {
+        linhas.push('', '📝 *AUSÊNCIAS DE RELEASE*', '');
+        c.ausJust.forEach(a => linhas.push(`* ${fmtCurto(criarDataLocal(a.data))} – ${a.base}: ${a.motivo} (justificada)`));
+        c.ausSem.forEach(a => linhas.push(`* ${fmtCurto(criarDataLocal(a.data))} – ${a.base}: sem release`));
+    }
+    linhas.push('', `_Gerado em ${fmtBR(new Date())} às ${horaAgora()}_`);
+    return linhas.join('\n');
+}
+
+/* ----- Painel de envios ----- */
+let envDia = '';
+function renderEnv(op) {
+    const dias = diasEnvio(op);
+    if (!dias.length) { $('opConteudo').innerHTML = vazio('i-cal', 'A operação ainda não começou', `O painel de envios começa em ${fmtBR(op._ini)}.`); return; }
+    if (!dias.includes(envDia)) envDia = dias.includes(hojeISO) ? hojeISO : dias[dias.length - 1];
+    const k = dias.indexOf(envDia);
+    const env = enviosDoDia(op, envDia);
+    const ok = env.filter(e => e.rel).length, jj = env.filter(e => !e.rel && e.just).length, n = env.length, sem = n - ok - jj;
+    const ehHoje = envDia === hojeISO;
+    const fora = relsDe(op.id).filter(r => r.data === envDia && !opBases(op).includes(r.base));
+
+    const nav = `<div class="env-nav">
+        <button type="button" class="voltar" data-env-mover="-1" aria-label="Dia anterior" ${k <= 0 ? 'disabled' : ''}>${icone('i-chev')}</button>
+        <select class="select" id="envDia" aria-label="Dia">${dias.slice().reverse().map(d => `<option value="${d}" ${d === envDia ? 'selected' : ''}>${fmtDiaLongo(d)}${d === hojeISO ? ' (hoje)' : ''}</option>`).join('')}</select>
+        <button type="button" class="voltar prox" data-env-mover="1" aria-label="Próximo dia" ${k >= dias.length - 1 ? 'disabled' : ''}>${icone('i-chev')}</button>
+    </div>`;
+    const resumo = `<div class="env-resumo ${!sem ? 'completo' : ''}">
+        <div><b class="num">${ok}<small>/${n}</small></b><span>${!sem ? (jj ? `Todas as bases em dia · <em>${jj} justificada${jj > 1 ? 's' : ''}</em>` : 'Todas as bases enviaram o release') : `${ok === 1 ? 'base enviou' : 'bases enviaram'}${jj ? ` · <em>${jj} justificada${jj > 1 ? 's' : ''}</em>` : ''} · <strong>${sem}</strong> sem release${ehHoje ? ' (dia em andamento)' : ''}`}</span></div>
+        <div class="barra" style="--c:${!sem ? '#10B981' : '#DC2626'}"><span style="width:${n ? Math.round((ok + jj) / n * 100) : 0}%"></span></div>
+        ${sem ? `<div class="env-acoes"><button type="button" class="btn" id="btnCobranca">${icone('i-msg')}Mensagem de cobrança</button></div>` : ''}
+    </div>`;
+    const grade = `${sem && !soLeitura ? '<p class="dica" style="margin:10px 2px 0">Toque numa base vermelha para lançar o release dela, ou em “Justificar”.</p>' : ''}<div class="env-grade">${env.map(e => {
+        if (e.rel) return `<button type="button" class="env enviou" data-rel="${esc(e.rel.id)}"><span class="env-ic">${icone('i-check')}</span><span class="env-txt"><b>${esc(e.base)}</b><small>Enviado${e.rel.ro ? ` · RO ${esc(e.rel.ro)}` : ''}</small></span></button>`;
+        if (e.just) return `<button type="button" class="env just" data-just-id="${esc(e.just.id)}"><span class="env-ic">${icone('i-relogio')}</span><span class="env-txt"><b>${esc(e.base)}</b><small>Justificado · ${esc(e.just.obs || 'sem motivo')}</small></span></button>`;
+        return `<div class="env falta"><button type="button" class="env-main" data-falta-base="${esc(e.base)}" data-falta-data="${envDia}"><span class="env-ic">${icone('i-x')}</span><span class="env-txt"><b>${esc(e.base)}</b><small>Sem release</small></span></button><button type="button" class="env-just" data-escrita data-just-base="${esc(e.base)}" data-just-data="${envDia}">Justificar</button></div>`;
+    }).join('')}</div>
+        ${fora.length ? `<p class="dica">Também há release de base fora desta operação: ${fora.map(r => esc(r.base)).join(', ')}.</p>` : ''}`;
+    const historico = `<div class="secao"><div class="secao-tit">Todos os dias</div>
+        <div class="legenda"><span><i style="background:#10B981"></i>Enviado</span><span><i style="background:#F59E0B"></i>Justificado</span><span><i style="background:#F87171"></i>Sem release</span></div>
+        <div class="hist">${dias.slice().reverse().map(d => {
+            const e = enviosDoDia(op, d), q = e.filter(x => x.rel).length, okd = e.filter(x => x.rel || x.just).length;
+            return `<button type="button" class="hist-dia ${d === envDia ? 'atual' : ''}" data-env-dia="${d}">
+                <span class="hist-data">${fmtCurto(criarDataLocal(d))}<small>${SEMANA[criarDataLocal(d).getDay()]}</small></span>
+                <span class="hist-pontos">${e.map(x => `<i class="${x.rel ? 'v' : x.just ? 'j' : 'r'}" title="${esc(x.base)}: ${x.rel ? 'enviado' : x.just ? 'justificado' : 'sem release'}"></i>`).join('')}</span>
+                <span class="hist-q ${okd === e.length ? 'ok' : ''}">${q}/${e.length}</span>
+            </button>`;
+        }).join('')}</div></div>`;
+    $('opConteudo').innerHTML = nav + resumo + grade + historico;
+}
+function textoCobranca(op, data) {
+    const faltam = enviosDoDia(op, data).filter(e => !e.rel && !e.just).map(e => e.base);
+    return [`${cabecalhoOp(op)}`, '', `⏰ *Releases pendentes – ${fmtISO(data)}*`, '', 'Bases que ainda não enviaram o release do dia:', '', ...faltam.map(b => `▫️ ${b}`), '', 'Solicito o envio no grupo assim que possível. Em caso de impossibilidade, informar o motivo.'].join('\n');
+}
+
+/* ========= Roteamento ========= */
+function mostrarView(v) {
+    ['viewConexao', 'viewLista', 'viewOp'].forEach(id => { $(id).hidden = id !== v; });
+    const comDados = v !== 'viewConexao';
+    $('fab').classList.toggle('hidden', !comDados);
+    $('btnAcaoTop').classList.toggle('hidden', !comDados);
+    $('btnSync').classList.toggle('hidden', !comDados);
+    $('avisoLocal').classList.toggle('hidden', !(comDados && modo() === 'local'));
+}
+function render() {
+    if (!modo()) return;
+    const m = location.hash.match(/^#op-(.+)$/);
+    opId = m ? decodeURIComponent(m[1]) : null;
+    if (opId && !opAtual() && carregado) { opId = null; try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { } }
+    const detalhe = !!opAtual();
+    mostrarView(detalhe ? 'viewOp' : 'viewLista');
+    const rot = detalhe ? 'Lançar release' : 'Nova operação';
+    $('fabTxt').textContent = rot;
+    $('fab').setAttribute('aria-label', rot);
+    $('btnAcaoTop').lastElementChild.textContent = rot;
+    if (detalhe) renderOp(); else renderLista();
+}
+function abrirOp(id) { aba = 'env'; envDia = ''; fBase = ''; fData = ''; cons = { per: 'tudo', de: '', ate: '', base: '' }; location.hash = 'op-' + encodeURIComponent(id); window.scrollTo({ top: 0 }); }
+function voltarLista() { if (history.length > 1 && location.hash) history.back(); else location.hash = ''; }
+window.addEventListener('hashchange', () => { if (tratarHashPainel()) return; render(); window.scrollTo({ top: 0 }); });
+
+// Link vindo do painel: #painel-<id da operação no painel>
+function tratarHashPainel() {
+    const m = location.hash.match(/^#painel-(.+)$/);
+    if (!m || !carregado) return !!m;
+    const pid = decodeURIComponent(m[1]);
+    const op = db.operacoes.find(o => o.painel_id === pid);
+    if (op) { location.replace('#op-' + encodeURIComponent(op.id)); return true; }
+    if (!painel.carregado && conexao.painel && !painel.erro) return true; // aguarda o painel
+    try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { }
+    render();
+    const p = painelPorId(pid);
+    if (p && !soLeitura) { abrirFormOp(null, { painel: p }); toast('Esta operação do painel ainda não tem releases. Confira os indicadores e salve.', { ms: 6000 }); }
+    else toast(p ? 'Esta operação ainda não foi cadastrada no sistema de releases.' : 'Operação do painel não encontrada.');
+    return true;
+}
+
+/* ========= Eventos gerais ========= */
+$('filtros').addEventListener('click', e => { const b = e.target.closest('[data-f]'); if (!b) return; filtroStatus = b.dataset.f; renderLista(); });
+let tBusca = null;
+$('busca').addEventListener('input', e => { clearTimeout(tBusca); tBusca = setTimeout(() => { termo = e.target.value; renderLista(); }, 120); });
+$('busca').addEventListener('keydown', e => { if (e.key === 'Enter') e.target.blur(); });
+
+document.addEventListener('click', e => {
+    if (e.target.closest('[data-sync]')) { carregarDados(); return; }
+    if (e.target.closest('[data-nova-op]')) { abrirFormOp(); return; }
+    if (e.target.closest('[data-novo-rel]')) { abrirFormRel(); return; }
+    if (e.target.closest('[data-voltar]')) { voltarLista(); return; }
+    const ver = e.target.closest('[data-ver]');
+    if (ver) { const i = $(ver.dataset.ver); i.type = i.type === 'password' ? 'text' : 'password'; return; }
+    const b = e.target.closest('[data-acao]');
+    if (b) {
+        const op = db.operacoes.find(o => o.id === b.dataset.id);
+        if (!op) return;
+        if (b.dataset.acao === 'abrir') abrirOp(op.id);
+        else if (b.dataset.acao === 'editar') abrirFormOp(op);
+        else if (b.dataset.acao === 'excluir') excluirOp(op);
+        else if (b.dataset.acao === 'modelo') abrirTexto('Modelo do release', 'Envie no grupo para as equipes usarem', modeloRelease(op));
+    }
+});
+
+$$('[data-aba]').forEach(b => b.addEventListener('click', () => { aba = b.dataset.aba; renderOp(); }));
+$('opConteudo').addEventListener('click', e => {
+    const op = opAtual();
+    const card = e.target.closest('[data-rel]');
+    if (card) { const r = db.releases.find(x => x.id === card.dataset.rel); if (r) abrirFormRel(r); return; }
+    const falta = e.target.closest('[data-falta-base]');
+    if (falta) { if (!soLeitura) abrirFormRel(null, { base: falta.dataset.faltaBase, data: falta.dataset.faltaData }); return; }
+    const js = e.target.closest('[data-just-base]');
+    if (js) { abrirJust(null, js.dataset.justBase, js.dataset.justData); return; }
+    const jid = e.target.closest('[data-just-id]');
+    if (jid) { const j = db.justificativas.find(x => x.id === jid.dataset.justId); if (j) abrirJust(j); return; }
+    const mv = e.target.closest('[data-env-mover]');
+    if (mv) { const dias = diasEnvio(op); const n = dias[dias.indexOf(envDia) + +mv.dataset.envMover]; if (n) { envDia = n; renderOp(); } return; }
+    const hd = e.target.closest('[data-env-dia]');
+    if (hd) { envDia = hd.dataset.envDia; renderOp(); $('envDia')?.scrollIntoView({ block: 'center', behavior: 'smooth' }); return; }
+    const per = e.target.closest('[data-per]');
+    if (per) { cons.per = per.dataset.per; renderOp(); return; }
+    if (e.target.closest('#btnCobranca')) abrirTexto('Mensagem de cobrança', 'Cole no grupo BPMRv OPERAÇÕES', textoCobranca(op, envDia));
+    else if (e.target.closest('#btnRelatorio')) abrirTexto('Relatório consolidado', 'Pronto para colar no WhatsApp ou no relatório', textoRelatorio(op));
+    else if (e.target.closest('#btnCsvCons')) exportarConsolidado(op);
+    else if (e.target.closest('#btnCsvLanc')) exportarLancamentos(op);
+});
+$('opConteudo').addEventListener('change', e => {
+    const id = e.target.id;
+    if (id === 'fBase') { fBase = e.target.value; renderOp(); }
+    else if (id === 'fData') { fData = e.target.value; renderOp(); }
+    else if (id === 'consBase') { cons.base = e.target.value; renderOp(); }
+    else if (id === 'consDe') { cons.de = e.target.value; renderOp(); }
+    else if (id === 'consAte') { cons.ate = e.target.value; renderOp(); }
+    else if (id === 'envDia') { envDia = e.target.value; renderOp(); }
+});
+function acaoPrincipal() { if (soLeitura) return; if (opAtual()) abrirFormRel(); else abrirFormOp(); }
+$('fab').addEventListener('click', acaoPrincipal);
+$('btnAcaoTop').addEventListener('click', acaoPrincipal);
+$('btnSync').addEventListener('click', () => { carregarDados(); carregarPainel({ forcar: true }); });
+$('btnTopo').addEventListener('click', () => { if (opAtual()) voltarLista(); else window.scrollTo({ top: 0, behavior: 'smooth' }); });
+
+/* ========= Janelas, confirmação e avisos ========= */
+let focoAnterior = null;
+function abrir(id) {
+    focoAnterior = document.activeElement;
+    $(id).classList.remove('hidden');
+    document.body.classList.add('travado');
+    const corpo = $(id).querySelector('.sheet-body');
+    if (corpo) corpo.scrollTop = 0;
+}
+function fechar(id) {
+    $(id).classList.add('hidden');
+    if (!document.querySelector('.overlay:not(.hidden)')) {
+        document.body.classList.remove('travado');
+        if (focoAnterior && document.contains(focoAnterior)) focoAnterior.focus({ preventScroll: true });
+    }
+}
+const aberto = id => !$(id).classList.contains('hidden');
+let resolverConfirma = null;
+$$('[data-fechar]').forEach(b => b.addEventListener('click', () => fechar(b.dataset.fechar)));
+$$('.overlay').forEach(o => o.addEventListener('mousedown', e => {
+    if (e.target !== o) return;
+    if (o.id === 'modalConfirma') resolverConfirma?.(false); else fechar(o.id);
+}));
+document.addEventListener('keydown', e => {
+    if (e.key !== 'Escape') return;
+    if (aberto('modalConfirma')) { resolverConfirma?.(false); return; }
+    const ult = [...document.querySelectorAll('.overlay:not(.hidden)')].pop();
+    if (ult) fechar(ult.id);
+});
+function confirmar({ titulo, texto, ok = 'Confirmar', perigo = false }) {
+    return new Promise(resolve => {
+        $('confTitulo').textContent = titulo;
+        $('confTexto').textContent = texto;
+        const sim = $('confSim');
+        sim.textContent = ok;
+        sim.className = `btn ${perigo ? 'btn-dan-cheio' : 'btn-pri'}`;
+        const fim = v => { resolverConfirma = null; fechar('modalConfirma'); resolve(v); };
+        resolverConfirma = fim;
+        sim.onclick = () => fim(true);
+        $('confNao').onclick = () => fim(false);
+        abrir('modalConfirma');
+        setTimeout(() => $('confNao').focus(), 50);
+    });
+}
+let toastTimer = null;
+function toast(msg, { acao, fn, ms = 4200 } = {}) {
+    $('toastTxt').textContent = msg;
+    const t = $('toast'), b = $('toastAcao');
+    b.classList.toggle('hidden', !acao);
+    if (acao) { b.textContent = acao; b.onclick = () => { t.classList.add('hidden'); fn(); }; }
+    t.classList.add('hidden'); void t.offsetWidth; t.classList.remove('hidden');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => t.classList.add('hidden'), ms);
+}
+async function copiar(texto, msg = 'Copiado.') {
+    try { await navigator.clipboard.writeText(texto); toast(msg); }
+    catch (e) {
+        const ta = document.createElement('textarea');
+        ta.value = texto; ta.style.position = 'fixed'; ta.style.opacity = '0';
+        document.body.appendChild(ta); ta.select();
+        let ok = false; try { ok = document.execCommand('copy'); } catch (e2) { }
+        ta.remove();
+        toast(ok ? msg : 'Não foi possível copiar: selecione o texto e copie manualmente.');
+    }
+}
+function erroEm(caixa, msg, campo) {
+    $(caixa).textContent = msg;
+    $(caixa).classList.toggle('hidden', !msg);
+    if (msg) $(caixa).scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    if (campo) { campo.focus(); campo.classList.add('invalido'); setTimeout(() => campo.classList.remove('invalido'), 2500); }
+}
+
+/* ========= Modelo de release e textos ========= */
+function cabecalhoOp(op, negrito = false) {
+    const nome = String(op.nome || '').replace(/^opera[çc][ãa]o\s+/i, '').trim().toUpperCase();
+    let ed = String(op.edicao || '').trim();
+    if (ed) { if (/^\d+$/.test(ed)) ed += 'ª'; if (!/ed/i.test(ed)) ed += ' ED.'; ed = ' - ' + ed.toUpperCase(); }
+    return negrito ? `🚨 *OP. ${nome}${ed}* 🚨` : `🚨 OP. ${nome}${ed} 🚨`;
+}
+function modeloRelease(op) {
+    const ano = op.inicio ? op.inicio.slice(0, 4) : String(hoje.getFullYear());
+    const mes = op.inicio ? op.inicio.slice(5, 7) : pad(hoje.getMonth() + 1);
+    if (op.modelo_texto.trim()) {
+        // Usa o texto do modelo, atualizando o cabeçalho (nome/edição) e o ano
+        let feito = false;
+        return op.modelo_texto.split(/\r?\n/).map(l => {
+            if (!feito && /🚨/u.test(l) && /\bop\b/.test(normTexto(l))) { feito = true; return cabecalhoOp(op, l.includes('*')); }
+            return l;
+        }).join('\n').replace(/XX\/XX\/202X/g, `XX/${mes}/${ano}`).replace(/202X/g, ano);
+    }
+    const linhas = [cabecalhoOp(op), '', 'BOPRv: XXXXX', '', `QTR: 00h00 às 23h59 de XX/${mes}/${ano}`];
+    for (const [s, inds] of secoesDe(op)) {
+        linhas.push('', `${emojiSecao(s)} ${s.toUpperCase()}`, '');
+        inds.forEach(i => {
+            const t = tipoDe(i);
+            linhas.push(`* ${i.nome}: ${t === 'texto' ? 'XXXXX' : t === 'ro' ? `00 (qtd) - ROs: XX/${ano}` : '00'}`);
+        });
+    }
+    linhas.push('', '📋 REGISTROS DE OCORRÊNCIA', '', `* Registros de Ocorrência (nº RO): XX/${ano}`);
+    return linhas.join('\n');
+}
+function abrirTexto(titulo, sub, texto) {
+    $('txtTit').textContent = titulo; $('txtSub').textContent = sub; $('txtConteudo').value = texto;
+    abrir('modalTexto');
+}
+$('btnCopiarTxt').addEventListener('click', () => copiar($('txtConteudo').value, 'Texto copiado.'));
+
+/* ========= Exportação (CSV para Excel) ========= */
+const csvCel = v => { const s = String(v ?? ''); return /[;"\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; };
+const csvNum = v => String(Number(v) || 0).replace('.', ',');
+function baixar(nome, linhas) {
+    const conteudo = '\ufeff' + linhas.map(l => l.map(csvCel).join(';')).join('\r\n');
+    const blob = new Blob([conteudo], { type: 'text/csv;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = nome;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 2000);
+    toast('Planilha gerada (abre no Excel).');
+}
+const nomeArq = (op, sufixo) => `${semAcento(op.nome).replace(/[^a-z0-9]+/g, '_')}${op.edicao ? '_' + String(op.edicao).replace(/\D/g, '') + 'ed' : ''}_${sufixo}.csv`;
+function exportarConsolidado(op) {
+    const c = consolidar(op, relsDe(op.id));
+    const nums = op.indicadores.filter(numerico);
+    const bases = basesDe(relsDe(op.id), op).filter(b => c.porBase[b]);
+    const linhas = [[tituloOp(op)], [`Período: ${fmtISO(c.de)} a ${fmtISO(c.ate)}`], [], ['Base', 'Releases', ...nums.map(i => i.nome)]];
+    bases.forEach(b => linhas.push([b, c.porBase[b].n, ...nums.map(i => csvNum(c.porBase[b].v[i.id]))]));
+    linhas.push(['TOTAL', c.lista.length, ...nums.map(i => csvNum(c.tot[i.id]))]);
+    linhas.push([], ['Registros de Ocorrência', c.ros.join(', ')]);
+    op.indicadores.filter(i => tipoDe(i) === 'ro').forEach(i => linhas.push([`ROs – ${i.nome}`, (c.rosInd[i.id] || []).join(', ')]));
+    op.indicadores.filter(i => tipoDe(i) === 'texto').forEach(i => { linhas.push([], [i.nome]); c.textos[i.id].forEach(t => linhas.push([fmtISO(t.data), t.base, t.txt])); });
+    if (c.ausJust.length || c.ausSem.length) {
+        linhas.push([], ['Ausências de release'], ['Data', 'Base', 'Situação', 'Motivo']);
+        c.ausJust.forEach(a => linhas.push([fmtISO(a.data), a.base, 'Justificada', a.motivo]));
+        c.ausSem.forEach(a => linhas.push([fmtISO(a.data), a.base, 'Sem release', '']));
+    }
+    baixar(nomeArq(op, 'consolidado'), linhas);
+}
+function exportarLancamentos(op) {
+    const rels = relsDe(op.id).slice().sort((a, b) => a.data.localeCompare(b.data) || a.base.localeCompare(b.base));
+    const cab = ['Data', 'BOPRv (Base)', 'Nº RO'];
+    op.indicadores.forEach(i => { cab.push(i.nome); if (tipoDe(i) === 'ro') cab.push(`${i.nome} – ROs`); });
+    cab.push('Observações');
+    const linhas = [cab];
+    rels.forEach(r => {
+        const l = [fmtISO(r.data), r.base, r.ro];
+        op.indicadores.forEach(i => { const t = tipoDe(i); if (t === 'texto') l.push(r.textos[i.id] || ''); else { l.push(csvNum(r.valores[i.id])); if (t === 'ro') l.push(r.textos[i.id] || ''); } });
+        l.push(r.obs);
+        linhas.push(l);
+    });
+    justsDe(op.id).sort((a, b) => a.data.localeCompare(b.data)).forEach(j => linhas.push([fmtISO(j.data), j.base, '', ...Array(cab.length - 4).fill(''), `AUSÊNCIA JUSTIFICADA: ${j.obs}`]));
+    baixar(nomeArq(op, 'lancamentos'), linhas);
+}
+
+/* ========= Formulário de operação ========= */
+let edInd = [];
+let opEditando = null;
+let edBases = new Set();
+let edPainelId = '';
+const novoInd = (nome = '', secao = 'Resultados', tipo = 'int') => ({ id: novoId('i'), nome, secao, tipo });
+
+function renderEdBases() {
+    const todas = [...db.bases, ...[...edBases].filter(b => !db.bases.includes(b))];
+    $('opBasesSel').innerHTML = todas.map(b => `<button type="button" class="bsel" data-bsel="${esc(b)}" aria-pressed="${edBases.has(b)}">${icone('i-check')}${esc(b)}</button>`).join('');
+    const n = todas.filter(b => edBases.has(b)).length;
+    $('opBasesInfo').textContent = n === todas.length ? 'todas' : `${n} de ${todas.length}`;
+    $('btnTodasBases').textContent = n === todas.length ? 'Desmarcar todas' : 'Marcar todas';
+}
+$('opBasesSel').addEventListener('click', e => {
+    const b = e.target.closest('[data-bsel]'); if (!b) return;
+    const nome = b.dataset.bsel;
+    if (edBases.has(nome)) edBases.delete(nome); else edBases.add(nome);
+    renderEdBases();
+});
+$('btnTodasBases').addEventListener('click', () => {
+    const todas = [...db.bases, ...[...edBases].filter(b => !db.bases.includes(b))];
+    edBases = todas.every(b => edBases.has(b)) ? new Set() : new Set(db.bases);
+    renderEdBases();
+});
+
+function renderEdInd() {
+    const secs = [...new Set([...edInd.map(i => i.secao).filter(Boolean), 'Efetivo e meios', 'Ações operacionais', 'Resultados'])];
+    $('dlSecoes').innerHTML = secs.map(s => `<option value="${esc(s)}">`).join('');
+    if (!edInd.length) { $('indEdLista').innerHTML = `<p class="dica" style="margin:0;text-align:center;padding:10px">Nenhum indicador. Escolha um modelo acima, cole o texto do modelo do release ou adicione um a um.</p>`; return; }
+    $('indEdLista').innerHTML = edInd.map((i, k) => `<div class="ie" data-k="${k}">
+        <div style="display:flex;gap:8px;align-items:center"><span class="ie-num">${pad(k + 1)}</span><input class="input ie-nome" data-campo="nome" value="${esc(i.nome)}" placeholder="Nome do indicador (como aparece no release)" aria-label="Nome do indicador ${k + 1}"><span class="ie-btns"><button type="button" class="del" data-remover aria-label="Remover">${icone('i-x')}</button></span></div>
+        <div class="ie-linha">
+            <input class="input" data-campo="secao" list="dlSecoes" value="${esc(i.secao)}" placeholder="Seção" aria-label="Seção do indicador ${k + 1}">
+            <select class="select" data-campo="tipo" aria-label="Tipo do indicador ${k + 1}">${Object.entries(TIPOS).map(([v, t]) => `<option value="${v}" ${tipoDe(i) === v ? 'selected' : ''}>${t}</option>`).join('')}</select>
+            <span class="ie-btns">
+                <button type="button" data-mover="-1" aria-label="Subir" ${k === 0 ? 'disabled' : ''}>${icone('i-up')}</button>
+                <button type="button" data-mover="1" aria-label="Descer" ${k === edInd.length - 1 ? 'disabled' : ''}>${icone('i-chev')}</button>
+            </span>
+        </div>
+    </div>`).join('');
+}
+$('indEdLista').addEventListener('input', e => {
+    const box = e.target.closest('[data-k]'); if (!box) return;
+    const i = edInd[+box.dataset.k], c = e.target.dataset.campo;
+    if (c === 'nome') i.nome = e.target.value;
+    else if (c === 'secao') i.secao = e.target.value;
+    else if (c === 'tipo') i.tipo = e.target.value;
+});
+$('indEdLista').addEventListener('change', e => { if (e.target.dataset.campo === 'tipo') { const box = e.target.closest('[data-k]'); edInd[+box.dataset.k].tipo = e.target.value; } });
+$('indEdLista').addEventListener('click', e => {
+    const box = e.target.closest('[data-k]'); if (!box) return;
+    const k = +box.dataset.k;
+    const mv = e.target.closest('[data-mover]');
+    if (mv) { const n = k + +mv.dataset.mover; if (n < 0 || n >= edInd.length) return; [edInd[k], edInd[n]] = [edInd[n], edInd[k]]; renderEdInd(); return; }
+    if (e.target.closest('[data-remover]')) { edInd.splice(k, 1); renderEdInd(); }
+});
+$('btnAddInd').addEventListener('click', () => {
+    const ult = edInd[edInd.length - 1];
+    edInd.push(novoInd('', ult ? ult.secao : 'Resultados'));
+    renderEdInd();
+    const campos = $$('#indEdLista .ie-nome'); campos[campos.length - 1]?.focus();
+});
+async function substituirInds(novos, origem, texto) {
+    if (edInd.some(i => i.nome.trim()) && !(await confirmar({ titulo: 'Substituir indicadores', texto: `Trocar a lista atual pelos indicadores de ${origem}?`, ok: 'Substituir' }))) return false;
+    // Mantém o id dos indicadores de mesmo nome (preserva dados já lançados ao editar)
+    edInd = novos.map(n => { const ant = edInd.find(i => semAcento(i.nome) === semAcento(n.nome)); return { nome: n.nome, secao: n.secao, tipo: tipoDe(n), id: ant ? ant.id : novoId('i') }; });
+    if (texto !== undefined) { $('opModeloTexto').value = texto || ''; }
+    renderEdInd();
+    return true;
+}
+
+/* ----- Modelos de indicadores ----- */
+const modelosOrdenados = () => db.modelos.slice().sort((a, b) => a.nome.localeCompare(b.nome, 'pt-BR'));
+function todosModelos() {
+    const salvos = modelosOrdenados();
+    return [...modelosPadrao().filter(p => !salvos.some(m => semAcento(m.nome) === semAcento(p.nome))), ...salvos];
+}
+function preencherUsarModelo() {
+    const outras = db.operacoes.filter(o => o !== opEditando && o.indicadores.length).sort((a, b) => b._ini - a._ini);
+    $('usarModelo').innerHTML = `<option value="">Usar um modelo…</option>
+        <optgroup label="Modelos">${todosModelos().map(m => `<option value="m:${esc(m.id)}">${esc(m.nome)}${m.padrao ? ' (padrão)' : ''} · ${m.indicadores.length} ind.</option>`).join('')}</optgroup>
+        ${outras.length ? `<optgroup label="Copiar de operação">${outras.map(o => `<option value="o:${esc(o.id)}">${esc(tituloOp(o))}</option>`).join('')}</optgroup>` : ''}`;
+}
+$('usarModelo').addEventListener('change', async e => {
+    const v = e.target.value;
+    e.target.value = '';
+    if (v.startsWith('m:')) { const m = todosModelos().find(x => x.id === v.slice(2)); if (m) await substituirInds(m.indicadores, `“${m.nome}”`, m.texto || ''); return; }
+    if (v.startsWith('o:')) { const op = db.operacoes.find(o => o.id === v.slice(2)); if (op) await substituirInds(op.indicadores, `“${tituloOp(op)}”`, op.modelo_texto || ''); }
+});
+$('btnGerarInd').addEventListener('click', async () => {
+    const txt = $('opModeloTexto').value;
+    const r = indicadoresDoTexto(txt);
+    if (!r.indicadores.length) return erroEm('opErro', 'Nenhum indicador encontrado no texto. Cada indicador precisa estar numa linha “Nome: 00”.', $('opModeloTexto'));
+    erroEm('opErro', '');
+    if (await substituirInds(r.indicadores, 'este texto')) {
+        if (!$('opNome').value.trim() && r.nome) $('opNome').value = nomeEdicao(r.nome).nome.replace(/\b\p{L}+/gu, w => w.charAt(0) + w.slice(1).toLowerCase());
+        toast(`${r.indicadores.length} indicadores criados a partir do texto.`);
+    }
+});
+function renderListaModelos() {
+    const mods = modelosOrdenados();
+    const padroes = modelosPadrao().filter(p => !mods.some(m => semAcento(m.nome) === semAcento(p.nome)));
+    $('listaModelos').innerHTML = (mods.length
+        ? mods.map(m => `<div class="mod"><div><b>${esc(m.nome)}</b><small>${m.indicadores.length} ${m.indicadores.length === 1 ? 'indicador' : 'indicadores'} · ${[...new Set(m.indicadores.map(i => i.secao))].map(esc).join(', ')}</small></div><button type="button" data-del-modelo="${esc(m.id)}" aria-label="Excluir modelo ${esc(m.nome)}" title="Excluir modelo" data-escrita>${icone('i-lixo')}</button></div>`).join('')
+        : '<p class="dica" style="margin:0">Nenhum modelo salvo por você ainda.</p>')
+        + (padroes.length ? `<p class="dica" style="margin:6px 0 0">Prontos (fixos): ${padroes.map(p => esc(p.nome)).join(', ')}.</p>` : '');
+}
+$('btnSalvarModelo').addEventListener('click', () => {
+    const validos = edInd.filter(i => i.nome.trim());
+    if (!validos.length) return erroEm('opErro', 'Cadastre os indicadores antes de salvar como modelo.');
+    abrirModelos(true);
+    $('modeloSub').textContent = `${validos.length} indicadores da lista atual`;
+    $('modeloNome').value = $('opNome').value.trim().replace(/^opera[çc][ãa]o\s+/i, '');
+    setTimeout(() => $('modeloNome').focus(), 80);
+});
+function abrirModelos(salvar) {
+    erroEm('modeloErro', '');
+    $('modeloTit').textContent = salvar ? 'Salvar como modelo' : 'Modelos de indicadores';
+    $('modeloSub').textContent = salvar ? '' : 'Toque na lixeira para excluir um modelo';
+    $('modeloCampoNome').classList.toggle('hidden', !salvar);
+    $('btnConfirmaModelo').classList.toggle('hidden', !salvar);
+    $('formModelo').querySelector('.sheet-foot [data-fechar]').textContent = salvar ? 'Cancelar' : 'Fechar';
+    renderListaModelos();
+    abrir('modalModelo');
+}
+$('btnGerenciarModelos').addEventListener('click', () => abrirModelos(false));
+$('formModelo').addEventListener('submit', async e => {
+    e.preventDefault();
+    if ($('modeloCampoNome').classList.contains('hidden')) return;
+    const nome = $('modeloNome').value.trim();
+    if (!nome) return erroEm('modeloErro', 'Dê um nome ao modelo.', $('modeloNome'));
+    const indicadores = edInd.filter(i => i.nome.trim()).map(i => ({ nome: i.nome.trim(), secao: (i.secao || '').trim() || 'Indicadores', tipo: tipoDe(i) }));
+    const existente = db.modelos.find(m => semAcento(m.nome) === semAcento(nome));
+    if (existente && !(await confirmar({ titulo: 'Atualizar modelo', texto: `Já existe o modelo “${existente.nome}”. Substituir os indicadores dele pelos da lista atual?`, ok: 'Substituir' }))) return;
+    const modelos = db.modelos.filter(m => m !== existente).concat({ id: existente?.id || novoId('m_'), nome, indicadores, texto: $('opModeloTexto').value.trim(), atualizado: hojeISO });
+    const btn = $('btnConfirmaModelo'); btn.disabled = true;
+    try { await gravar({ acao: 'salvarModelos', modelos }); fechar('modalModelo'); preencherUsarModelo(); toast(`Modelo “${nome}” salvo.`); }
+    catch (err) { erroEm('modeloErro', `Não foi possível salvar: ${err.message}`); }
+    finally { btn.disabled = false; }
+});
+$('listaModelos').addEventListener('click', async e => {
+    const b = e.target.closest('[data-del-modelo]'); if (!b) return;
+    const m = db.modelos.find(x => x.id === b.dataset.delModelo); if (!m) return;
+    if (!(await confirmar({ titulo: 'Excluir modelo', texto: `Excluir o modelo “${m.nome}”? As operações que já usaram esses indicadores não são afetadas.`, ok: 'Excluir', perigo: true }))) return;
+    try { await gravar({ acao: 'salvarModelos', modelos: db.modelos.filter(x => x !== m) }); renderListaModelos(); if (aberto('modalOp')) preencherUsarModelo(); toast('Modelo excluído.'); }
+    catch (err) { erroEm('modeloErro', `Não foi possível excluir: ${err.message}`); }
+});
+
+/* ----- Vínculo com o painel ----- */
+const camposPainel = ['opNome', 'opInicio', 'opFim', 'opMissao'];
+function preencherPainelSel() {
+    const bloco = $('blocoPainel');
+    if (!conexao.painel) { bloco.classList.add('hidden'); return; }
+    bloco.classList.remove('hidden');
+    const sel = $('painelSel');
+    if (!painel.carregado) {
+        sel.innerHTML = `<option value="">${painel.erro === 'falha' ? 'Não foi possível ler o painel agora' : 'Carregando operações do painel…'}</option>`;
+        sel.disabled = true;
+    } else {
+        sel.disabled = false;
+        const usados = new Map(db.operacoes.filter(o => o.painel_id && o !== opEditando).map(o => [o.painel_id, o]));
+        const ordem = { ativo: 1, futuro: 2, encerrado: 3 };
+        const st = p => { const i = criarDataLocal(p.inicio), f = criarDataLocal(p.fim); return hojeN < i ? 'futuro' : hojeN > f ? 'encerrado' : 'ativo'; };
+        const lista = painel.ops.slice().sort((a, b) => (ordem[st(a)] - ordem[st(b)]) || (b.planilha - a.planilha) || a.inicio.localeCompare(b.inicio));
+        const grupo = (rot, itens) => itens.length ? `<optgroup label="${rot}">${itens.map(p => `<option value="${esc(p.id)}" ${usados.has(p.id) ? 'disabled' : ''} ${p.id === edPainelId ? 'selected' : ''}>${esc(p.nomeOriginal)} · ${fmtCurto(criarDataLocal(p.inicio))} a ${fmtCurto(criarDataLocal(p.fim))}${usados.has(p.id) ? ' (já cadastrada)' : p.planilha ? ' ★' : ''}</option>`).join('')}</optgroup>` : '';
+        sel.innerHTML = `<option value="">${edPainelId ? 'Desvincular do painel' : 'Escolher operação do painel…'}</option>`
+            + grupo('Em andamento', lista.filter(p => st(p) === 'ativo')) + grupo('Em breve', lista.filter(p => st(p) === 'futuro')) + grupo('Encerradas', lista.filter(p => st(p) === 'encerrado'));
+    }
+    atualizarVinculo();
+}
+function atualizarVinculo() {
+    const p = edPainelId ? painelPorId(edPainelId) : null;
+    const box = $('vinculoInfo');
+    camposPainel.forEach(id => { $(id).readOnly = !!edPainelId; });
+    if (!edPainelId) { box.classList.add('hidden'); $('painelDica').classList.remove('hidden'); return; }
+    box.classList.remove('hidden');
+    $('painelDica').classList.add('hidden');
+    box.innerHTML = `<span>${icone('i-link')} Vinculada a <b>${esc(p ? p.nomeOriginal : 'operação do painel')}</b>${p ? '' : ' (não encontrada no painel agora)'}. Nome, datas e missão vêm de lá.</span><button type="button" class="link-btn" id="btnDesvincular">Desvincular</button>`;
+}
+function aplicarPainelNoForm(p) {
+    edPainelId = p.id;
+    $('opNome').value = p.nome;
+    if (p.edicao) $('opEdicao').value = p.edicao;
+    $('opInicio').value = p.inicio; $('opFim').value = p.fim;
+    $('opMissao').value = p.missao;
+    atualizarDicaDatas();
+    preencherPainelSel();
+    // Sugere o modelo pelo nome da operação
+    if (!edInd.length) {
+        const n = ` ${normTexto(p.nomeOriginal)} `;
+        const m = todosModelos().find(x => n.includes(` ${normTexto(x.nome)} `));
+        if (m) { substituirInds(m.indicadores, m.nome, m.texto || ''); toast(`Modelo “${m.nome}” aplicado. Confira os indicadores.`); }
+    }
+}
+$('painelSel').addEventListener('change', e => {
+    const p = painelPorId(e.target.value);
+    if (p) aplicarPainelNoForm(p);
+    else { edPainelId = ''; atualizarVinculo(); }
+    preencherPainelSel();
+});
+$('vinculoInfo').addEventListener('click', e => { if (e.target.closest('#btnDesvincular')) { edPainelId = ''; preencherPainelSel(); toast('Desvinculada: agora você pode editar nome, datas e missão aqui.'); } });
+$('btnRecarregarPainel').addEventListener('click', async () => { painel.carregado = false; painel.erro = ''; preencherPainelSel(); await carregarPainel({ forcar: true }); preencherPainelSel(); });
+
+function atualizarDicaDatas() {
+    const i = $('opInicio').value, f = $('opFim').value, d = $('opDicaDatas');
+    $('opFim').classList.remove('invalido');
+    if (!i || !f) { d.textContent = ''; return true; }
+    const n = diasEntre(criarDataLocal(i), criarDataLocal(f)) + 1;
+    if (n < 1) { d.innerHTML = '<span style="color:var(--sin-ink);font-weight:600">O término está antes do início.</span>'; $('opFim').classList.add('invalido'); return false; }
+    d.textContent = `Duração de ${n} ${n === 1 ? 'dia' : 'dias'}`;
+    return true;
+}
+['opInicio', 'opFim'].forEach(id => $(id).addEventListener('input', atualizarDicaDatas));
+$('opInicio').addEventListener('change', () => { if (!$('opFim').value) $('opFim').value = $('opInicio').value; atualizarDicaDatas(); });
+
+function abrirFormOp(op = null, preset = {}) {
+    if (soLeitura) return;
+    opEditando = op;
+    $('formOp').reset();
+    erroEm('opErro', '');
+    $('opFormTit').textContent = op ? 'Editar operação' : 'Nova operação';
+    $('opFormSub').textContent = op ? tituloOp(op) : 'Dados gerais e indicadores do release';
+    $('btnSalvarOp').lastElementChild.textContent = op ? 'Salvar alterações' : 'Salvar operação';
+    $('opNome').value = op?.nome || '';
+    $('opEdicao').value = op?.edicao || '';
+    $('opInicio').value = op?.inicio || '';
+    $('opFim').value = op?.fim || '';
+    $('opMissao').value = op?.missao || '';
+    $('opModeloTexto').value = op?.modelo_texto || '';
+    $('detTexto').open = false;
+    edInd = op ? op.indicadores.map(i => ({ ...i, tipo: tipoDe(i) })) : [];
+    edBases = new Set(op && op.bases.length ? op.bases : db.bases);
+    edPainelId = op?.painel_id || '';
+    renderEdBases();
+    preencherUsarModelo();
+    renderEdInd();
+    preencherPainelSel();
+    atualizarDicaDatas();
+    abrir('modalOp');
+    if (preset.painel) aplicarPainelNoForm(preset.painel);
+    if (!painel.carregado && conexao.painel && !painel.erro) carregarPainel().then(preencherPainelSel);
+    if (!op && !preset.painel && matchMedia('(hover: hover)').matches) setTimeout(() => (conexao.painel ? $('painelSel') : $('opNome')).focus(), 80);
+}
+
+$('formOp').addEventListener('submit', async e => {
+    e.preventDefault();
+    const nome = $('opNome').value.trim(), inicio = $('opInicio').value, fim = $('opFim').value;
+    if (!nome) return erroEm('opErro', 'Informe o nome da operação.', $('opNome'));
+    if (!inicio) return erroEm('opErro', 'Informe a data de início.', $('opInicio'));
+    if (!fim) return erroEm('opErro', 'Informe a data de término.', $('opFim'));
+    if (!atualizarDicaDatas()) return erroEm('opErro', 'A data de término não pode ser anterior à de início.', $('opFim'));
+    const inds = edInd.map(i => ({ id: i.id, nome: i.nome.trim(), secao: (i.secao || '').trim() || 'Indicadores', tipo: tipoDe(i) }));
+    const vazioK = inds.findIndex(i => !i.nome);
+    if (vazioK >= 0) return erroEm('opErro', `O indicador nº ${vazioK + 1} está sem nome. Preencha ou remova.`, $$('#indEdLista .ie-nome')[vazioK]);
+    if (!inds.length) return erroEm('opErro', 'Cadastre ao menos um indicador (ou use um modelo).');
+    const nomes = inds.map(i => semAcento(i.nome));
+    const dup = nomes.findIndex((n, k) => nomes.indexOf(n) !== k);
+    if (dup >= 0) return erroEm('opErro', `O indicador “${inds[dup].nome}” está repetido.`, $$('#indEdLista .ie-nome')[dup]);
+    if (!edBases.size) return erroEm('opErro', 'Marque ao menos uma base participante.');
+    if (opEditando) {
+        const removidos = opEditando.indicadores.filter(i => !inds.some(n => n.id === i.id));
+        const temDados = removidos.filter(i => relsDe(opEditando.id).some(r => Number(r.valores[i.id]) || r.textos[i.id]));
+        if (temDados.length && !(await confirmar({ titulo: 'Remover indicadores com dados', texto: `${temDados.map(i => i.nome).join(', ')} já ${temDados.length === 1 ? 'tem valores lançados' : 'têm valores lançados'} e ${temDados.length === 1 ? 'deixará' : 'deixarão'} de aparecer nos totais. Continuar?`, ok: 'Continuar', perigo: true }))) return;
+    }
+    erroEm('opErro', '');
+    const todasMarcadas = db.bases.every(b => edBases.has(b)) && [...edBases].every(b => db.bases.includes(b));
+    const bases = todasMarcadas ? [] : [...db.bases.filter(b => edBases.has(b)), ...[...edBases].filter(b => !db.bases.includes(b))];
+    const operacao = { id: opEditando?.id || novoId('op_'), nome, edicao: $('opEdicao').value.trim(), inicio, fim, missao: $('opMissao').value.trim(), indicadores: inds, bases, painel_id: edPainelId, modelo_texto: $('opModeloTexto').value.trim() };
+    const btn = $('btnSalvarOp'); btn.disabled = true;
+    try {
+        await gravar({ acao: 'salvarOperacao', operacao });
+        fechar('modalOp');
+        toast(opEditando ? 'Operação atualizada.' : 'Operação cadastrada.', opEditando ? {} : { acao: 'Abrir', fn: () => abrirOp(operacao.id) });
+    } catch (err) { erroEm('opErro', `Não foi possível salvar: ${err.message}`); }
+    finally { btn.disabled = false; }
+});
+async function excluirOp(op) {
+    const n = relsDe(op.id).length;
+    const ok = await confirmar({ titulo: 'Excluir operação', texto: `Remover “${tituloOp(op)}”${n ? ` e os ${n} releases lançados` : ''}? Esta ação não pode ser desfeita.${op.painel_id ? '\nA operação continua no painel Operações 2026.' : ''}`, ok: 'Excluir', perigo: true });
+    if (!ok) return;
+    try { await gravar({ acao: 'excluirOperacao', id: op.id }); toast('Operação excluída.'); if (opId === op.id) voltarLista(); }
+    catch (e) { toast(`Falha ao excluir: ${e.message}`); }
+}
+
+/* ========= Leitura do release colado ========= */
+const PARADAS = new Set(['de', 'da', 'do', 'das', 'dos', 'a', 'o', 'as', 'os', 'e', 'em', 'no', 'na', 'nos', 'nas', 'por', 'com', 'para', 's']);
+const palavras = s => normTexto(s).split(' ').filter(w => w && !PARADAS.has(w));
+function semelhanca(a, b) {
+    const A = new Set(palavras(a)), B = new Set(palavras(b));
+    if (!A.size || !B.size) return 0;
+    let inter = 0;
+    A.forEach(w => { if (B.has(w) || [...B].some(x => x.length > 4 && w.length > 4 && (x.startsWith(w.slice(0, 5)) || w.startsWith(x.slice(0, 5))))) inter++; });
+    return inter / Math.max(A.size, B.size);
+}
+function parseValor(txt, dec) {
+    let s = String(txt ?? '').trim();
+    if (!s) return 0;
+    const m = s.match(/-?\d[\d.,]*/);
+    if (!m) return 0;
+    s = m[0];
+    if (dec) {
+        if (s.includes(',') && s.includes('.')) s = s.replace(/\./g, '').replace(',', '.');
+        else s = s.replace(',', '.');
+        const n = parseFloat(s); return isNaN(n) ? 0 : Math.max(0, n);
+    }
+    const n = parseInt(s.replace(/[.,]/g, ''), 10);
+    return isNaN(n) ? 0 : Math.max(0, n);
+}
+const mostrarValor = (v, dec) => !v ? '' : dec ? String(v).replace('.', ',') : String(v);
+const ehTitulo = l => /^\p{Extended_Pictographic}/u.test(l) || (l === l.toUpperCase() && /\p{Lu}{3}/u.test(l));
+const placeholder = v => !String(v || '').trim() || /^x+$/i.test(String(v).trim());
+const PREFIXO_ZAP = /^\s*\[[^\]]{4,40}\]\s*[^:]{1,60}:\s*/;
+
+function lerRelease(texto, op, bases) {
+    const res = { valores: {}, textos: {}, boprv: '', ro: '', data: '', base: '', naoLidos: [], lidos: [] };
+    const inds = op.indicadores.map(i => ({ ...i, tipo: tipoDe(i), n: normTexto(i.nome) }));
+    const usados = new Set();
+    const ros = [];
+    let secaoRO = false, textoAberto = null, baseDoBoprv = '';
+    const nt = normTexto(texto);
+    const baseNoTexto = bases.slice().sort((a, b) => b.length - a.length).find(b => { const n = normTexto(b); return n && (' ' + nt + ' ').includes(' ' + n + ' '); }) || '';
+    for (const bruta of String(texto).split(/\r?\n/)) {
+        const linha = bruta.replace(PREFIXO_ZAP, '').replace(/[*_~]/g, ' ').replace(/\s+/g, ' ').trim();
+        if (!linha) { textoAberto = null; continue; }
+        const m = linha.match(/^[\s\-•·▪►✅☑️🔹🔸]*([^:：]+?)\s*[:：]\s*(.*)$/u);
+        if (!m) {
+            if (textoAberto && !ehTitulo(linha)) { const item = linha.replace(/^[\s\-•·▪►]+/, ''); res.textos[textoAberto] = res.textos[textoAberto] ? `${res.textos[textoAberto]}; ${item}` : item; continue; }
+            textoAberto = null;
+            if (ehLinhaRO(normTexto(linha)) || /ocorrencia/.test(normTexto(linha))) secaoRO = true;
+            if (secaoRO) ros.push(...extrairROs(linha));
+            continue;
+        }
+        textoAberto = null;
+        const rotulo = m[1].trim(), valor = m[2].trim(), nr = normTexto(rotulo);
+        if (!nr) { if (secaoRO) ros.push(...extrairROs(linha)); continue; }
+        if (/\bboprv\b|^bop\b|^base\b/.test(nr) && !/ocorrencia/.test(nr)) { if (!placeholder(valor)) { res.boprv = valor; baseDoBoprv = casarBase(valor, bases); } continue; }
+        if (/^qtr\b|^data\b/.test(nr)) {
+            const d = valor.match(/(\d{1,2})\/(\d{1,2})(?:\/(\d{2,4}))?/);
+            if (d) { const ano = d[3] ? (d[3].length === 2 ? '20' + d[3] : d[3]) : (op.inicio || hojeISO).slice(0, 4); const dt = criarDataLocal(`${d[1]}/${d[2]}/${ano}`); if (valida(dt)) res.data = paraISO(dt); }
+            continue;
+        }
+        // 1º: nome idêntico a um indicador (antes das linhas de RO, por causa de "Boletins de Ocorrência…")
+        let alvo = inds.find(i => !usados.has(i.id) && i.n === nr);
+        if (!alvo && ehLinhaRO(nr)) { secaoRO = true; ros.push(...extrairROs(valor)); continue; }
+        if (!alvo) {
+            let melhor = 0;
+            inds.forEach(i => { if (usados.has(i.id)) return; const s = semelhanca(i.nome, rotulo); if (s > melhor) { melhor = s; alvo = i; } });
+            if (melhor < 0.5) alvo = null;
+        }
+        if (!alvo) { if (secaoRO) ros.push(...extrairROs(valor)); if (!placeholder(valor)) res.naoLidos.push(rotulo); continue; }
+        usados.add(alvo.id); res.lidos.push(alvo.id); secaoRO = false;
+        if (alvo.tipo === 'texto') { res.textos[alvo.id] = placeholder(valor) ? '' : valor; textoAberto = alvo.id; }
+        else if (alvo.tipo === 'ro') {
+            const partes = valor.split(/\bros?\b/i);
+            res.valores[alvo.id] = parseValor(partes[0], false);
+            const lista = extrairROs(partes.slice(1).join(' '));
+            res.textos[alvo.id] = lista.join(', ');
+            ros.push(...lista);
+        } else res.valores[alvo.id] = parseValor(valor, alvo.tipo === 'dec');
+    }
+    res.ro = unicos(ros).join(', ');
+    res.base = baseDoBoprv || baseNoTexto;
+    return res;
+}
+// Separa vários releases colados de uma vez (cada um tem sua linha BOPRv)
+function dividirReleases(texto) {
+    const linhas = String(texto).split(/\r?\n/);
+    const limpa = l => l.replace(PREFIXO_ZAP, '').replace(/[*_~]/g, '');
+    const ehBop = l => /\bboprv\b/.test(normTexto(limpa(l).split(/[:：]/)[0] || '')) && /[:：]/.test(l);
+    const ehCab = l => (/🚨/u.test(l) && /\bop\b/.test(normTexto(l))) || /^\s*\[\d{1,2}[:/.,]\d{2}/.test(l);
+    const bops = linhas.map((l, i) => ehBop(l) ? i : -1).filter(i => i >= 0);
+    if (bops.length < 2) return [texto];
+    const inicios = [0];
+    for (let k = 1; k < bops.length; k++) {
+        let ini = bops[k];
+        for (let j = bops[k] - 1; j > bops[k - 1]; j--) { if (ehCab(linhas[j])) { ini = j; if (j - 1 > bops[k - 1] && /^\s*\[\d/.test(linhas[j - 1])) ini = j - 1; break; } }
+        inicios.push(ini);
+    }
+    return inicios.map((s, k) => linhas.slice(s, k + 1 < inicios.length ? inicios[k + 1] : linhas.length).join('\n')).filter(b => b.trim());
+}
+
+/* ========= Formulário de release ========= */
+let relEditando = null;
+let atipConfirmado = '';
+let loteRevisando = -1;
+
+function montarCampos(op, rel = {}) {
+    const valores = rel.valores || {}, textos = rel.textos || {};
+    $('relCampos').innerHTML = [...secoesDe(op)].map(([s, inds]) => `<div class="grupo-ind"><h3>${emojiSecao(s)} ${esc(s)}</h3>${inds.map(i => {
+        const t = tipoDe(i), id = esc(i.id);
+        if (t === 'texto') {
+            const v = textos[i.id] || '';
+            const ex = /rodovia|\bkm\b|sinistro|local/i.test(i.nome) ? 'Ex.: MS-164, km 32' : 'Escreva aqui…';
+            return `<div class="ind col ${v ? 'preenchido' : ''}" data-ind="${id}"><label for="t_${id}">${esc(i.nome)}</label><textarea id="t_${id}" class="input txt" rows="1" placeholder="${ex}">${esc(v)}</textarea></div>`;
+        }
+        const dec = t === 'dec';
+        const v = mostrarValor(valores[i.id], dec);
+        return `<div class="ind ${v ? 'preenchido' : ''}" data-ind="${id}">
+            <label for="v_${id}">${esc(i.nome)}</label>
+            <div class="stepper"><button type="button" data-passo="-1" aria-label="Diminuir ${esc(i.nome)}" tabindex="-1">−</button><input id="v_${id}" data-dec="${dec ? 1 : 0}" inputmode="${dec ? 'decimal' : 'numeric'}" autocomplete="off" placeholder="0" value="${esc(v)}" enterkeyhint="next"><button type="button" data-passo="1" aria-label="Aumentar ${esc(i.nome)}" tabindex="-1">+</button></div>
+            ${t === 'ro' ? `<div class="ro-linha"><span>ROs</span><input id="r_${id}" class="input ro-campo" placeholder="Ex.: 123/2026, 456/2026" autocomplete="off" value="${esc(textos[i.id] || '')}"></div>` : ''}
+        </div>`;
+    }).join('')}</div>`).join('');
+}
+function coletarValores(op) {
+    const valores = {}, textos = {};
+    op.indicadores.forEach(i => {
+        const t = tipoDe(i);
+        if (t === 'texto') { textos[i.id] = ($('t_' + i.id)?.value || '').trim(); return; }
+        valores[i.id] = parseValor($('v_' + i.id)?.value, t === 'dec');
+        if (t === 'ro') textos[i.id] = unicos(extrairROs($('r_' + i.id)?.value)).join(', ') || ($('r_' + i.id)?.value || '').trim();
+    });
+    return { valores, textos };
+}
+let tAtip = null;
+function marcarAtipicos() {
+    const op = opAtual(); if (!op) return [];
+    const base = $('relBase').value;
+    const { valores } = coletarValores(op);
+    const lista = base ? valoresAtipicos(op, base, valores, relEditando?.id) : [];
+    $$('#relCampos .ind').forEach(el => { el.classList.remove('atipico'); delete el.querySelector('label')?.dataset.atip; });
+    lista.forEach(a => { const el = $('relCampos').querySelector(`[data-ind="${CSS.escape(a.ind.id)}"]`); if (el) { el.classList.add('atipico'); el.querySelector('label').dataset.atip = `Acima do comum (~${fmtNum(a.ref)})`; } });
+    const box = $('relAtipico');
+    box.classList.toggle('hidden', !lista.length);
+    if (lista.length) box.textContent = `Confira: ${lista.map(a => textoAtipico(a, base)).join('; ')}.`;
+    return lista;
+}
+$('relCampos').addEventListener('click', e => {
+    const b = e.target.closest('[data-passo]'); if (!b) return;
+    const inp = b.parentElement.querySelector('input');
+    const dec = inp.dataset.dec === '1';
+    const v = Math.max(0, parseValor(inp.value, dec) + +b.dataset.passo);
+    inp.value = mostrarValor(Math.round(v * 1000) / 1000, dec);
+    inp.closest('.ind').classList.toggle('preenchido', !!v);
+    clearTimeout(tAtip); tAtip = setTimeout(marcarAtipicos, 250);
+});
+$('relCampos').addEventListener('input', e => {
+    const ind = e.target.closest('.ind');
+    if (ind) { ind.classList.toggle('preenchido', !!e.target.value.trim()); ind.classList.remove('lido'); }
+    clearTimeout(tAtip); tAtip = setTimeout(marcarAtipicos, 400);
+});
+$('relCampos').addEventListener('focusin', e => { if (e.target.matches('.stepper input')) setTimeout(() => e.target.select(), 0); });
+$('relCampos').addEventListener('keydown', e => {
+    if (e.key !== 'Enter' || !e.target.matches('input')) return;
+    e.preventDefault();
+    const todos = $$('#relCampos input, #relCampos textarea'); const k = todos.indexOf(e.target);
+    if (todos[k + 1]) todos[k + 1].focus(); else $('relObs').focus();
+});
+function preencherBases(atual) {
+    const doOp = opBases(opAtual());
+    const lista = doOp.includes(atual) || !atual ? doOp : [...doOp, atual];
+    $('relBase').innerHTML = `<option value="">Selecione…</option>` + lista.map(b => `<option ${b === atual ? 'selected' : ''}>${esc(b)}</option>`).join('');
+}
+function dataPadrao(op) {
+    // Releases chegam depois do fim do turno: sugere ontem quando estiver dentro do período
+    const ontem = somarDias(hojeISO, -1);
+    if (ontem >= op.inicio && ontem <= op.fim) return ontem;
+    if (hojeISO >= op.inicio && hojeISO <= op.fim) return hojeISO;
+    return hojeISO > op.fim ? op.fim : op.inicio;
+}
+function abrirFormRel(rel = null, preset = {}) {
+    const op = opAtual();
+    if (!op) return;
+    relEditando = rel;
+    atipConfirmado = '';
+    if (preset.lote === undefined) loteRevisando = -1;
+    $('formRel').reset();
+    erroEm('relErro', '');
+    $('relLeitura').className = 'hidden';
+    $('btnLer').classList.add('hidden');
+    $('relAtipico').classList.add('hidden');
+    $('relFormTit').textContent = rel ? (soLeitura ? 'Release' : 'Editar release') : 'Lançar release';
+    $('relFormSub').textContent = tituloOp(op);
+    $('btnSalvarRel').lastElementChild.textContent = rel ? 'Salvar alterações' : 'Salvar release';
+    $('btnExcluirRel').classList.toggle('hidden', !rel);
+    $('boxColar').classList.toggle('hidden', !!rel || soLeitura);
+    preencherBases(rel?.base || preset.base || '');
+    $('relData').min = op.inicio; $('relData').max = op.fim;
+    $('relData').value = rel?.data || preset.data || dataPadrao(op);
+    $('relRo').value = rel?.ro || '';
+    $('relObs').value = rel?.obs || '';
+    montarCampos(op, rel || {});
+    verificarDuplicado();
+    abrir('modalRel');
+    if (preset.texto) { $('relTexto').value = preset.texto; lerTexto(); }
+    else if (!rel && matchMedia('(hover: hover)').matches) setTimeout(() => $('relTexto').focus(), 80);
+}
+function verificarDuplicado() {
+    const op = opAtual(), base = $('relBase').value, data = $('relData').value, box = $('relDuplicado');
+    const outro = op && base && data && db.releases.find(r => r.op_id === op.id && r.base === base && r.data === data && r !== relEditando);
+    if (!outro) { box.classList.add('hidden'); return null; }
+    box.innerHTML = `<span>${icone('i-alerta')} ${esc(base)} já tem release lançado em ${fmtISO(data)}.</span><button type="button" id="btnAbrirExistente">Abrir o existente</button>`;
+    box.classList.remove('hidden');
+    $('btnAbrirExistente').onclick = () => abrirFormRel(outro);
+    return outro;
+}
+['relBase', 'relData'].forEach(id => $(id).addEventListener('change', () => { verificarDuplicado(); marcarAtipicos(); }));
+$$('[data-dia]').forEach(b => b.addEventListener('click', () => { $('relData').value = somarDias(hojeISO, +b.dataset.dia); verificarDuplicado(); }));
+
+function lerTexto() {
+    const op = opAtual(), txt = $('relTexto').value;
+    if (!txt.trim()) { $('relTexto').focus(); return; }
+    $('btnLer').classList.remove('hidden');
+    erroEm('relErro', '');
+    const r = lerRelease(txt, op, db.bases);
+    let avisoBase = '';
+    if (r.base) {
+        if (!opBases(op).includes(r.base)) { preencherBases(r.base); avisoBase = ` · atenção: ${r.base} não está entre as bases desta operação`; }
+        $('relBase').value = r.base;
+    } else if (r.boprv) avisoBase = ` · BOPRv “${r.boprv}” não corresponde a nenhuma base cadastrada`;
+    if (r.data) {
+        if (r.data < op.inicio || r.data > op.fim) erroEm('relErro', `A data do QTR (${fmtISO(r.data)}) está fora do período da operação. Confira antes de salvar.`);
+        $('relData').value = r.data;
+    }
+    if (r.ro) $('relRo').value = r.ro;
+    r.lidos.forEach(id => {
+        const i = op.indicadores.find(x => x.id === id); if (!i) return;
+        const t = tipoDe(i);
+        if (t === 'texto') { const el = $('t_' + id); if (el) el.value = r.textos[id] || ''; }
+        else { const el = $('v_' + id); if (el) el.value = mostrarValor(r.valores[id], t === 'dec'); if (t === 'ro' && $('r_' + id)) $('r_' + id).value = r.textos[id] || ''; }
+        const box = $('relCampos').querySelector(`[data-ind="${CSS.escape(id)}"]`);
+        if (box) { box.classList.toggle('preenchido', !!(r.valores[id] || r.textos[id])); box.classList.add('lido'); }
+    });
+    verificarDuplicado();
+    marcarAtipicos();
+    const faltando = op.indicadores.filter(i => !r.lidos.includes(i.id)).map(i => i.nome);
+    const box = $('relLeitura');
+    if (!r.lidos.length) {
+        box.className = 'erro-form';
+        box.textContent = 'Nenhum indicador reconhecido. Confira se o texto é desta operação e segue o modelo (“Nome: valor”).';
+    } else {
+        box.className = faltando.length || r.naoLidos.length || avisoBase || !r.base ? 'alerta-form' : 'ok-form';
+        let msg = `${r.lidos.length} de ${op.indicadores.length} indicadores lidos`;
+        msg += r.base ? ` · ${r.base}` : ' · selecione a base';
+        msg += avisoBase;
+        if (r.data) msg += ` · QTR ${fmtISO(r.data)}`;
+        if (faltando.length) msg += faltando.length > 5 ? `. ${faltando.length} indicadores não vieram no texto (ficam zerados)` : `. Não vieram no texto: ${faltando.join(', ')}`;
+        if (r.naoLidos.length) msg += `. Linhas não reconhecidas: ${r.naoLidos.join(', ')}`;
+        box.textContent = msg + '.';
+    }
+    if (!r.base) $('relBase').focus({ preventScroll: true });
+}
+// Um release → formulário; vários → conferência em lote
+function processarColagem(texto, origem) {
+    const op = opAtual();
+    if (!op || soLeitura || !String(texto).trim()) return;
+    const blocos = dividirReleases(texto);
+    if (blocos.length > 1) { if (aberto('modalRel')) fechar('modalRel'); abrirLote(blocos); return; }
+    if (origem === 'tela') abrirFormRel(null, { texto });
+    else { $('relTexto').value = texto; lerTexto(); }
+}
+$('btnLer').addEventListener('click', lerTexto);
+$('relTexto').addEventListener('paste', () => setTimeout(() => processarColagem($('relTexto').value, 'form'), 0));
+document.addEventListener('paste', e => {
+    if (e.target.closest && e.target.closest('input, textarea, select, [contenteditable]')) return;
+    const txt = e.clipboardData?.getData('text/plain') || '';
+    if (!txt.trim()) return;
+    if (aberto('modalRel') && !$('boxColar').classList.contains('hidden')) { e.preventDefault(); $('relTexto').value = txt; processarColagem(txt, 'form'); return; }
+    if (!document.querySelector('.overlay:not(.hidden)') && opAtual()) { e.preventDefault(); processarColagem(txt, 'tela'); }
+});
+$('btnColar').addEventListener('click', async () => {
+    let txt = '';
+    try { if (navigator.clipboard?.readText) txt = await navigator.clipboard.readText(); } catch (e) { txt = ''; }
+    if (txt && txt.trim()) { $('relTexto').value = txt; processarColagem(txt, 'form'); return; }
+    $('relTexto').focus();
+    toast('Toque e segure no campo de texto e escolha “Colar” (no computador: Ctrl+V). O preenchimento é automático.', { ms: 6000 });
+});
+$('btnLimparTexto').addEventListener('click', () => { $('relTexto').value = ''; $('relLeitura').className = 'hidden'; $('btnLer').classList.add('hidden'); $('relTexto').focus(); });
+
+$('formRel').addEventListener('submit', async e => {
+    e.preventDefault();
+    if (soLeitura) return;
+    const op = opAtual();
+    const base = $('relBase').value, data = $('relData').value;
+    if (!base) return erroEm('relErro', 'Selecione a base (BOPRv).', $('relBase'));
+    if (!data) return erroEm('relErro', 'Informe a data do QTR.', $('relData'));
+    if (data < op.inicio || data > op.fim) return erroEm('relErro', `A data deve estar entre ${fmtBR(op._ini)} e ${fmtBR(op._fim)}.`, $('relData'));
+    const dup = verificarDuplicado();
+    if (dup && !(await confirmar({ titulo: 'Release repetido', texto: `${base} já tem release em ${fmtISO(data)}. Salvar outro mesmo assim? (Os valores serão somados no consolidado.)`, ok: 'Salvar outro' }))) return;
+    const { valores, textos } = coletarValores(op);
+    const atip = valoresAtipicos(op, base, valores, relEditando?.id);
+    const chaveAtip = atip.map(a => a.ind.id + a.v).join('|');
+    if (atip.length && chaveAtip !== atipConfirmado) {
+        if (!(await confirmar({ titulo: 'Valores acima do comum', texto: `${atip.map(a => '• ' + textoAtipico(a, base)).join('\n')}\n\nOs valores estão corretos?`, ok: 'Estão corretos' }))) return;
+        atipConfirmado = chaveAtip;
+    }
+    if (relEditando) {
+        Object.entries(relEditando.valores).forEach(([k, v]) => { if (!(k in valores)) valores[k] = v; });
+        Object.entries(relEditando.textos || {}).forEach(([k, v]) => { if (!(k in textos)) textos[k] = v; });
+    }
+    erroEm('relErro', '');
+    const release = { id: relEditando?.id || novoId('r_'), op_id: op.id, base, data, boprv: base, ro: $('relRo').value.trim(), valores, textos, obs: $('relObs').value.trim(), tipo: '' };
+    const btn = $('btnSalvarRel'); btn.disabled = true;
+    const editando = !!relEditando;
+    try {
+        await gravar({ acao: 'salvarRelease', release });
+        fechar('modalRel');
+        if (loteRevisando >= 0 && lote[loteRevisando]) { lote[loteRevisando].salvo = true; lote[loteRevisando].incluir = false; loteRevisando = -1; renderLote(); toast(`${base} salvo.`); return; }
+        const restantes = pendencias(op).find(p => p.data === data)?.faltam.length ?? 0;
+        toast(editando ? 'Release atualizado.' : `${base} lançado · ${restantes ? `faltam ${restantes} bases neste dia` : 'dia completo!'}`, editando ? {} : { acao: 'Lançar outro', fn: () => abrirFormRel(null, { data }) });
+    } catch (err) { erroEm('relErro', `Não foi possível salvar: ${err.message}`); }
+    finally { btn.disabled = false; }
+});
+$('btnExcluirRel').addEventListener('click', async () => {
+    const r = relEditando; if (!r) return;
+    const ok = await confirmar({ titulo: 'Excluir release', texto: `Remover o release de ${r.base} em ${fmtISO(r.data)}?`, ok: 'Excluir', perigo: true });
+    if (!ok) return;
+    try { await gravar({ acao: 'excluirRelease', id: r.id }); fechar('modalRel'); toast('Release excluído.'); }
+    catch (e) { toast(`Falha ao excluir: ${e.message}`); }
+});
+
+/* ========= Lançamento em lote ========= */
+let lote = [];
+function abrirLote(blocos) {
+    const op = opAtual();
+    lote = blocos.map(texto => {
+        const r = lerRelease(texto, op, db.bases);
+        return { texto, r, base: r.base, data: r.data || dataPadrao(op), incluir: true, salvo: false };
+    });
+    // Desmarca os que já existem (o usuário escolhe se substitui)
+    lote.forEach(l => { if (existenteLote(l)) l.incluir = false; });
+    renderLote();
+    abrir('modalLote');
+}
+const existenteLote = l => db.releases.find(r => r.op_id === opId && r.base === l.base && r.data === l.data);
+function renderLote() {
+    const op = opAtual(); if (!op) return;
+    const n = lote.filter(l => l.incluir && !l.salvo).length;
+    $('loteTit').textContent = `${lote.length} releases encontrados`;
+    $('loteSub').textContent = `${tituloOp(op)} · confira e salve`;
+    $('btnSalvarLote').lastElementChild.textContent = n ? `Salvar ${n} ${n === 1 ? 'release' : 'releases'}` : 'Nada a salvar';
+    $('btnSalvarLote').disabled = !n;
+    const bases = opBases(op);
+    $('loteLista').innerHTML = lote.map((l, k) => {
+        const av = [];
+        const ex = existenteLote(l);
+        const repetido = lote.some((o, j) => j !== k && o.incluir && o.base === l.base && o.data === l.data);
+        if (l.salvo) av.push('<span class="av ok">Salvo</span>');
+        if (!l.base) av.push(`<span class="av err">Base não reconhecida${l.r.boprv ? ` (“${esc(l.r.boprv)}”)` : ''}</span>`);
+        else if (!bases.includes(l.base)) av.push('<span class="av">Base fora desta operação</span>');
+        if (l.data < op.inicio || l.data > op.fim) av.push('<span class="av err">Data fora do período</span>');
+        if (ex && !l.salvo) av.push(`<span class="av">${l.incluir ? 'Vai substituir o release já lançado' : 'Já lançado · marque para substituir'}</span>`);
+        if (repetido && l.incluir) av.push('<span class="av err">Mesma base e dia de outro item</span>');
+        if (l.base) valoresAtipicos(op, l.base, l.r.valores, ex?.id).forEach(a => av.push(`<span class="av">${esc(textoAtipico(a, l.base))}</span>`));
+        const lidos = l.r.lidos.length;
+        return `<div class="li ${l.salvo ? 'salvo' : !l.incluir ? 'off' : ''}" data-li="${k}">
+            <div class="li-top">
+                <input type="checkbox" data-li-campo="incluir" ${l.incluir ? 'checked' : ''} ${l.salvo ? 'disabled' : ''} aria-label="Incluir item ${k + 1}">
+                <select class="select" data-li-campo="base" aria-label="Base do item ${k + 1}"><option value="">Base…</option>${[...bases, ...(l.base && !bases.includes(l.base) ? [l.base] : [])].map(b => `<option ${b === l.base ? 'selected' : ''}>${esc(b)}</option>`).join('')}</select>
+                <input type="date" class="input" data-li-campo="data" value="${l.data}" aria-label="Data do item ${k + 1}">
+            </div>
+            <div class="li-info"><span><b>${lidos}</b> de ${op.indicadores.length} indicadores lidos${l.r.ro ? ` · RO ${esc(l.r.ro)}` : ''}</span>${l.salvo ? '' : `<button type="button" data-li-revisar>Revisar</button>`}</div>
+            ${av.length ? `<div class="li-avisos">${av.join('')}</div>` : ''}
+        </div>`;
+    }).join('');
+}
+$('loteLista').addEventListener('change', e => {
+    const box = e.target.closest('[data-li]'); if (!box) return;
+    const l = lote[+box.dataset.li], c = e.target.dataset.liCampo;
+    if (c === 'incluir') l.incluir = e.target.checked;
+    else if (c === 'base') { l.base = e.target.value; if (existenteLote(l)) l.incluir = false; }
+    else if (c === 'data') { l.data = e.target.value; if (existenteLote(l)) l.incluir = false; }
+    renderLote();
+});
+$('loteLista').addEventListener('click', e => {
+    const b = e.target.closest('[data-li-revisar]'); if (!b) return;
+    const k = +b.closest('[data-li]').dataset.li, l = lote[k];
+    loteRevisando = k;
+    const ex = existenteLote(l);
+    abrirFormRel(ex && l.incluir ? ex : null, { texto: l.texto, base: l.base, data: l.data, lote: true });
+    if (ex && l.incluir) { $('boxColar').classList.remove('hidden'); $('relTexto').value = l.texto; lerTexto(); }
+});
+$('btnSalvarLote').addEventListener('click', async () => {
+    const op = opAtual();
+    const itens = lote.filter(l => l.incluir && !l.salvo);
+    const prob = itens.find(l => !l.base || l.data < op.inicio || l.data > op.fim);
+    if (prob) return erroEm('loteErro', `Confira o item ${lote.indexOf(prob) + 1}: ${!prob.base ? 'escolha a base' : 'a data está fora do período'}.`);
+    const chaves = itens.map(l => l.base + l.data);
+    if (chaves.some((c, k) => chaves.indexOf(c) !== k)) return erroEm('loteErro', 'Há dois itens marcados com a mesma base e o mesmo dia. Desmarque um deles.');
+    erroEm('loteErro', '');
+    const releases = itens.map(l => {
+        const ex = existenteLote(l);
+        return { id: ex?.id || novoId('r_'), op_id: op.id, base: l.base, data: l.data, boprv: l.base, ro: l.r.ro, valores: l.r.valores, textos: l.r.textos, obs: ex?.obs || '', tipo: '' };
+    });
+    const btn = $('btnSalvarLote'); btn.disabled = true;
+    try {
+        await gravar({ acao: 'salvarReleases', releases });
+        itens.forEach(l => { l.salvo = true; l.incluir = false; });
+        fechar('modalLote');
+        toast(`${releases.length} ${releases.length === 1 ? 'release salvo' : 'releases salvos'}.`);
+    } catch (err) { erroEm('loteErro', `Não foi possível salvar: ${err.message}`); btn.disabled = false; }
+});
+
+/* ========= Justificativas ========= */
+let justEditando = null, justAlvo = null;
+function abrirJust(j, base, data) {
+    if (soLeitura) return;
+    const op = opAtual();
+    justEditando = j;
+    justAlvo = j ? { base: j.base, data: j.data } : { base, data };
+    erroEm('justErro', '');
+    $('justSub').textContent = `${justAlvo.base} · ${fmtDiaLongo(justAlvo.data)} · ${tituloOp(op)}`;
+    $('justMotivo').value = j?.obs || '';
+    $('btnRemoverJust').classList.toggle('hidden', !j);
+    abrir('modalJust');
+    setTimeout(() => $('justMotivo').focus(), 80);
+}
+$('justMotivos').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; $('justMotivo').value = b.textContent; $('justMotivo').focus(); });
+$('formJust').addEventListener('submit', async e => {
+    e.preventDefault();
+    const motivo = $('justMotivo').value.trim();
+    if (!motivo) return erroEm('justErro', 'Informe o motivo.', $('justMotivo'));
+    const op = opAtual();
+    const just = { id: justEditando?.id || novoId('j_'), op_id: op.id, base: justAlvo.base, data: justAlvo.data, boprv: justAlvo.base, ro: '', valores: {}, textos: {}, obs: motivo, tipo: 'justificativa' };
+    const btn = $('btnSalvarJust'); btn.disabled = true;
+    try { await gravar({ acao: 'salvarRelease', release: just }); fechar('modalJust'); toast(`Ausência de ${just.base} justificada.`); }
+    catch (err) { erroEm('justErro', `Não foi possível salvar: ${err.message}`); }
+    finally { btn.disabled = false; }
+});
+$('btnRemoverJust').addEventListener('click', async () => {
+    const j = justEditando; if (!j) return;
+    if (!(await confirmar({ titulo: 'Remover justificativa', texto: `${j.base} volta a aparecer como “sem release” em ${fmtISO(j.data)}.`, ok: 'Remover', perigo: true }))) return;
+    try { await gravar({ acao: 'excluirRelease', id: j.id }); fechar('modalJust'); toast('Justificativa removida.'); }
+    catch (e) { toast(`Falha ao remover: ${e.message}`); }
+});
+
+/* ========= Conexão e configurações ========= */
+function mostrarConexao(msg = '') {
+    $('cxUrl').value = conexao.url || '';
+    $('cxChave').value = '';
+    $('conexaoTexto').textContent = msg && /chave/i.test(msg) && conexao.url
+        ? 'A chave deste aparelho não foi aceita. Ela pode ter sido trocada no Apps Script: informe a chave atual.'
+        : 'Informe o endereço do Apps Script e a chave de acesso. Neste aparelho isso é pedido só uma vez.';
+    erroEm('cxErro', msg);
+    $$('.overlay:not(.hidden)').forEach(o => o.classList.add('hidden'));
+    document.body.classList.remove('travado');
+    mostrarView('viewConexao');
+    setStatus('erro', 'Não conectado');
+    setTimeout(() => (conexao.url ? $('cxChave') : $('cxUrl')).focus(), 50);
+}
+async function testarEConectar(url, chave, botao, caixaErro) {
+    url = url.trim(); chave = chave.trim();
+    if (!/^https:\/\/script\.google(usercontent)?\.com\//.test(url)) return erroEm(caixaErro, 'A URL deve ser a do App da Web do Apps Script (https://script.google.com/…/exec).');
+    if (!chave) return erroEm(caixaErro, 'Informe a chave de acesso.');
+    const anterior = { ...conexao };
+    conexao = { ...conexao, url, chave, local: false };
+    botao.disabled = true;
+    erroEm(caixaErro, '');
+    try {
+        const d = await chamar({ acao: 'dados' });
+        salvarConexao();
+        lsDel(K_CACHE);
+        receber(d);
+        setStatus('ok', `Conectado às ${horaAgora()}${soLeitura ? ' · só consulta' : ''}`);
+        if (aberto('modalConfig')) fechar('modalConfig');
+        toast(soLeitura ? 'Conectado com chave de consulta (sem gravação).' : 'Conectado à planilha.');
+        carregarPainel();
+    } catch (e) {
+        conexao = anterior;
+        erroEm(caixaErro, e.message);
+    } finally { botao.disabled = false; }
+}
+$('formConexao').addEventListener('submit', e => { e.preventDefault(); testarEConectar($('cxUrl').value, $('cxChave').value, $('btnConectar'), 'cxErro'); });
+$('btnModoLocal').addEventListener('click', async () => {
+    if (!(await confirmar({ titulo: 'Usar sem planilha', texto: 'Os dados ficarão só neste navegador, sem aparecer em outros aparelhos. Você pode conectar à planilha depois, nas configurações.', ok: 'Usar assim' }))) return;
+    conexao = { ...conexao, local: true };
+    salvarConexao();
+    carregarDados();
+    carregarPainel();
+});
+$('btnIrConectar').addEventListener('click', () => { conexao = { ...conexao, local: false }; mostrarConexao(); });
+$('btnConfig').addEventListener('click', () => {
+    $('cfgUrl').value = conexao.url || '';
+    $('cfgChave').value = conexao.chave || '';
+    $('cfgChave').type = 'password';
+    $('cfgPainel').value = conexao.painel || '';
+    $('cfgSub').textContent = modo() === 'local' ? 'Modo local (sem planilha)' : modo() ? `Conectado${soLeitura ? ' · chave só de consulta' : ''}` : 'Não conectado';
+    $('cfgPainelInfo').textContent = !conexao.painel ? 'Vínculo com o painel desligado.' : painel.carregado ? `${painel.ops.length} operações lidas do painel.` : painel.erro === 'falha' ? 'Não foi possível ler o painel com este endereço.' : 'Lendo o painel…';
+    erroEm('cfgErro', '');
+    abrir('modalConfig');
+});
+$('formCfgConexao').addEventListener('submit', e => { e.preventDefault(); testarEConectar($('cfgUrl').value, $('cfgChave').value, $('btnCfgSalvar'), 'cfgErro'); });
+$('formCfgPainel').addEventListener('submit', async e => {
+    e.preventDefault();
+    const url = $('cfgPainel').value.trim();
+    if (url && !/^https:\/\//.test(url)) return toast('O endereço do painel deve começar com https://');
+    conexao = { ...conexao, painel: url };
+    salvarConexao();
+    lsDel(K_PAINEL);
+    painel = { ops: [], carregado: false, erro: url ? '' : 'sem_url' };
+    reprocessar();
+    $('cfgPainelInfo').textContent = url ? 'Lendo o painel…' : 'Vínculo com o painel desligado.';
+    if (url) { await carregarPainel({ forcar: true }); $('cfgPainelInfo').textContent = painel.carregado ? `${painel.ops.length} operações lidas do painel.` : 'Não foi possível ler o painel com este endereço.'; }
+    toast(url ? 'Endereço do painel salvo.' : 'Vínculo com o painel desligado.');
+});
+$('btnSair').addEventListener('click', async () => {
+    if (!(await confirmar({ titulo: 'Sair deste aparelho', texto: 'A chave e a cópia dos dados guardadas neste navegador serão apagadas. Na próxima vez, será preciso informar a chave de novo. Os dados continuam na planilha.', ok: 'Sair', perigo: true }))) return;
+    conexao = { url: conexao.url, painel: conexao.painel };
+    salvarConexao();
+    lsDel(K_CACHE);
+    db = { operacoes: [], releases: [], justificativas: [], bases: [], modelos: [] };
+    ultimoDado = null; carregado = false;
+    fechar('modalConfig');
+    location.hash = '';
+    mostrarConexao();
+});
+$('btnAbrirBases').addEventListener('click', () => { $('basesTexto').value = db.bases.join('\n'); erroEm('basesErro', ''); abrir('modalBases'); });
+$('btnAbrirModelos').addEventListener('click', () => abrirModelos(false));
+$('formBases').addEventListener('submit', async e => {
+    e.preventDefault();
+    const bases = [...new Set($('basesTexto').value.split('\n').map(s => s.trim()).filter(Boolean))];
+    if (!bases.length) return erroEm('basesErro', 'Informe ao menos uma base.', $('basesTexto'));
+    const btn = $('btnSalvarBases'); btn.disabled = true;
+    try { await gravar({ acao: 'salvarBases', bases }); fechar('modalBases'); toast(`${bases.length} bases salvas.`); }
+    catch (err) { erroEm('basesErro', `Não foi possível salvar: ${err.message}`); }
+    finally { btn.disabled = false; }
+});
+
+/* ========= Rolagem e atualização ========= */
+let ultimoY = window.scrollY, rafRol = 0;
+window.addEventListener('scroll', () => {
+    if (rafRol) return;
+    rafRol = requestAnimationFrame(() => {
+        rafRol = 0;
+        const y = window.scrollY;
+        if (y > 140 && y > ultimoY + 6) $('fab').classList.add('compacto');
+        else if (y < ultimoY - 6 || y <= 140) $('fab').classList.remove('compacto');
+        ultimoY = y;
+    });
+}, { passive: true });
+document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible' && modo() === 'planilha' && Date.now() - ultimaSync > 5 * 60 * 1000 && !document.querySelector('.overlay:not(.hidden)')) carregarDados({ silencioso: true });
+});
+window.addEventListener('online', () => { if (modo()) carregarDados({ silencioso: true }); });
+window.addEventListener('offline', () => setStatus('off', 'Sem conexão · dados salvos'));
+
+/* ========= Início ========= */
+(function iniciar() {
+    if (!modo()) { mostrarConexao(); return; }
+    let temCache = false;
+    if (modo() === 'planilha') {
+        try { const c = lsGet(K_CACHE); if (c) { processarDados(JSON.parse(c)); temCache = true; setStatus('sync', 'Dados salvos · atualizando…'); } } catch (e) { }
+    }
+    if (!temCache) { mostrarView('viewLista'); renderSkeleton(); }
+    carregarDados({ silencioso: temCache });
+    carregarPainel();
+})();
+</script>
+</body>
+</html>
